@@ -14,16 +14,19 @@
   Sheet seams meet within about 100–150 m; Kalka station lands within about
   100 m of its modern position, so no datum shift is applied
 
+- 1955 layer built: AMS NH 43-8 (Edition 1-AMS) corners confirmed on the
+  printed graticule; 35 GCPs from a Transverse Mercator fit of the neatline
+  (checked against an interior 15' cross to 1 px); tiled z9–12 (20 tiles).
+  The scan is ~57 m/px, so this layer is soft when zoomed in
+
 ## Next
-1. AMS NH 43-8 scan into scans/ → confirm corners (76°30'–78°E, 30°–31°N)
-   on the printed graticule → fill tools/gcps/ams-1955.txt → build_all
-2. Optional: swap in the full-size Zenodo 8395738 originals (the uploads
+1. Optional: swap in the full-size Zenodo 8395738 originals (the uploads
    were compressed to ~1.4 MB); same GCPs work only if the pixel size matches,
    otherwise re-run the line fit
-3. Real-browser check of alignment (railway, Ghaggar, Sukhna Choe)
-4. ?dev on the 1915 era: place the 9 un-located villages; gazetteer-check
+2. Real-browser check of alignment (railway, Ghaggar, Sukhna Choe)
+3. ?dev on the 1915 era: place the 9 un-located villages; gazetteer-check
    stories and set verified: true one by one
-5. Make the repo public and turn on Pages
+4. Make the repo public and turn on Pages
 
 ## Dead ends (don't re-suggest)
 - David Rumsey: nothing useful for this area

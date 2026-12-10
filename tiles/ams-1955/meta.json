@@ -1,0 +1,13 @@
+{
+  "id": "ams-1955",
+  "minzoom": 9,
+  "maxzoom": 12,
+  "format": "webp",
+  "bounds": [
+    76.65,
+    30.62,
+    76.95,
+    30.82
+  ],
+  "credit": "U.S. Army Map Service, Series U502, sheet NH 43-8 \"Ambala\", 1:250,000, Edition 1-AMS (compiled 1955, printed 1959), public domain."
+}

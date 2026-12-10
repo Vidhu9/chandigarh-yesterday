@@ -13,7 +13,7 @@ scan()   { ls scans/"$1".* 2>/dev/null | grep -Ev '\.(txt|md|json|aux\.xml)$' | 
 if [[ -z "$ONLY" || "$ONLY" == ams-1955 ]]; then
   A="$(scan ams-nh43-8)"
   if [[ -n "$A" ]] && filled tools/gcps/ams-1955.txt; then
-    ./tools/merge_and_tile.sh ams-1955 9-14 "$A" tools/gcps/ams-1955.txt
+    ./tools/merge_and_tile.sh ams-1955 9-12 "$A" tools/gcps/ams-1955.txt
   else echo "-- ams-1955: need scans/ams-nh43-8.(jpg|tif) + filled tools/gcps/ams-1955.txt"; fi
 fi
 

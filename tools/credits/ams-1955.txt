@@ -1,2 +1,2 @@
 # One line of HTML shown in the panel when the ams-1955 tiles exist.
-U.S. Army Map Service, Series U502, sheet NH 43-8 "Ambala", 1:250,000 (public domain), scan from the <a href="https://maps.lib.utexas.edu/maps/ams/india/" target="_blank" rel="noopener">Perry-Castañeda Library, UT Austin</a>.
+U.S. Army Map Service, Series U502, sheet NH 43-8 "Ambala", 1:250,000, Edition 1-AMS (compiled 1955, printed 1959), public domain.
