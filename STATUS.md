@@ -13,8 +13,8 @@
 ## Next
 1. AMS NH 43-8 scan into scans/ → confirm corners (76°30'–78°E, 30°–31°N)
    on the printed graticule → fill tools/gcps/ams-1955.txt → build_all
-2. `./tools/fetch_zenodo_53b.sh` → fill both SoI GCP files → build_all
-   (also check whether pre-1960 53 B/9–10 exist for the western villages)
+2. SoI 53 B/9, 10, 14 (1914) and 53 B/13 (1915) from Zenodo 8395738 into scans/
+   → fill the four SoI GCP files → build_all
 3. Real-browser check of alignment (railway, Ghaggar, Sukhna Choe)
 4. ?dev on the 1915 era: place the 9 un-located villages; gazetteer-check
    stories and set verified: true one by one

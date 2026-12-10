@@ -13,7 +13,7 @@ chandigarh-yesterday/
 │   ├── build_all.sh           # builds every era that has scans + filled GCPs
 │   ├── merge_and_tile.sh      # scans + GCPs → warp → clip to city → tiles + meta.json
 │   ├── georeference_and_tile.sh  # one-scan wrapper (also takes a QGIS GeoTIFF)
-│   ├── fetch_zenodo_53b.sh    # downloads SoI 53 B sheets from Zenodo 6954844 + CC BY credit
+│   ├── fetch_zenodo_53b.sh    # downloads SoI 53 B/9, 10, 13, 14 from Zenodo 8395738 + CC BY credit
 │   ├── gcp_picker.html        # click neatline corners on a scan → GCP file
 │   ├── gcps/*.txt             # GCP files, one per scan (templates with sheet corners)
 │   ├── credits/<era>.txt      # credit line shown in the panel once that era is live
@@ -39,7 +39,7 @@ Each build warps to EPSG:3857, clips to the city (`CLIP_TE`, default `76.65 30.6
 
 `VILLAGES` in `index.html` lists the ~24 villages acquired for the Capital Project. Visitors only see villages marked `verified: true` (location checked on the 1915 overlay **and** story checked against the gazetteer). Open the site with `?dev` to see every located village, a banner for eras without tiles, and click-to-copy lat/lng for placing the rest.
 
-Note: sheets 53 B/13–14 start at 76°45'E. The western villages (Dadu Majra, Maloya, Palsora, Kajheri, Badheri, Buterla) sit on 53 B/9–10; `fetch_zenodo_53b.sh 13 14 9 10` fetches those too if a pre-1960 edition exists.
+The 1915 era is four one-inch sheets: 53 B/13–14 (76°45'–77°E) hold the city centre and the east; 53 B/9–10 (76°30'–76°45'E) hold the western villages (Dadu Majra, Maloya, Palsora, Kajheri, Badheri, Buterla). All four have 1914–15 editions in Zenodo record 8395738 (John Brown, CC BY 4.0); the 1960-and-later editions there are link-out only.
 
 ## Test
 
