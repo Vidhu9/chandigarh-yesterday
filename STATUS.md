@@ -6,27 +6,32 @@
   panel starts collapsed on phones
 - Pipeline: warp clipped to the city, WebP tiles, meta.json per era;
   verified end to end on a synthetic scan (`tools/selftest.sh`)
-- Frontend checks: 22 headless checks, including the real built tiles, pass (`npm test`)
+- Frontend checks: 27 headless checks, including the real built tiles, pass (`npm test`)
+- Compare: swipe divider by default (old map at full strength left, today right),
+  Fade mode with an opacity slider (80%), era timeline at the bottom
+  (oldest first), start view on the Capital Project villages, zoom capped
+  two levels past each scan's own detail
 - Code rebuilt from the September bundle; fetch/merge scripts and GCP
   templates rewritten (the zip itself couldn't be recovered)
 - 1915 layer built: SoI 53 B/9, 10, 13, 14 georeferenced on 16 graticule
-  crossings each, cut to the neatline, tiled z10–14 (231 WebP tiles, 3 MB).
+  crossings each, cut to the neatline, tiled z10–14 over the full four-sheet extent 76.5–77E, 30.5–31N (932 WebP tiles, 21 MB) with per-sheet contrast levels, cubic warp and lanczos tiling.
   Sheet seams meet within about 100–150 m; Kalka station lands within about
   100 m of its modern position, so no datum shift is applied
 
 - 1955 layer built: AMS NH 43-8 (Edition 1-AMS) corners confirmed on the
   printed graticule; 35 GCPs from a Transverse Mercator fit of the neatline
-  (checked against an interior 15' cross to 1 px); tiled z9–12 (20 tiles).
+  (checked against an interior 15' cross to 1 px); tiled z9–12 over the same extent (82 tiles).
   The scan is ~57 m/px, so this layer is soft when zoomed in
 
 ## Next
 1. Optional: swap in the full-size Zenodo 8395738 originals (the uploads
    were compressed to ~1.4 MB); same GCPs work only if the pixel size matches,
    otherwise re-run the line fit
-2. Real-browser check of alignment (railway, Ghaggar, Sukhna Choe)
-3. ?dev on the 1915 era: place the 9 un-located villages; gazetteer-check
+2. Esri Wayback era (2014 onwards, free with a free ArcGIS developer key)
+3. Corona / Hexagon / Landsat eras from USGS EarthExplorer (free login)
+4. ?dev on the 1915 era: place the 9 un-located villages; gazetteer-check
    stories and set verified: true one by one
-4. Make the repo public and turn on Pages
+5. Spyglass mode (a round lens of the old map under the pointer)
 
 ## Dead ends (don't re-suggest)
 - David Rumsey: nothing useful for this area

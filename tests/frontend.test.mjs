@@ -71,9 +71,8 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
 // 1. Public site, no tiles built yet
 {
   const t = await open({});
-  assert.deepEqual(buttons(t.d), ["Today"]); ok("eras without tiles are hidden");
-  assert.equal(pressed(t.d), "Today");
-  assert.equal(t.d.getElementById("opacitySection").hidden, true); ok("opacity hidden with no overlay");
+  assert.deepEqual(buttons(t.d), []); ok("no timeline when no era is built");
+    assert.equal(t.d.getElementById("compareSection").hidden, true); assert.equal(t.d.getElementById("swipe").hidden, true); ok("compare controls hidden with no overlay");
   assert.equal(t.d.getElementById("tileHint").classList.contains("visible"), false); ok("no dev banner for visitors");
   assert.equal(t.d.getElementById("toggleVillages").hidden, true);
   assert.equal(t.d.querySelectorAll(".village-dot").length, 0); ok("unverified villages not shown publicly");
@@ -98,18 +97,28 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
 // 3. One era built (1915)
 {
   const t = await open({ "soi-1915": SOI });
-  assert.deepEqual(buttons(t.d), ["Today", "1915"]); ok("only the built era gets a button");
+  assert.deepEqual(buttons(t.d), ["1915", "Today"]); ok("only the built era gets a button, oldest first");
   assert.equal(pressed(t.d), "1915"); ok("starts on the oldest built era");
   const [ov] = overlays(t.w);
   assert.equal(ov._url, "tiles/soi-1915/{z}/{x}/{y}.webp"); ok("overlay uses meta.json format");
   assert.equal(ov.options.maxNativeZoom, 16); assert.equal(ov.options.minNativeZoom, 10);
   assert.ok(ov.options.bounds.contains([30.73, 76.78])); ok("overlay zooms and bounds from meta.json");
-  assert.equal(ov.options.opacity, 0.75);
+  assert.equal(t.w.eval("map").getMaxZoom(), 18); ok("zoom capped two levels past the scan");
+  assert.equal(t.d.getElementById("swipe").hidden, false); assert.equal(ov.options.opacity, 1); ok("starts in swipe mode, old map at full strength");
+  const h = t.d.getElementById("swipeHandle");
+  h.dispatchEvent(new t.w.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+  assert.equal(h.getAttribute("aria-valuenow"), "45"); ok("divider moves with the keyboard");
+  t.d.getElementById("modeFade").click();
+  assert.equal(t.d.getElementById("swipe").hidden, true); assert.equal(t.d.getElementById("opacitySection").hidden, false);
+  assert.equal(ov.options.opacity, 0.8); assert.equal(ov.getContainer().style.clip, ""); ok("fade mode: no clip, 80% opacity");
   const s = t.d.getElementById("opacity"); s.value = "30"; s.dispatchEvent(new t.w.Event("input"));
   assert.equal(ov.options.opacity, 0.3); assert.equal(t.d.getElementById("opacityVal").textContent, "30%"); ok("opacity slider");
+  t.d.getElementById("modeSwipe").click();
+  assert.equal(ov.options.opacity, 1); ok("back to swipe restores full strength");
   assert.equal(t.d.getElementById("layerCredits").textContent, "SoI credit line"); ok("credit shown for built era");
   t.d.querySelector('[data-id="none"]').click();
-  assert.equal(overlays(t.w).length, 0); assert.equal(t.d.getElementById("opacitySection").hidden, true); ok("Today removes the overlay");
+  assert.equal(overlays(t.w).length, 0); assert.equal(t.d.getElementById("compareSection").hidden, true);
+  assert.equal(t.d.getElementById("swipe").hidden, true); assert.equal(t.w.eval("map").getMaxZoom(), 19); ok("Today removes the overlay and divider");
   t.d.querySelector('[data-id="soi-1915"]').click();
   t.d.getElementById("toggleSatellite").click();
   assert.equal(overlays(t.w).length, 1); ok("satellite toggle keeps the overlay");
@@ -118,7 +127,7 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
 // 4. Both eras, switching
 {
   const t = await open({ "soi-1915": SOI, "ams-1955": AMS });
-  assert.deepEqual(buttons(t.d), ["Today", "1915", "1955"]);
+  assert.deepEqual(buttons(t.d), ["1915", "1955", "Today"]);
   t.d.querySelector('[data-id="ams-1955"]').click();
   assert.equal(overlays(t.w).length, 1); assert.equal(overlays(t.w)[0]._url, "tiles/ams-1955/{z}/{x}/{y}.webp");
   assert.equal(pressed(t.d), "1955"); ok("switching eras swaps the overlay");

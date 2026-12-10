@@ -196,9 +196,47 @@
   .credit p { margin: 0 0 4px; }
   .credit a { color: var(--blue); }
 
+  /* ---- Era timeline (bottom centre) ---- */
+  .timeline {
+    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%);
+    z-index: 1000; display: flex; align-items: center;
+    background: var(--panel-bg); border: 1px solid var(--ink);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 4px;
+  }
+  .timeline:empty { display: none; }
+  .timeline .year-btn { border: none; min-width: 64px; }
+  .timeline .year-btn + .year-btn { margin-left: 18px; position: relative; }
+  .timeline .year-btn + .year-btn::before {
+    content: ""; position: absolute; left: -16px; top: 50%; width: 14px;
+    border-top: 1px solid var(--ink);
+  }
+
+  /* ---- Swipe compare ---- */
+  .swipe { position: fixed; top: 0; bottom: 0; left: 50%; width: 0; z-index: 600; pointer-events: none; }
+  .swipe-line {
+    position: absolute; top: 0; bottom: 0; left: -1.5px; width: 3px;
+    background: var(--plaster); box-shadow: 0 0 0 1px rgba(38,36,31,.55);
+  }
+  .swipe-handle {
+    pointer-events: auto; touch-action: none; cursor: ew-resize;
+    position: absolute; top: 50%; left: -22px; width: 44px; height: 44px; margin-top: -22px;
+    border-radius: 50%; border: 2px solid var(--plaster);
+    background: var(--brick); color: var(--plaster);
+    font: 600 1rem/1 var(--font-display); box-shadow: var(--shadow);
+  }
+  .swipe-handle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .swipe-tag {
+    position: absolute; top: 50%; margin-top: 30px; white-space: nowrap;
+    font: 600 .7rem/1 var(--font-display); letter-spacing: .12em; text-transform: uppercase;
+    background: var(--ink); color: var(--plaster); padding: 4px 6px; border-radius: var(--radius);
+  }
+  .swipe-tag.then { right: 8px; }
+  .swipe-tag.now  { left: 8px; }
+
   @media (max-width: 560px) {
-    .panel { top: auto; bottom: 12px; left: 12px; width: calc(100vw - 24px); max-height: 55vh; }
-    .hint { bottom: auto; top: 12px; }
+    .panel { top: 12px; left: 12px; width: calc(100vw - 24px); max-height: 50vh; }
+    .hint { bottom: auto; top: 84px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -217,16 +255,22 @@
   </header>
 
   <div class="panel-body" id="panelBody">
-    <p class="section-label">Era</p>
-    <div class="years" id="yearButtons" role="group" aria-label="Choose a historical map layer"></div>
+    <p class="section-label">This map</p>
     <p class="layer-note" id="layerNote"></p>
 
-    <div id="opacitySection" hidden>
-      <p class="section-label">Overlay opacity</p>
-      <div class="opacity-row">
-        <input type="range" class="slider" id="opacity" min="0" max="100" value="75"
-               aria-label="Historical map opacity">
-        <span class="opacity-val" id="opacityVal">75%</span>
+    <div id="compareSection" hidden>
+      <p class="section-label">Compare with today</p>
+      <div class="chips" role="group" aria-label="How to compare">
+        <button class="chip" id="modeSwipe" aria-pressed="true">Swipe</button>
+        <button class="chip" id="modeFade" aria-pressed="false">Fade</button>
+      </div>
+      <div id="opacitySection" hidden>
+        <p class="section-label">Old map opacity</p>
+        <div class="opacity-row">
+          <input type="range" class="slider" id="opacity" min="0" max="100" value="80"
+                 aria-label="Historical map opacity">
+          <span class="opacity-val" id="opacityVal">80%</span>
+        </div>
       </div>
     </div>
 
@@ -245,6 +289,16 @@
     </div>
   </div>
 </section>
+
+<nav class="timeline" id="yearButtons" role="group" aria-label="Choose a map era"></nav>
+
+<div class="swipe" id="swipe" hidden>
+  <div class="swipe-line"></div>
+  <span class="swipe-tag then" id="swipeThen"></span>
+  <span class="swipe-tag now">Today</span>
+  <button class="swipe-handle" id="swipeHandle" role="slider" aria-label="Drag to compare the old map with today"
+          aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">&#8596;</button>
+</div>
 
 <div class="hint" id="tileHint" role="status">
   <button id="hintClose" aria-label="Dismiss">OK</button>
@@ -336,12 +390,13 @@ const VILLAGES = [
   { name: "Salahpur",    lat: null, lng: null, verified: false, story: "" }
 ];
 
-const CHD_CENTER = [30.7333, 76.7794];
+const CHD_CENTER = [30.7400, 76.7800];   // the Capital Project site and its villages
 
 /* ===================== app ===================== */
 const DEV = new URLSearchParams(location.search).has("dev");
 
-const map = L.map("map", { center: CHD_CENTER, zoom: 12, zoomControl: false });
+const PHONE = window.matchMedia("(max-width: 560px)").matches;
+const map = L.map("map", { center: CHD_CENTER, zoom: PHONE ? 12 : 13, zoomControl: false });
 L.control.zoom({ position: "bottomright" }).addTo(map);
 
 const baseOSM = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -358,6 +413,11 @@ let currentOverlay = null;
 const yearButtons = document.getElementById("yearButtons");
 const layerNote = document.getElementById("layerNote");
 const opacitySection = document.getElementById("opacitySection");
+const compareSection = document.getElementById("compareSection");
+const swipeEl = document.getElementById("swipe");
+const swipeHandle = document.getElementById("swipeHandle");
+let mode = "swipe";       // "swipe": old map left of the divider, today right; "fade": opacity
+let swipeX = 0.5;         // divider position, fraction of the map width
 const opacitySlider = document.getElementById("opacity");
 const opacityVal = document.getElementById("opacityVal");
 const tileHint = document.getElementById("tileHint");
@@ -372,11 +432,12 @@ function devHint(msg) {
 
 function setLayer(def) {
   if (currentOverlay) { map.removeLayer(currentOverlay); currentOverlay = null; }
-  layerNote.textContent = def ? def.note : "Modern map only.";
-  opacitySection.hidden = !def;
+  layerNote.textContent = def ? def.note : "Today's map. Pick a year below to see what was here before.";
+  compareSection.hidden = !def;
   [...yearButtons.children].forEach(btn =>
     btn.setAttribute("aria-pressed", String(btn.dataset.id === (def ? def.id : "none"))));
-  if (!def) return;
+  document.getElementById("swipeThen").textContent = def ? def.year : "";
+  if (!def) { map.setMaxZoom(19); applyMode(); return; }
 
   const m = def.meta;
   const [w, s, e, n] = m.bounds;
@@ -384,13 +445,70 @@ function setLayer(def) {
     minZoom: 0, maxZoom: 19,
     minNativeZoom: m.minzoom, maxNativeZoom: m.maxzoom,
     bounds: L.latLngBounds([s, w], [n, e]),
-    opacity: opacitySlider.value / 100,
+    opacity: 1,
     attribution: def.name
   });
+  // The scans hold no detail past a couple of levels beyond their own zoom.
+  map.setMaxZoom(Math.min(19, m.maxzoom + 2));
   if (DEV) currentOverlay.on("tileerror", ev =>
     console.warn(`[dev] ${def.id}: missing tile`, ev.coords));
   currentOverlay.addTo(map);
+  applyMode();
 }
+
+/* Swipe / fade compare */
+function clipOverlay() {
+  if (!currentOverlay) return;
+  const c = currentOverlay.getContainer();
+  if (!c) return;
+  if (mode !== "swipe") { c.style.clip = ""; currentOverlay._swipeClip = ""; return; }
+  const size = map.getSize();
+  const nw = map.containerPointToLayerPoint([0, 0]);
+  const se = map.containerPointToLayerPoint(size);
+  const x = nw.x + size.x * swipeX;
+  const rect = `rect(${nw.y}px, ${x}px, ${se.y}px, ${nw.x}px)`;
+  c.style.clip = rect; currentOverlay._swipeClip = rect;
+}
+function placeSwipe() {
+  const r = map.getContainer().getBoundingClientRect();
+  swipeEl.style.left = `${r.left + r.width * swipeX}px`;
+  swipeHandle.setAttribute("aria-valuenow", String(Math.round(swipeX * 100)));
+  clipOverlay();
+}
+function applyMode() {
+  const on = !!currentOverlay;
+  swipeEl.hidden = !(on && mode === "swipe");
+  opacitySection.hidden = !(on && mode === "fade");
+  document.getElementById("modeSwipe").setAttribute("aria-pressed", String(mode === "swipe"));
+  document.getElementById("modeFade").setAttribute("aria-pressed", String(mode === "fade"));
+  if (on) currentOverlay.setOpacity(mode === "fade" ? opacitySlider.value / 100 : 1);
+  placeSwipe();
+}
+map.on("move zoomend resize", clipOverlay);
+window.addEventListener("resize", placeSwipe);
+document.getElementById("modeSwipe").addEventListener("click", () => { mode = "swipe"; applyMode(); });
+document.getElementById("modeFade").addEventListener("click", () => { mode = "fade"; applyMode(); });
+function swipeTo(clientX) {
+  const r = map.getContainer().getBoundingClientRect();
+  if (!r.width) return;
+  swipeX = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+  placeSwipe();
+}
+swipeHandle.addEventListener("pointerdown", e => {
+  e.preventDefault(); swipeHandle.setPointerCapture?.(e.pointerId);
+  const move = ev => swipeTo(ev.clientX);
+  const up = () => { swipeHandle.removeEventListener("pointermove", move);
+                     swipeHandle.removeEventListener("pointerup", up);
+                     swipeHandle.removeEventListener("pointercancel", up); };
+  swipeHandle.addEventListener("pointermove", move);
+  swipeHandle.addEventListener("pointerup", up);
+  swipeHandle.addEventListener("pointercancel", up);
+});
+swipeHandle.addEventListener("keydown", e => {
+  const step = e.shiftKey ? 0.2 : 0.05;
+  if (e.key === "ArrowLeft")  { swipeX = Math.max(0, swipeX - step); placeSwipe(); e.preventDefault(); }
+  if (e.key === "ArrowRight") { swipeX = Math.min(1, swipeX + step); placeSwipe(); e.preventDefault(); }
+});
 
 function makeYearBtn(label, id, def) {
   const b = document.createElement("button");
@@ -415,8 +533,10 @@ async function loadMeta(def) {
 
 const ready = Promise.all(LAYERS.map(loadMeta)).then(results => {
   const available = results.filter(Boolean);
-  makeYearBtn("Today", "none", null);
-  available.forEach(def => makeYearBtn(def.year, def.id, def));
+  if (available.length) {             // oldest first, today last, like a timeline
+    available.forEach(def => makeYearBtn(def.year, def.id, def));
+    makeYearBtn("Today", "none", null);
+  }
 
   const credits = available.map(d => d.meta.credit).filter(Boolean);
   document.getElementById("layerCredits").innerHTML = credits.join("<br>");
@@ -439,7 +559,7 @@ document.getElementById("links").innerHTML = LINKS.map(l =>
 /* Opacity */
 opacitySlider.addEventListener("input", () => {
   opacityVal.textContent = opacitySlider.value + "%";
-  if (currentOverlay) currentOverlay.setOpacity(opacitySlider.value / 100);
+  if (currentOverlay && mode === "fade") currentOverlay.setOpacity(opacitySlider.value / 100);
 });
 
 /* Village markers. The public site shows only villages whose location and
@@ -498,7 +618,7 @@ function togglePanel() {
 }
 panelToggle.addEventListener("click", e => { e.stopPropagation(); togglePanel(); });
 document.getElementById("panelHeader").addEventListener("click", togglePanel);
-if (window.matchMedia("(max-width: 560px)").matches) togglePanel();  // map first on phones
+if (PHONE) togglePanel();  // map first on phones
 
 /* Hint dismiss */
 document.getElementById("hintClose").addEventListener("click",

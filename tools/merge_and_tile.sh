@@ -26,7 +26,9 @@ ZOOM="${2:?zoom range, e.g. 10-16}"
 shift 2
 (( $# >= 2 && $# % 2 == 0 )) || { echo "need <scan> <gcp> pairs" >&2; exit 2; }
 
-CLIP_TE="${CLIP_TE:-76.65 30.62 76.95 30.82}"
+CLIP_TE="${CLIP_TE:-76.5 30.5 77 31}"
+ENHANCE="${ENHANCE:-1}"          # 1 = even out paper colour and contrast per sheet
+WEBP_QUALITY="${WEBP_QUALITY:-88}"
 TILE_FORMAT="${TILE_FORMAT:-webp}"
 TILES_DIR="${TILES_DIR:-tiles}"
 PROCESSES="${PROCESSES:-4}"
@@ -34,6 +36,13 @@ OUT_DIR="${TILES_DIR}/${LAYER_ID}"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 read -r -a TE <<<"$CLIP_TE"
+
+# A Python that has the GDAL bindings (the default python3 can be a newer
+# version than the one GDAL was built for).
+GDAL_PY=""
+for py in python3 python3.12 python3.11 python3.10; do
+  command -v "$py" >/dev/null && "$py" -c "from osgeo import gdal" 2>/dev/null && { GDAL_PY="$py"; break; }
+done
 
 echo "==> Era ${LAYER_ID}, zoom ${ZOOM}, clip ${CLIP_TE}"
 WARPED=()
@@ -52,7 +61,19 @@ while (( $# )); do
     n=$(( ${#GCP_ARGS[@]} / 5 ))
     (( n >= 4 )) || { echo "$GCP has $n points; need at least 4" >&2; exit 1; }
     echo "  [$i] $SCAN with $n GCPs"
-    gdal_translate -q -of GTiff -a_srs EPSG:4326 "${GCP_ARGS[@]}" "$SCAN" "$WORK/gcp$i.tif"
+    IN="$SCAN"
+    if [[ "$ENHANCE" == 1 && -n "$GDAL_PY" ]]; then
+      # Stretch each band from its 1st..99th percentile to a common ink and
+      # warm-paper colour, so faded and fresh prints sit together.
+      IFS=';' read -r B1 B2 B3 < <("$GDAL_PY" -I "$(dirname "$0")/levels.py" "$SCAN")
+      INK=(30 28 24); PAPER=(244 238 224); SC=(); k=0
+      for b in "$B1" "$B2" "$B3"; do
+        read -r lo hi <<<"$b"; SC+=("-scale_$((k+1))" "$lo" "$hi" "${INK[$k]}" "${PAPER[$k]}"); k=$((k+1))
+      done
+      gdal_translate -q -ot Byte -b 1 -b 2 -b 3 "${SC[@]}" -of GTiff "$SCAN" "$WORK/lev$i.tif"
+      IN="$WORK/lev$i.tif"
+    fi
+    gdal_translate -q -of GTiff -a_srs EPSG:4326 "${GCP_ARGS[@]}" "$IN" "$WORK/gcp$i.tif"
     SRC="$WORK/gcp$i.tif"
     # Thin plate spline needs well-spread points; with only the 4 corners a
     # first-order polynomial is steadier.
@@ -68,7 +89,7 @@ while (( $# )); do
   fi
   # Scans are RGB or paletted; -dstalpha makes the collar transparent so
   # adjoining sheets mosaic cleanly.
-  gdalwarp -q -overwrite -t_srs EPSG:3857 "${TPS[@]}" -r bilinear \
+  gdalwarp -q -overwrite -t_srs EPSG:3857 "${TPS[@]}" -r cubic \
            -te "${TE[@]}" -te_srs EPSG:4326 \
            "${CUT[@]}" -dstalpha -co COMPRESS=DEFLATE -co TILED=YES \
            "$SRC" "$WORK/warped$i.tif"
@@ -82,19 +103,13 @@ gdalbuildvrt -q "$WORK/mosaic.vrt" "${WARPED[@]}"
 
 echo "==> Tiling into ${OUT_DIR} (${TILE_FORMAT})"
 rm -rf "$OUT_DIR"; mkdir -p "$OUT_DIR"
-TILE_ARGS=(--xyz --webviewer=none --exclude --processes="$PROCESSES" -z "$ZOOM" -r bilinear)
+TILE_ARGS=(--xyz --webviewer=none --exclude --processes="$PROCESSES" -z "$ZOOM" -r lanczos)
 if [[ "$TILE_FORMAT" == webp ]]; then
-  TILE_ARGS+=(--tiledriver=WEBP --webp-quality=80); EXT=webp
+  TILE_ARGS+=(--tiledriver=WEBP --webp-quality="$WEBP_QUALITY"); EXT=webp
 else
   EXT=png
 fi
-# Run gdal2tiles with a Python that has the GDAL bindings (the default
-# python3 can be a newer version than the one GDAL was built for).
 G2T="$(command -v gdal2tiles.py || command -v gdal2tiles)"
-GDAL_PY=""
-for py in python3 python3.12 python3.11 python3.10; do
-  command -v "$py" >/dev/null && "$py" -c "from osgeo import gdal" 2>/dev/null && { GDAL_PY="$py"; break; }
-done
 if [[ -n "$GDAL_PY" ]]; then "$GDAL_PY" "$G2T" "${TILE_ARGS[@]}" "$WORK/mosaic.vrt" "$OUT_DIR" >/dev/null
 else "$G2T" "${TILE_ARGS[@]}" "$WORK/mosaic.vrt" "$OUT_DIR" >/dev/null; fi
 rm -f "$OUT_DIR/tilemapresource.xml"

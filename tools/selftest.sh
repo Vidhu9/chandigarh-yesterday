@@ -30,7 +30,7 @@ cat > "$T/gcp.txt" <<'G'
 0     1000  76.75  30.625
 G
 OUT_ROOT="$T/tiles"; [[ "${KEEP:-}" == 1 ]] && OUT_ROOT=tiles
-TILES_DIR="$OUT_ROOT" PROCESSES=2 ./tools/merge_and_tile.sh selftest 10-13 "$T/scan.png" "$T/gcp.txt"
+CLIP_TE="76.65 30.62 76.95 30.82" TILES_DIR="$OUT_ROOT" PROCESSES=2 ./tools/merge_and_tile.sh selftest 10-13 "$T/scan.png" "$T/gcp.txt"
 python3 -I - "$OUT_ROOT/selftest/meta.json" <<'PY'
 import json, sys
 m = json.load(open(sys.argv[1]))

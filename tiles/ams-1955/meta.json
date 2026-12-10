@@ -4,10 +4,10 @@
   "maxzoom": 12,
   "format": "webp",
   "bounds": [
-    76.65,
-    30.62,
-    76.95,
-    30.82
+    76.5,
+    30.5,
+    77.0,
+    31.0
   ],
   "credit": "U.S. Army Map Service, Series U502, sheet NH 43-8 \"Ambala\", 1:250,000, Edition 1-AMS (compiled 1955, printed 1959), public domain."
 }
