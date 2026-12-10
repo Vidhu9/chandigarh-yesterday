@@ -43,7 +43,7 @@ md = rec["metadata"]
 authors = ", ".join(c.get("name", "") for c in md.get("creators", []))
 lic = (md.get("license") or {}).get("id", "cc-by-4.0").upper()
 open("tools/credits/soi-1915.txt", "w").write(
-    f'Survey of India one-inch sheets 53 B/9, 10, 14 (1914) and 53 B/13 (1915), shared by {authors} on '
+    f'Survey of India one-inch sheets 53 B/9, 10, 13 and 14, surveyed 1913–14 and first published 1914–15 (the copies used include later reprints), shared by {authors} on '
     f'<a href="https://zenodo.org/records/{rec["id"]}" target="_blank" rel="noopener">Zenodo {rec["id"]}</a>, {lic}.\n')
 PY
 while IFS=$'\t' read -r url out key; do

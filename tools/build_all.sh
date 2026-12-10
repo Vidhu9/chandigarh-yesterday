@@ -25,7 +25,7 @@ if [[ -z "$ONLY" || "$ONLY" == soi-1915 ]]; then
     elif [[ -n "$f" ]]; then echo "-- soi-1915: $f has no filled tools/gcps/$s.txt, skipping it"; fi
   done
   if (( ${#ARGS[@]} )); then
-    ./tools/merge_and_tile.sh soi-1915 10-16 "${ARGS[@]}"
+    ./tools/merge_and_tile.sh soi-1915 10-14 "${ARGS[@]}"
   else echo "-- soi-1915: run tools/fetch_zenodo_53b.sh, then fill tools/gcps/soi-53b1*.txt"; fi
 fi
 echo "==> tiles/:"; du -sh tiles/*/ 2>/dev/null || echo "   (none yet)"

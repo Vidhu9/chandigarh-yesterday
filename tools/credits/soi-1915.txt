@@ -1,3 +1,3 @@
 # One line of HTML shown in the panel when the soi-1915 tiles exist.
 # fetch_zenodo_53b.sh rewrites this from the Zenodo record's own author list.
-Survey of India one-inch sheets 53 B/9, 10, 14 (1914) and 53 B/13 (1915), shared by John Brown (FRGS) on <a href="https://zenodo.org/records/8395738" target="_blank" rel="noopener">Zenodo 8395738</a>, CC BY 4.0.
+Survey of India one-inch sheets 53 B/9, 10, 13 and 14, surveyed 1913–14 and first published 1914–15 (the copies used include later reprints), shared by John Brown (FRGS) on <a href="https://zenodo.org/records/8395738" target="_blank" rel="noopener">Zenodo 8395738</a>, CC BY 4.0.

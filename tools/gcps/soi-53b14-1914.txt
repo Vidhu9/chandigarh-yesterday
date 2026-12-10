@@ -9,3 +9,21 @@
 #   SW  76.75  30.5
 # With 6+ well-spread points the warp uses thin plate spline; with 4–5 it uses
 # a first-order polynomial. Uncommented lines below are the points used.
+# Filled 2026-12-10 from straight-line fits of the four neatlines and the 5' graticule
+# lines on the scan as uploaded (4x4 intersections).
+154.1 206.3 76.75 30.75
+701.1 203.8 76.833333 30.75
+1256.3 201.3 76.916667 30.75
+1806.2 198.8 77.0 30.75
+157.7 856.2 76.75 30.666667
+707.6 854.0 76.833333 30.666667
+1260.5 851.7 76.916667 30.666667
+1812.0 849.5 77.0 30.666667
+161.3 1507.3 76.75 30.583333
+714.1 1504.5 76.833333 30.583333
+1264.7 1501.8 76.916667 30.583333
+1817.9 1499.0 77.0 30.583333
+164.9 2155.9 76.75 30.5
+720.6 2153.9 76.833333 30.5
+1269.0 2152.0 76.916667 30.5
+1823.7 2150.1 77.0 30.5

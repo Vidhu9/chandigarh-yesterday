@@ -42,7 +42,7 @@ while (( $# )); do
   SCAN="$1"; GCP="$2"; shift 2; i=$((i+1))
   [[ -f "$SCAN" ]] || { echo "missing scan: $SCAN" >&2; exit 1; }
   if [[ "$GCP" == "-" ]]; then
-    SRC="$SCAN"; TPS=()
+    SRC="$SCAN"; TPS=(); CUT=(); FOOT_TE=()
   else
     GCP_ARGS=()
     while read -r px py lon lat _; do
@@ -57,16 +57,24 @@ while (( $# )); do
     # Thin plate spline needs well-spread points; with only the 4 corners a
     # first-order polynomial is steadier.
     if (( n >= 6 )); then TPS=(-tps); else TPS=(-order 1); fi
+    # The GCPs sit on the sheet's neatline and graticule, so their lon/lat box
+    # is the map face. Cut to it so the margins (title, legend, stamps) of one
+    # sheet never cover the map face of the next.
+    read -r W S E N < <(grep -Ev '^\s*(#|$)' "$GCP" | awk 'NR==1{w=e=$3;s=n=$4}
+      {if($3<w)w=$3; if($3>e)e=$3; if($4<s)s=$4; if($4>n)n=$4} END{print w,s,e,n}')
+    printf '{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[%s,%s],[%s,%s],[%s,%s],[%s,%s],[%s,%s]]]}}]}' \
+      "$W" "$S" "$E" "$S" "$E" "$N" "$W" "$N" "$W" "$S" > "$WORK/cut$i.geojson"
+    CUT=(-cutline "$WORK/cut$i.geojson"); FOOT_TE=(-te "$W" "$S" "$E" "$N")
   fi
   # Scans are RGB or paletted; -dstalpha makes the collar transparent so
   # adjoining sheets mosaic cleanly.
   gdalwarp -q -overwrite -t_srs EPSG:3857 "${TPS[@]}" -r bilinear \
            -te "${TE[@]}" -te_srs EPSG:4326 \
-           -dstalpha -co COMPRESS=DEFLATE -co TILED=YES \
+           "${CUT[@]}" -dstalpha -co COMPRESS=DEFLATE -co TILED=YES \
            "$SRC" "$WORK/warped$i.tif"
   WARPED+=("$WORK/warped$i.tif")
   # Footprint of the whole scan (no clip), for meta.json bounds.
-  gdalwarp -q -overwrite -of VRT -t_srs EPSG:4326 "${TPS[@]}" "$SRC" "$WORK/foot$i.vrt"
+  gdalwarp -q -overwrite -of VRT -t_srs EPSG:4326 "${TPS[@]}" "${FOOT_TE[@]}" "$SRC" "$WORK/foot$i.vrt"
   gdalinfo -json "$WORK/foot$i.vrt" > "$WORK/foot$i.json"
 done
 
