@@ -6,7 +6,7 @@
   panel starts collapsed on phones
 - Pipeline: warp clipped to the city, WebP tiles, meta.json per era;
   verified end to end on a synthetic scan (`tools/selftest.sh`)
-- Frontend checks: 20 headless checks pass (`npm test`)
+- Frontend checks: 22 headless checks, including the real built tiles, pass (`npm test`)
 - Code rebuilt from the September bundle; fetch/merge scripts and GCP
   templates rewritten (the zip itself couldn't be recovered)
 - 1915 layer built: SoI 53 B/9, 10, 13, 14 georeferenced on 16 graticule

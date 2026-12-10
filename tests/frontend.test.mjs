@@ -133,4 +133,26 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
   assert.ok(!t.d.getElementById("panel").classList.contains("collapsed")); ok("panel opens on tap");
   t.close();
 }
+// 6. The tiles actually built in this repo
+{
+  const real = {};
+  for (const id of ["soi-1915", "ams-1955"]) {
+    const f = path.join(ROOT, "tiles", id, "meta.json");
+    if (fs.existsSync(f)) real[id] = JSON.parse(fs.readFileSync(f, "utf8"));
+  }
+  if (Object.keys(real).length) {
+    const t = await open(real);
+    assert.equal(buttons(t.d).length, 1 + Object.keys(real).length); ok("every built era gets a button");
+    for (const [id, m] of Object.entries(real)) {
+      // the tile under the city centre at maxzoom must exist on disk
+      const z = m.maxzoom, n2 = 2 ** z, lat = 30.73 * Math.PI / 180;
+      const x = Math.floor((76.78 + 180) / 360 * n2);
+      const y = Math.floor((1 - Math.log(Math.tan(lat) + 1 / Math.cos(lat)) / Math.PI) / 2 * n2);
+      assert.ok(fs.existsSync(path.join(ROOT, "tiles", id, String(z), String(x), `${y}.${m.format}`)), `${id} ${z}/${x}/${y}`);
+      assert.ok(m.credit && m.credit.length > 20, `${id} credit`);
+    }
+    ok("built tiles cover the city centre at max zoom, with credits");
+    t.close();
+  }
+}
 console.log(`\nall ${n} checks passed`);
