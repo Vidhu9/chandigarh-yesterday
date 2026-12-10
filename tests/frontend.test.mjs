@@ -1,0 +1,136 @@
+// Frontend checks for index.html, run headless in jsdom (no real browser needed).
+//   npm install && npm test
+// Serves the repo over a local HTTP server, swaps the unpkg Leaflet for the
+// npm copy, and stubs fetch/matchMedia, which jsdom lacks.
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { JSDOM, ResourceLoader, VirtualConsole } from "jsdom";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const LEAFLET = path.join(ROOT, "node_modules/leaflet/dist/leaflet.js");
+
+// fixture: which eras "exist" is controlled per scenario
+function server(eras) {
+  return http.createServer((req, res) => {
+    const u = new URL(req.url, "http://x");
+    const m = u.pathname.match(/^\/tiles\/([^/]+)\/meta\.json$/);
+    if (m) {
+      if (!eras[m[1]]) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, { "content-type": "application/json" });
+      return res.end(JSON.stringify(eras[m[1]]));
+    }
+    if (u.pathname.startsWith("/tiles/")) { res.writeHead(404); return res.end(); }
+    const f = path.join(ROOT, u.pathname === "/" ? "index.html" : u.pathname);
+    if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
+    res.writeHead(200); fs.createReadStream(f).pipe(res);
+  });
+}
+
+class Loader extends ResourceLoader {
+  fetch(url, opts) {
+    if (url.includes("leaflet") && url.endsWith(".js")) return Promise.resolve(fs.readFileSync(LEAFLET));
+    if (url.startsWith("http://127.0.0.1")) return super.fetch(url, opts);
+    return Promise.resolve(Buffer.from(""));          // fonts, css, tiles from the internet
+  }
+}
+
+async function open(eras, query = "", width = 1280) {
+  const srv = server(eras);
+  await new Promise(r => srv.listen(0, "127.0.0.1", r));
+  const base = `http://127.0.0.1:${srv.address().port}/`;
+  const logs = [];
+  const vc = new VirtualConsole();
+  ["log", "info", "warn", "error"].forEach(k => vc.on(k, (...a) => logs.push([k, a.join(" ")])));
+  vc.on("jsdomError", e => logs.push(["jsdomError", String(e.message)]));
+  const dom = await JSDOM.fromURL(base + "index.html" + query, {
+    runScripts: "dangerously", resources: new Loader(), pretendToBeVisual: true, virtualConsole: vc,
+    beforeParse(w) {
+      w.fetch = (u, o) => fetch(new URL(u, w.location.href), o);
+      w.innerWidth = width;
+      w.matchMedia = q => ({ matches: /max-width:\s*(\d+)px/.test(q) && width <= +q.match(/(\d+)px/)[1],
+                             addEventListener() {}, removeEventListener() {} });
+    }
+  });
+  await new Promise(r => dom.window.addEventListener("load", r));
+  await new Promise(r => setTimeout(r, 300));            // meta.json fetches settle
+  return { dom, w: dom.window, d: dom.window.document, logs, close: () => { dom.window.close(); srv.close(); } };
+}
+
+const SOI = { id: "soi-1915", minzoom: 10, maxzoom: 16, format: "webp",
+              bounds: [76.65, 30.62, 76.95, 30.82], credit: "SoI credit line" };
+const AMS = { id: "ams-1955", minzoom: 9, maxzoom: 14, format: "webp",
+              bounds: [76.65, 30.62, 76.95, 30.82], credit: "AMS credit line" };
+const buttons = d => [...d.querySelectorAll("#yearButtons .year-btn")].map(b => b.textContent);
+const pressed = d => d.querySelector('#yearButtons [aria-pressed="true"]')?.textContent;
+const overlays = w => { const out = []; w.eval("map").eachLayer(l => { if (l._url?.startsWith("tiles/")) out.push(l); }); return out; };
+let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
+
+// 1. Public site, no tiles built yet
+{
+  const t = await open({});
+  assert.deepEqual(buttons(t.d), ["Today"]); ok("eras without tiles are hidden");
+  assert.equal(pressed(t.d), "Today");
+  assert.equal(t.d.getElementById("opacitySection").hidden, true); ok("opacity hidden with no overlay");
+  assert.equal(t.d.getElementById("tileHint").classList.contains("visible"), false); ok("no dev banner for visitors");
+  assert.equal(t.d.getElementById("toggleVillages").hidden, true);
+  assert.equal(t.d.querySelectorAll(".village-dot").length, 0); ok("unverified villages not shown publicly");
+  assert.equal(t.d.getElementById("layerCredits").hidden, true);
+  assert.ok(!t.logs.some(([k]) => k === "jsdomError"), JSON.stringify(t.logs));  ok("no script errors");
+  t.close();
+}
+// 2. Dev mode, no tiles
+{
+  const t = await open({}, "?dev");
+  assert.ok(t.d.getElementById("tileHint").classList.contains("visible")); ok("dev banner shows with ?dev");
+  assert.match(t.d.getElementById("hintText").textContent, /soi-1915, ams-1955/);
+  assert.equal(t.d.getElementById("toggleVillages").hidden, false);
+  assert.equal(t.d.querySelectorAll(".village-dot").length, 16); ok("?dev shows all 16 located villages");
+  assert.ok(t.logs.some(([, m]) => m.includes("Villages without coordinates")));
+  t.w.eval("map").fire("click", { latlng: t.w.L.latLng(30.7, 76.8) });
+  assert.match(t.d.querySelector(".leaflet-popup-content").textContent, /lat: 30\.7000, lng: 76\.8000/); ok("dev click gives lat/lng");
+  t.d.getElementById("toggleVillages").click();
+  assert.equal(t.d.querySelectorAll(".village-dot").length, 0); ok("village toggle hides markers");
+  t.close();
+}
+// 3. One era built (1915)
+{
+  const t = await open({ "soi-1915": SOI });
+  assert.deepEqual(buttons(t.d), ["Today", "1915"]); ok("only the built era gets a button");
+  assert.equal(pressed(t.d), "1915"); ok("starts on the oldest built era");
+  const [ov] = overlays(t.w);
+  assert.equal(ov._url, "tiles/soi-1915/{z}/{x}/{y}.webp"); ok("overlay uses meta.json format");
+  assert.equal(ov.options.maxNativeZoom, 16); assert.equal(ov.options.minNativeZoom, 10);
+  assert.ok(ov.options.bounds.contains([30.73, 76.78])); ok("overlay zooms and bounds from meta.json");
+  assert.equal(ov.options.opacity, 0.75);
+  const s = t.d.getElementById("opacity"); s.value = "30"; s.dispatchEvent(new t.w.Event("input"));
+  assert.equal(ov.options.opacity, 0.3); assert.equal(t.d.getElementById("opacityVal").textContent, "30%"); ok("opacity slider");
+  assert.equal(t.d.getElementById("layerCredits").textContent, "SoI credit line"); ok("credit shown for built era");
+  t.d.querySelector('[data-id="none"]').click();
+  assert.equal(overlays(t.w).length, 0); assert.equal(t.d.getElementById("opacitySection").hidden, true); ok("Today removes the overlay");
+  t.d.querySelector('[data-id="soi-1915"]').click();
+  t.d.getElementById("toggleSatellite").click();
+  assert.equal(overlays(t.w).length, 1); ok("satellite toggle keeps the overlay");
+  t.close();
+}
+// 4. Both eras, switching
+{
+  const t = await open({ "soi-1915": SOI, "ams-1955": AMS });
+  assert.deepEqual(buttons(t.d), ["Today", "1915", "1955"]);
+  t.d.querySelector('[data-id="ams-1955"]').click();
+  assert.equal(overlays(t.w).length, 1); assert.equal(overlays(t.w)[0]._url, "tiles/ams-1955/{z}/{x}/{y}.webp");
+  assert.equal(pressed(t.d), "1955"); ok("switching eras swaps the overlay");
+  assert.match(t.d.getElementById("layerCredits").innerHTML, /SoI credit line<br>AMS credit line/);
+  t.close();
+}
+// 5. Phone width
+{
+  const t = await open({ "soi-1915": SOI }, "", 390);
+  assert.ok(t.d.getElementById("panel").classList.contains("collapsed")); ok("panel starts collapsed on phones");
+  t.d.getElementById("panelToggle").click();
+  assert.ok(!t.d.getElementById("panel").classList.contains("collapsed")); ok("panel opens on tap");
+  t.close();
+}
+console.log(`\nall ${n} checks passed`);

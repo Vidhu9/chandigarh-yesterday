@@ -1,0 +1,7 @@
+{
+  "name": "chandigarh-yesterday",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node tests/frontend.test.mjs" },
+  "devDependencies": { "jsdom": "^24.1.0", "leaflet": "1.9.4" }
+}

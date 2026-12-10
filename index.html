@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chandigarh Yesterday — the city before the city</title>
+<meta name="description" content="Explore Chandigarh's history through old maps, photos and the villages that came before the sectors.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+<style>
+  /* ---- Corbusier Polychromie-inspired tokens ---- */
+  :root {
+    --ink:        #26241f;   /* charcoal — Corbusier's noir d'ivoire */
+    --plaster:    #f2ede3;   /* warm plaster white */
+    --brick:      #a03b2a;   /* terre sienne brûlée */
+    --ochre:      #c8912f;   /* ocre jaune */
+    --blue:       #2d5c74;   /* bleu outremer moyen, muted */
+    --line:       rgba(38, 36, 31, 0.18);
+    --panel-bg:   rgba(242, 237, 227, 0.96);
+    --shadow:     0 2px 6px rgba(38,36,31,.14), 0 12px 32px rgba(38,36,31,.14);
+    --radius:     2px;      /* the grid is orthogonal; so are we */
+    --font-display: "Jost", sans-serif;
+    --font-body:    "Source Serif 4", Georgia, serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--plaster); }
+
+  #map { position: fixed; inset: 0; background: #dcd6c8; }
+
+  /* ---- Control panel ---- */
+  .panel {
+    position: fixed;
+    top: 16px; left: 16px;
+    z-index: 1000;
+    width: min(320px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    background: var(--panel-bg);
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(4px);
+  }
+
+  .panel-header {
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  }
+  .panel-header h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .panel-header h1 .yesterday { color: var(--brick); }
+  .panel-toggle {
+    font-family: var(--font-display);
+    font-size: .7rem; letter-spacing: .1em;
+    border: none; background: none; color: var(--ink);
+    cursor: pointer; padding: 4px;
+  }
+  .panel-toggle:focus-visible, .year-btn:focus-visible, .slider:focus-visible,
+  .chip:focus-visible {
+    outline: 2px solid var(--blue); outline-offset: 2px;
+  }
+
+  .panel-body { padding: 12px 16px 16px; }
+  .panel.collapsed .panel-body { display: none; }
+
+  .section-label {
+    font-family: var(--font-display);
+    font-size: .68rem; font-weight: 600;
+    letter-spacing: .18em; text-transform: uppercase;
+    color: var(--blue);
+    margin: 14px 0 8px;
+  }
+  .section-label:first-child { margin-top: 2px; }
+  [hidden] { display: none !important; }
+
+  /* ---- Year timeline: styled like plan annotations ---- */
+  .years { display: flex; flex-wrap: wrap; gap: 6px; }
+  .year-btn {
+    font-family: var(--font-display);
+    font-size: .85rem; font-weight: 500;
+    letter-spacing: .06em;
+    padding: 6px 12px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    background: transparent; color: var(--ink);
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .year-btn[aria-pressed="true"] {
+    background: var(--brick); border-color: var(--brick); color: var(--plaster);
+  }
+  .year-btn:hover:not([aria-pressed="true"]) { background: rgba(38,36,31,.07); }
+
+  .layer-note {
+    font-size: .84rem; line-height: 1.45;
+    margin: 8px 0 0; font-style: italic;
+  }
+
+  /* ---- Opacity ---- */
+  .opacity-row { display: flex; align-items: center; gap: 10px; }
+  .slider {
+    flex: 1; appearance: none; height: 2px;
+    background: var(--ink); border-radius: 0; cursor: pointer;
+  }
+  .slider::-webkit-slider-thumb {
+    appearance: none; width: 16px; height: 16px;
+    background: var(--brick); border: 1px solid var(--ink); border-radius: 50%;
+  }
+  .slider::-moz-range-thumb {
+    width: 15px; height: 15px;
+    background: var(--brick); border: 1px solid var(--ink); border-radius: 50%;
+  }
+  .opacity-val {
+    font-family: var(--font-display); font-size: .8rem; width: 3.2ch; text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- Toggles ---- */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-family: var(--font-display); font-size: .78rem; letter-spacing: .04em;
+    padding: 5px 10px;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: transparent; color: var(--ink); cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { border-color: var(--ochre); background: var(--ochre); color: var(--ink); }
+
+  /* ---- Village markers ---- */
+  .village-dot {
+    width: 12px; height: 12px;
+    background: var(--ochre);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(38,36,31,.4);
+  }
+  .leaflet-popup-content-wrapper {
+    background: var(--panel-bg); color: var(--ink);
+    border: 1px solid var(--ink); border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    font-family: var(--font-body);
+  }
+  .leaflet-popup-tip { background: var(--panel-bg); border: 1px solid var(--ink); }
+  .popup-title {
+    font-family: var(--font-display); font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase; font-size: .8rem;
+    color: var(--brick); margin: 0 0 4px;
+  }
+  .popup-body { font-size: .86rem; line-height: 1.5; margin: 0; }
+  .popup-unverified { font-style: italic; color: var(--blue); margin-top: 6px; font-size: .78rem; }
+
+  /* ---- Dev-only hint banner (shown only with ?dev) ---- */
+  .hint {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    z-index: 1000;
+    max-width: min(560px, calc(100vw - 32px));
+    background: var(--ink); color: var(--plaster);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-size: .85rem; line-height: 1.5;
+    box-shadow: var(--shadow);
+    display: none;
+  }
+  .hint.visible { display: block; }
+  .hint code { font-family: ui-monospace, monospace; color: var(--ochre); font-size: .82rem; }
+  .hint button {
+    float: right; margin-left: 12px;
+    background: none; border: 1px solid var(--plaster); color: var(--plaster);
+    border-radius: var(--radius); cursor: pointer;
+    font-family: var(--font-display); font-size: .7rem; letter-spacing: .1em;
+    padding: 3px 8px;
+  }
+
+  .links { list-style: none; margin: 0; padding: 0; font-size: .82rem; line-height: 1.5; }
+  .links a { color: var(--blue); }
+
+  .credit {
+    font-size: .74rem; line-height: 1.45; margin: 14px 0 0;
+    color: rgba(38,36,31,.75);
+  }
+  .credit p { margin: 0 0 4px; }
+  .credit a { color: var(--blue); }
+
+  @media (max-width: 560px) {
+    .panel { top: auto; bottom: 12px; left: 12px; width: calc(100vw - 24px); max-height: 55vh; }
+    .hint { bottom: auto; top: 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="map" role="application" aria-label="Interactive historical map of Chandigarh"></div>
+
+<section class="panel" id="panel">
+  <header class="panel-header" id="panelHeader">
+    <h1>Chandigarh <span class="yesterday">Yesterday</span></h1>
+    <button class="panel-toggle" id="panelToggle" aria-expanded="true" aria-controls="panelBody">HIDE</button>
+  </header>
+
+  <div class="panel-body" id="panelBody">
+    <p class="section-label">Era</p>
+    <div class="years" id="yearButtons" role="group" aria-label="Choose a historical map layer"></div>
+    <p class="layer-note" id="layerNote"></p>
+
+    <div id="opacitySection" hidden>
+      <p class="section-label">Overlay opacity</p>
+      <div class="opacity-row">
+        <input type="range" class="slider" id="opacity" min="0" max="100" value="75"
+               aria-label="Historical map opacity">
+        <span class="opacity-val" id="opacityVal">75%</span>
+      </div>
+    </div>
+
+    <p class="section-label">Show</p>
+    <div class="chips">
+      <button class="chip" id="toggleVillages" aria-pressed="false" hidden>The 24 villages</button>
+      <button class="chip" id="toggleSatellite" aria-pressed="false">Satellite base</button>
+    </div>
+
+    <p class="section-label">Elsewhere</p>
+    <ul class="links" id="links"></ul>
+
+    <div class="credit" id="credit">
+      <p id="layerCredits"></p>
+      <p>Inspired by <a href="https://blryesterday.com" target="_blank" rel="noopener">BLR Yesterday</a>.</p>
+    </div>
+  </div>
+</section>
+
+<div class="hint" id="tileHint" role="status">
+  <button id="hintClose" aria-label="Dismiss">OK</button>
+  <span id="hintText"></span>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+/* =====================================================================
+   CONFIG — this is the only part you need to edit as the archive grows.
+   Each layer: an id (= folder under tiles/), a year label, a name and a
+   note shown in the panel. Zoom range, bounds, tile format and the
+   source credit come from tiles/<id>/meta.json, which the build scripts
+   write. An era whose meta.json is missing is simply not shown.
+   ===================================================================== */
+const LAYERS = [
+  {
+    id: "soi-1915",
+    year: "1915",
+    name: "Survey of India one-inch (53 B/13–14)",
+    note: "One-inch sheets surveyed 1914–15. Every village of the future Capital Project site, four decades before acquisition."
+  },
+  {
+    id: "ams-1955",
+    year: "1955",
+    name: "AMS Ambala sheet (NH 43-8)",
+    note: "U.S. Army Map Service 1:250,000 topo. Chandigarh appears as a village — the city is still a drawing on Corbusier's desk."
+  }
+  /* Later eras (Corona 1968, Hexagon 1980, Landsat, Esri Wayback) get added
+     here as their tiles are built. Post-1960 Survey of India sheets are
+     link-out only — see LINKS below. */
+];
+
+/* External sources shown as links, never tiled (licensing rule). */
+const LINKS = [
+  { label: "SoI 53 B/13, 1968 edition (Zenodo)", href: "https://zenodo.org/records/6954844" },
+  { label: "Corbusier master plan — Chandigarh Architecture Museum", href: "https://chandigarh.gov.in/departments/tourism/architecture-museum" }
+];
+
+/* The ~24 villages acquired for the Capital Project, 1950–52.
+   verified: true  → coords + story checked against the 1915 SoI overlay AND
+                     the gazetteer. Only verified villages are shown to the
+                     public; open the site with ?dev to see all of them.
+   lat/lng null    → not yet located. Open the site with ?dev, switch to the
+   1915 era, click the abadi on the sheet, paste the coords here. */
+const VILLAGES = [
+  { name: "Burail",  lat: 30.7178, lng: 76.7752, verified: false,
+    story: "One of the few villages left standing — its lal dora still sits inside Sector 45, a medieval street grid inside the modernist one." },
+  { name: "Attawa",  lat: 30.7266, lng: 76.7570, verified: false,
+    story: "Survives within Sector 42. Older than the city around it by centuries." },
+  { name: "Kajheri", lat: 30.7101, lng: 76.7457, verified: false,
+    story: "Absorbed into Sector 52 as the city expanded south." },
+  { name: "Badheri", lat: 30.7290, lng: 76.7475, verified: false,
+    story: "Survives as an urban village in Sector 41." },
+  { name: "Buterla", lat: 30.7335, lng: 76.7440, verified: false,
+    story: "Sector 41. Its abadi sits between the modern housing blocks." },
+  { name: "Palsora", lat: 30.7085, lng: 76.7385, verified: false,
+    story: "Sector 55/56, on the city's south-western edge." },
+  { name: "Maloya",  lat: 30.7170, lng: 76.7180, verified: false,
+    story: "Absorbed in the third phase; still named on today's map." },
+  { name: "Dadu Majra", lat: 30.7300, lng: 76.7100, verified: false,
+    story: "Western edge of the plan, beside the later colony of the same name." },
+  { name: "Hallo Majra", lat: 30.6980, lng: 76.8080, verified: false,
+    story: "South-east, between the industrial area and the airport." },
+  { name: "Behlana", lat: 30.6900, lng: 76.7950, verified: false,
+    story: "Its fields became the airfield." },
+  { name: "Raipur Khurd", lat: 30.6970, lng: 76.8170, verified: false,
+    story: "Beside the airport boundary." },
+  { name: "Raipur Kalan", lat: 30.7310, lng: 76.8460, verified: false,
+    story: "East, near the Panchkula boundary." },
+  { name: "Khuda Ali Sher", lat: 30.7570, lng: 76.7600, verified: false,
+    story: "North-west, in the shadow of the Shivaliks near the Patiala-ki-Rao." },
+  { name: "Kaimbwala", lat: 30.7620, lng: 76.8090, verified: false,
+    story: "On the north bank of the Sukhna Choe, before the lake existed." },
+  { name: "Nagla", lat: 30.7452, lng: 76.7884, verified: false,
+    story: "One of the villages razed for the first sectors. Its fields lie somewhere beneath the Capitol Complex approach." },
+  { name: "Chandigarh (village)", lat: 30.7580, lng: 76.8330, verified: false,
+    story: "The village near Chandi Mandir temple that gave the new capital its name, though it lay outside the plan itself." },
+  /* Razed villages, not yet located — find them on the 1915 sheet: */
+  { name: "Kanji Majra", lat: null, lng: null, verified: false, story: "" },
+  { name: "Rurki",       lat: null, lng: null, verified: false, story: "" },
+  { name: "Kailar",      lat: null, lng: null, verified: false, story: "" },
+  { name: "Shahzadpur",  lat: null, lng: null, verified: false, story: "" },
+  { name: "Sainj",       lat: null, lng: null, verified: false, story: "" },
+  { name: "Mehla Majra", lat: null, lng: null, verified: false, story: "" },
+  { name: "Gurdaspura",  lat: null, lng: null, verified: false, story: "" },
+  { name: "Fatehgarh",   lat: null, lng: null, verified: false, story: "" },
+  { name: "Salahpur",    lat: null, lng: null, verified: false, story: "" }
+];
+
+const CHD_CENTER = [30.7333, 76.7794];
+
+/* ===================== app ===================== */
+const DEV = new URLSearchParams(location.search).has("dev");
+
+const map = L.map("map", { center: CHD_CENTER, zoom: 12, zoomControl: false });
+L.control.zoom({ position: "bottomright" }).addTo(map);
+
+const baseOSM = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19, attribution: "&copy; OpenStreetMap contributors"
+});
+const baseSat = L.tileLayer(
+  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+  maxZoom: 19, attribution: "Imagery &copy; Esri"
+});
+baseOSM.addTo(map);
+
+/* Historical overlay handling */
+let currentOverlay = null;
+const yearButtons = document.getElementById("yearButtons");
+const layerNote = document.getElementById("layerNote");
+const opacitySection = document.getElementById("opacitySection");
+const opacitySlider = document.getElementById("opacity");
+const opacityVal = document.getElementById("opacityVal");
+const tileHint = document.getElementById("tileHint");
+const hintText = document.getElementById("hintText");
+
+/* Dev-only banner. Visitors never see build instructions. */
+function devHint(msg) {
+  if (!DEV) return;
+  hintText.innerHTML = msg;
+  tileHint.classList.add("visible");
+}
+
+function setLayer(def) {
+  if (currentOverlay) { map.removeLayer(currentOverlay); currentOverlay = null; }
+  layerNote.textContent = def ? def.note : "Modern map only.";
+  opacitySection.hidden = !def;
+  [...yearButtons.children].forEach(btn =>
+    btn.setAttribute("aria-pressed", String(btn.dataset.id === (def ? def.id : "none"))));
+  if (!def) return;
+
+  const m = def.meta;
+  const [w, s, e, n] = m.bounds;
+  currentOverlay = L.tileLayer(`tiles/${def.id}/{z}/{x}/{y}.${m.format || "png"}`, {
+    minZoom: 0, maxZoom: 19,
+    minNativeZoom: m.minzoom, maxNativeZoom: m.maxzoom,
+    bounds: L.latLngBounds([s, w], [n, e]),
+    opacity: opacitySlider.value / 100,
+    attribution: def.name
+  });
+  if (DEV) currentOverlay.on("tileerror", ev =>
+    console.warn(`[dev] ${def.id}: missing tile`, ev.coords));
+  currentOverlay.addTo(map);
+}
+
+function makeYearBtn(label, id, def) {
+  const b = document.createElement("button");
+  b.className = "year-btn";
+  b.textContent = label;
+  b.dataset.id = id;
+  b.setAttribute("aria-pressed", "false");
+  b.addEventListener("click", () => setLayer(def));
+  yearButtons.appendChild(b);
+}
+
+/* Find out which eras actually have tiles (tiles/<id>/meta.json). */
+async function loadMeta(def) {
+  try {
+    const r = await fetch(`tiles/${def.id}/meta.json`, { cache: "no-cache" });
+    if (!r.ok) return null;
+    const meta = await r.json();
+    if (!Array.isArray(meta.bounds) || meta.bounds.length !== 4) return null;
+    return { ...def, meta };
+  } catch { return null; }
+}
+
+const ready = Promise.all(LAYERS.map(loadMeta)).then(results => {
+  const available = results.filter(Boolean);
+  makeYearBtn("Today", "none", null);
+  available.forEach(def => makeYearBtn(def.year, def.id, def));
+
+  const credits = available.map(d => d.meta.credit).filter(Boolean);
+  document.getElementById("layerCredits").innerHTML = credits.join("<br>");
+  document.getElementById("layerCredits").hidden = credits.length === 0;
+
+  const missing = LAYERS.filter(d => !available.some(a => a.id === d.id)).map(d => d.id);
+  if (missing.length) {
+    console.info("Eras without tiles (hidden):", missing);
+    devHint(`No tiles yet for <code>${missing.join(", ")}</code>. Build them with ` +
+            `<code>tools/build_all.sh</code>; each era needs <code>tiles/&lt;id&gt;/meta.json</code>.`);
+  }
+  setLayer(available[0] || null);   // start on the oldest era that has tiles
+  return available;
+});
+
+/* Link-out sources */
+document.getElementById("links").innerHTML = LINKS.map(l =>
+  `<li><a href="${l.href}" target="_blank" rel="noopener">${l.label}</a></li>`).join("");
+
+/* Opacity */
+opacitySlider.addEventListener("input", () => {
+  opacityVal.textContent = opacitySlider.value + "%";
+  if (currentOverlay) currentOverlay.setOpacity(opacitySlider.value / 100);
+});
+
+/* Village markers. The public site shows only villages whose location and
+   story have been checked; ?dev shows every located village. */
+const villageIcon = L.divIcon({ className: "", html: '<div class="village-dot"></div>',
+                                iconSize: [12, 12], iconAnchor: [6, 6] });
+const shownVillages = VILLAGES.filter(v => v.lat != null && (DEV || v.verified));
+const villageLayer = L.layerGroup(shownVillages.map(v =>
+  L.marker([v.lat, v.lng], { icon: villageIcon, alt: v.name })
+   .bindPopup(`<p class="popup-title">${v.name}</p><p class="popup-body">${v.story}</p>` +
+              (v.verified ? "" : `<p class="popup-body popup-unverified">Location approximate — not yet checked against the 1915 sheet.</p>`))
+));
+
+const toggleVillages = document.getElementById("toggleVillages");
+if (shownVillages.length) {
+  toggleVillages.hidden = false;
+  toggleVillages.textContent = DEV ? `Villages (${shownVillages.length}, dev)` : "The villages";
+  toggleVillages.setAttribute("aria-pressed", "true");
+  villageLayer.addTo(map);
+}
+toggleVillages.addEventListener("click", () => {
+  const on = toggleVillages.getAttribute("aria-pressed") !== "true";
+  toggleVillages.setAttribute("aria-pressed", String(on));
+  on ? villageLayer.addTo(map) : map.removeLayer(villageLayer);
+});
+
+/* Dev mode: open index.html?dev — clicking the map prints lat/lng for pasting
+   into VILLAGES, and lists villages still missing coordinates. */
+if (DEV) {
+  const missing = VILLAGES.filter(v => v.lat == null).map(v => v.name);
+  console.log("Villages without coordinates:", missing);
+  map.on("click", e => {
+    const t = `lat: ${e.latlng.lat.toFixed(4)}, lng: ${e.latlng.lng.toFixed(4)}`;
+    console.log(t); navigator.clipboard?.writeText(t).catch(() => {});
+    L.popup().setLatLng(e.latlng).setContent(`<p class="popup-body">${t}<br><small>copied</small></p>`).openOn(map);
+  });
+}
+
+/* Satellite toggle */
+const toggleSatellite = document.getElementById("toggleSatellite");
+toggleSatellite.addEventListener("click", () => {
+  const on = toggleSatellite.getAttribute("aria-pressed") !== "true";
+  toggleSatellite.setAttribute("aria-pressed", String(on));
+  if (on) { map.removeLayer(baseOSM); baseSat.addTo(map); }
+  else    { map.removeLayer(baseSat); baseOSM.addTo(map); }
+  if (currentOverlay) currentOverlay.bringToFront();
+});
+
+/* Panel collapse */
+const panelToggle = document.getElementById("panelToggle");
+const panel = document.getElementById("panel");
+function togglePanel() {
+  const collapsed = panel.classList.toggle("collapsed");
+  panelToggle.setAttribute("aria-expanded", String(!collapsed));
+  panelToggle.textContent = collapsed ? "SHOW" : "HIDE";
+}
+panelToggle.addEventListener("click", e => { e.stopPropagation(); togglePanel(); });
+document.getElementById("panelHeader").addEventListener("click", togglePanel);
+if (window.matchMedia("(max-width: 560px)").matches) togglePanel();  // map first on phones
+
+/* Hint dismiss */
+document.getElementById("hintClose").addEventListener("click",
+  () => tileHint.classList.remove("visible"));
+</script>
+</body>
+</html>

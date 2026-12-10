@@ -1,0 +1,4 @@
+scans/*
+!scans/README.md
+*.aux.xml
+node_modules/

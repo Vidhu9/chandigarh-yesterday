@@ -1,0 +1,11 @@
+# GCPs for ams-1955 — AMS Series U502 NH 43-8 Ambala (1:250,000)
+# Format: pixel_x  pixel_y  lon  lat   (pixel origin = top-left of the scan)
+# Fill with tools/gcp_picker.html (choose the preset, click the neatline corners
+# NW → NE → SE → SW, then a few graticule crosses), or edit by hand.
+# Sheet corners (provisional — confirm against the printed graticule first):
+#   NW  76.5  31
+#   NE  78  31
+#   SE  78  30
+#   SW  76.5  30
+# With 6+ well-spread points the warp uses thin plate spline; with 4–5 it uses
+# a first-order polynomial. Uncommented lines below are the points used.

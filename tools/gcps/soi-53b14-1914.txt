@@ -1,0 +1,11 @@
+# GCPs for soi-53b14-1914 — Survey of India one-inch 53 B/14 (1914)
+# Format: pixel_x  pixel_y  lon  lat   (pixel origin = top-left of the scan)
+# Fill with tools/gcp_picker.html (choose the preset, click the neatline corners
+# NW → NE → SE → SW, then a few graticule crosses), or edit by hand.
+# Sheet corners (provisional — confirm against the printed graticule first):
+#   NW  76.75  30.75
+#   NE  77  30.75
+#   SE  77  30.5
+#   SW  76.75  30.5
+# With 6+ well-spread points the warp uses thin plate spline; with 4–5 it uses
+# a first-order polynomial. Uncommented lines below are the points used.
