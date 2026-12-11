@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Dev helper: shows one window of a large public image at 1:1 so a browser screenshot can copy it.
+     crop.html?src=<image url>&x=<left px>&y=<top px>  (the page title reports the image's full size) -->
+<html><head><meta charset="utf-8"><title>crop</title>
+<style>html,body{margin:0;padding:0;overflow:hidden;background:#000}#v{position:fixed;inset:0;overflow:hidden}
+#i{position:absolute;left:0;top:0;image-rendering:pixelated;max-width:none}</style></head>
+<body><div id="v"><img id="i" alt=""></div>
+<script>
+const q=new URLSearchParams(location.search),i=document.getElementById("i");
+const s=q.get("src")||"";
+if(/^https:\/\/ims\.cr\.usgs\.gov\/browse\//.test(s)){
+  i.onload=()=>{document.title=`size ${i.naturalWidth}x${i.naturalHeight}`;};
+  i.style.left=-(+q.get("x")||0)+"px"; i.style.top=-(+q.get("y")||0)+"px"; i.src=s;
+}
+</script></body></html>
