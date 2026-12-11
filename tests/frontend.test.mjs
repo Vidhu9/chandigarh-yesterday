@@ -74,8 +74,19 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
   assert.deepEqual(buttons(t.d), []); ok("no timeline when no era is built");
     assert.equal(t.d.getElementById("compareSection").hidden, true); assert.equal(t.d.getElementById("swipe").hidden, true); ok("compare controls hidden with no overlay");
   assert.equal(t.d.getElementById("tileHint").classList.contains("visible"), false); ok("no dev banner for visitors");
-  assert.equal(t.d.getElementById("toggleVillages").hidden, true);
-  assert.equal(t.d.querySelectorAll(".village-dot").length, 0); ok("unverified villages not shown publicly");
+  assert.equal(t.d.getElementById("toggleVillages").hidden, false);
+  assert.equal(t.d.querySelectorAll(".leaflet-marker-icon .village-dot").length, 35); ok("visitors see the 35 verified villages");
+  assert.equal(t.d.getElementById("villageLegend").hidden, false); ok("village legend shows");
+  {
+    const V = t.w.eval("VILLAGES");
+    assert.ok(V.filter(v => v.verified).every(v => v.lat && v.lng && v.story && v.source && ["lost", "standing"].includes(v.fate)));
+    ok("every verified village has a spot, story, source and fate");
+    assert.equal(t.d.querySelectorAll(".leaflet-marker-icon[title^='Bara Raipur']").length, 0); ok("unverified villages not shown publicly");
+    t.d.querySelector(".leaflet-marker-icon[title='Burail']").click();
+    const pop = t.d.querySelector(".leaflet-popup-content").textContent;
+    assert.match(pop, /Burail/); assert.match(pop, /Still standing/); assert.match(pop, /Source:/); ok("village popup shows fate and source");
+    t.w.eval("map").closePopup();
+  }
   assert.equal(t.d.getElementById("layerCredits").hidden, true);
   assert.ok(!t.logs.some(([k]) => k === "jsdomError"), JSON.stringify(t.logs));  ok("no script errors");
   t.close();
@@ -86,12 +97,12 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
   assert.ok(t.d.getElementById("tileHint").classList.contains("visible")); ok("dev banner shows with ?dev");
   assert.match(t.d.getElementById("hintText").textContent, /soi-1915, ams-1955/);
   assert.equal(t.d.getElementById("toggleVillages").hidden, false);
-  assert.equal(t.d.querySelectorAll(".village-dot").length, 16); ok("?dev shows all 16 located villages");
+  assert.equal(t.d.querySelectorAll(".leaflet-marker-icon .village-dot").length, 47); ok("?dev shows all 47 located villages");
   assert.ok(t.logs.some(([, m]) => m.includes("Villages without coordinates")));
   t.w.eval("map").fire("click", { latlng: t.w.L.latLng(30.7, 76.8) });
   assert.match(t.d.querySelector(".leaflet-popup-content").textContent, /lat: 30\.7000, lng: 76\.8000/); ok("dev click gives lat/lng");
   t.d.getElementById("toggleVillages").click();
-  assert.equal(t.d.querySelectorAll(".village-dot").length, 0); ok("village toggle hides markers");
+  assert.equal(t.d.querySelectorAll(".leaflet-marker-icon .village-dot").length, 0); ok("village toggle hides markers");
   t.close();
 }
 // 3. One era built (1915)

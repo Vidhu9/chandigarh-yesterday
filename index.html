@@ -143,13 +143,25 @@
   .chip[aria-pressed="true"] { border-color: var(--ochre); background: var(--ochre); color: var(--ink); }
 
   /* ---- Village markers ---- */
+  .village-hit { display: flex; align-items: center; justify-content: center; }
   .village-dot {
+    display: inline-block;
     width: 12px; height: 12px;
-    background: var(--ochre);
-    border: 2px solid var(--ink);
     border-radius: 50%;
-    box-shadow: 0 1px 3px rgba(38,36,31,.4);
+    box-sizing: border-box;
+    box-shadow: 0 0 0 2px var(--plaster), 0 1px 4px rgba(38,36,31,.45);
+    transition: transform .15s ease;
   }
+  .village-dot.is-standing { background: var(--ochre); border: 2px solid var(--ink); }
+  .village-dot.is-lost { background: var(--plaster); border: 3px solid var(--brick); }
+  .village-hit:hover .village-dot, .village-hit:focus .village-dot { transform: scale(1.3); }
+  .village-legend {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+    margin: 8px 0 0; font-size: .8rem; color: var(--ink);
+  }
+  .village-legend .village-dot { width: 10px; height: 10px; box-shadow: none; }
+  .village-legend .village-dot.is-lost { border-width: 2px; margin-left: 6px; }
+  .village-legend .legend-hint { flex-basis: 100%; font-style: italic; color: var(--blue); }
   .leaflet-popup-content-wrapper {
     background: var(--panel-bg); color: var(--ink);
     border: 1px solid var(--ink); border-radius: var(--radius);
@@ -160,9 +172,15 @@
   .popup-title {
     font-family: var(--font-display); font-weight: 600;
     letter-spacing: .08em; text-transform: uppercase; font-size: .8rem;
-    color: var(--brick); margin: 0 0 4px;
+    color: var(--ink); margin: 0 0 2px;
   }
   .popup-body { font-size: .86rem; line-height: 1.5; margin: 0; }
+  .popup-fate {
+    margin: 0 0 6px; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase;
+  }
+  .popup-fate.is-standing { color: #7a5a17; }
+  .popup-fate.is-lost { color: var(--brick); }
+  .popup-source { margin: 8px 0 0; font-size: .72rem; line-height: 1.4; color: var(--blue); }
   .popup-unverified { font-style: italic; color: var(--blue); margin-top: 6px; font-size: .78rem; }
 
   /* ---- Dev-only hint banner (shown only with ?dev) ---- */
@@ -287,9 +305,15 @@
 
     <p class="section-label">Show</p>
     <div class="chips">
-      <button class="chip" id="toggleVillages" aria-pressed="false" hidden>The 24 villages</button>
+      <button class="chip" id="toggleVillages" aria-pressed="false" hidden>The villages</button>
       <button class="chip" id="toggleSatellite" aria-pressed="false">Satellite base</button>
     </div>
+
+    <p class="village-legend" id="villageLegend" hidden>
+      <span class="village-dot is-standing" aria-hidden="true"></span> Still standing
+      <span class="village-dot is-lost" aria-hidden="true"></span> Lost to the city
+      <span class="legend-hint">Tap a dot for its story.</span>
+    </p>
 
     <p class="section-label">Elsewhere</p>
     <ul class="links" id="links"></ul>
@@ -355,55 +379,157 @@ const LINKS = [
   { label: "Corbusier master plan — Chandigarh Architecture Museum", href: "https://chandigarh.gov.in/departments/tourism/architecture-museum" }
 ];
 
-/* The ~24 villages acquired for the Capital Project, 1950–52.
-   verified: true  → coords + story checked against the 1915 SoI overlay AND
-                     the gazetteer. Only verified villages are shown to the
-                     public; open the site with ?dev to see all of them.
-   lat/lng null    → not yet located. Open the site with ?dev, switch to the
-   1915 era, click the abadi on the sheet, paste the coords here. */
+/* The villages of the Capital Project site.
+   Each marker sits on the village's abadi as drawn on the 1915 Survey of
+   India sheet. verified: true means the name and spot were read off the
+   1915 sheet AND the story comes from the source named in `source`.
+   Only verified villages are shown to the public; ?dev shows all of them.
+   fate: "lost" = cleared for the city; "standing" = still there today. */
+const SRC = {
+  tribune:  "The Tribune, “Chandigarh the revenant”",
+  hillpost: "Hill Post, “Buried heritage” (2026)",
+  district: "Chandigarh district administration village list",
+  census01: "Census of India 2001, Chandigarh district handbook",
+  rural11:  "The Tribune, Dec 2015, on the 2011 census",
+  soi1915:  "Survey of India sheet, 1915",
+  soi1960:  "Survey of India sheet, 1960"
+};
 const VILLAGES = [
-  { name: "Burail",  lat: 30.7178, lng: 76.7752, verified: false,
-    story: "One of the few villages left standing — its lal dora still sits inside Sector 45, a medieval street grid inside the modernist one." },
-  { name: "Attawa",  lat: 30.7266, lng: 76.7570, verified: false,
-    story: "Survives within Sector 42. Older than the city around it by centuries." },
-  { name: "Kajheri", lat: 30.7101, lng: 76.7457, verified: false,
-    story: "Absorbed into Sector 52 as the city expanded south." },
-  { name: "Badheri", lat: 30.7290, lng: 76.7475, verified: false,
-    story: "Survives as an urban village in Sector 41." },
-  { name: "Buterla", lat: 30.7335, lng: 76.7440, verified: false,
-    story: "Sector 41. Its abadi sits between the modern housing blocks." },
-  { name: "Palsora", lat: 30.7085, lng: 76.7385, verified: false,
-    story: "Sector 55/56, on the city's south-western edge." },
-  { name: "Maloya",  lat: 30.7170, lng: 76.7180, verified: false,
-    story: "Absorbed in the third phase; still named on today's map." },
-  { name: "Dadu Majra", lat: 30.7300, lng: 76.7100, verified: false,
-    story: "Western edge of the plan, beside the later colony of the same name." },
-  { name: "Hallo Majra", lat: 30.6980, lng: 76.8080, verified: false,
-    story: "South-east, between the industrial area and the airport." },
-  { name: "Behlana", lat: 30.6900, lng: 76.7950, verified: false,
-    story: "Its fields became the airfield." },
-  { name: "Raipur Khurd", lat: 30.6970, lng: 76.8170, verified: false,
-    story: "Beside the airport boundary." },
-  { name: "Raipur Kalan", lat: 30.7310, lng: 76.8460, verified: false,
-    story: "East, near the Panchkula boundary." },
-  { name: "Khuda Ali Sher", lat: 30.7570, lng: 76.7600, verified: false,
-    story: "North-west, in the shadow of the Shivaliks near the Patiala-ki-Rao." },
-  { name: "Kaimbwala", lat: 30.7620, lng: 76.8090, verified: false,
-    story: "On the north bank of the Sukhna Choe, before the lake existed." },
-  { name: "Nagla", lat: 30.7452, lng: 76.7884, verified: false,
-    story: "One of the villages razed for the first sectors. Its fields lie somewhere beneath the Capitol Complex approach." },
-  { name: "Chandigarh (village)", lat: 30.7580, lng: 76.8330, verified: false,
-    story: "The village near Chandi Mandir temple that gave the new capital its name, though it lay outside the plan itself." },
-  /* Razed villages, not yet located — find them on the 1915 sheet: */
-  { name: "Kanji Majra", lat: null, lng: null, verified: false, story: "" },
-  { name: "Rurki",       lat: null, lng: null, verified: false, story: "" },
-  { name: "Kailar",      lat: null, lng: null, verified: false, story: "" },
-  { name: "Shahzadpur",  lat: null, lng: null, verified: false, story: "" },
-  { name: "Sainj",       lat: null, lng: null, verified: false, story: "" },
-  { name: "Mehla Majra", lat: null, lng: null, verified: false, story: "" },
-  { name: "Gurdaspura",  lat: null, lng: null, verified: false, story: "" },
-  { name: "Fatehgarh",   lat: null, lng: null, verified: false, story: "" },
-  { name: "Salahpur",    lat: null, lng: null, verified: false, story: "" }
+  /* Lost to the city */
+  { name: "Rurki", lat: 30.7327, lng: 76.7807, verified: true, fate: "lost",
+    story: "Its fields became Sector 17, the heart of the new city. The bus stand roundabout and the cinemas stand on land the village farmed until 1951.",
+    source: SRC.tribune },
+  { name: "Kalibar", lat: 30.7419, lng: 76.7968, verified: true, fate: "lost",
+    story: "Sector 8 was laid out on its land. Its families were moved to Raipur Kalan, on the city's edge.",
+    source: SRC.tribune },
+  { name: "Saini Majra", lat: 30.7534, lng: 76.7568, verified: true, fate: "lost",
+    story: "Sector 25 was built over its land. Its people were resettled at Manauli, in today's Mohali district.",
+    source: SRC.tribune },
+  { name: "Kanji Majra", lat: 30.7582, lng: 76.7646, verified: true, fate: "lost",
+    story: "Its land, with part of Dhanas, became Panjab University. Two of the village's wells ended up inside the campus.",
+    source: SRC.tribune },
+  { name: "Shahzadpur", lat: 30.7604, lng: 76.7805, verified: true, fate: "lost",
+    story: "The PGI hospital and Punjab Engineering College stand on its land and Khuda Jassu's. Farmers were paid Rs 432 an acre.",
+    source: SRC.tribune },
+  { name: "Ram Nagar", lat: 30.7401, lng: 76.8118, verified: true, fate: "lost",
+    story: "Also called Bhangi Majra. The Punjab Governor's house was built on its land, and police fired on farmers who protested the acquisition.",
+    source: SRC.tribune },
+  { name: "Bajwari Karamchand", lat: 30.7379, lng: 76.7668, verified: true, fate: "lost",
+    story: "Cleared in the first phase of the city, which began in 1950. On the 1960 sheet the first houses of the new city sit right on its site.",
+    source: `${SRC.hillpost}; ${SRC.soi1960}` },
+  { name: "Nagla", lat: 30.7318, lng: 76.7994, verified: true, fate: "lost",
+    story: "One of the villages cleared in the first phase. By 1960 new sector roads already ran across its site.",
+    source: `${SRC.hillpost}; ${SRC.soi1960}` },
+  { name: "Kailar", lat: 30.7479, lng: 76.7687, verified: true, fate: "lost",
+    story: "Cleared in the first phase. On the 1960 sheet the sector grid is drawn straight across its fields.",
+    source: `${SRC.hillpost}; ${SRC.soi1960}` },
+  { name: "Kheri", lat: 30.7165, lng: 76.7799, verified: true, fate: "lost",
+    story: "Cleared in the first phase. The 1960 sheet shows only a few scattered marks where its houses stood.",
+    source: `${SRC.hillpost}; ${SRC.soi1960}` },
+  { name: "Gurdaspura", lat: 30.7151, lng: 76.8009, verified: true, fate: "lost",
+    story: "Displaced in the first phase. By 1960 a tube well and a power substation stood near its site.",
+    source: `${SRC.hillpost}; ${SRC.soi1960}` },
+  { name: "Dalheri Jattan", lat: 30.7170, lng: 76.8104, verified: true, fate: "lost",
+    story: "It had a twin, Dalheri Rajputan, just to the south. Dalheri Jattan was cleared in the first phase, and a substation marks its site on the 1960 sheet.",
+    source: `${SRC.hillpost}; ${SRC.soi1960}` },
+  { name: "Mehla Majra", lat: 30.7608, lng: 76.7971, verified: true, fate: "lost",
+    story: "Mahla Majra on the 1915 sheet, in open fields south of Kansal. It is listed among the villages cleared in the first phase.",
+    source: SRC.hillpost },
+  { name: "Shahpur", lat: 30.7427, lng: 76.7496, verified: true, fate: "lost",
+    story: "Still standing on the 1960 sheet, beside the new sectors. It was cleared in the second phase of acquisition, from 1960.",
+    source: `${SRC.hillpost}; ${SRC.soi1960}` },
+  { name: "Bajwara", lat: 30.7338, lng: 76.7633, verified: true, fate: "lost",
+    story: "In 1960 it was still there, right next to the first finished sectors, until the second phase of acquisition took it.",
+    source: `${SRC.hillpost}; ${SRC.soi1960}` },
+
+  /* Still standing */
+  { name: "Kansal", lat: 30.7641, lng: 76.8108, verified: true, fate: "standing",
+    story: "Gave 1,350 acres to the capital project, but its houses were spared. It now lies just across the line in Punjab.",
+    source: `${SRC.tribune}; ${SRC.hillpost}` },
+  { name: "Kaimbwala", lat: 30.7577, lng: 76.8251, verified: true, fate: "standing",
+    story: "About 500 of its 900 acres were acquired, and Sukhna Lake sits on its land. The village itself still stands below the hills.",
+    source: SRC.tribune },
+  { name: "Burail", lat: 30.7080, lng: 76.7625, verified: true, fate: "standing",
+    story: "One of the biggest villages on the 1915 sheet, with its own post office. The planners left it standing, and Sector 45 now surrounds it.",
+    source: `${SRC.soi1915}; ${SRC.district}` },
+  { name: "Attawa", lat: 30.7276, lng: 76.7513, verified: true, fate: "standing",
+    story: "Spelled Atawa on the old sheets. It is still a village, next to today's Sector 42.",
+    source: SRC.district },
+  { name: "Badheri", lat: 30.7320, lng: 76.7359, verified: true, fate: "standing",
+    story: "In 1915 it sat on the main road heading west. It is still a village, now in Sector 41.",
+    source: SRC.district },
+  { name: "Buterla", lat: 30.7327, lng: 76.7415, verified: true, fate: "standing",
+    story: "Badheri's neighbour on the 1915 sheet, and like Badheri it is still a village today, in Sector 41.",
+    source: SRC.district },
+  { name: "Palsora", lat: 30.7316, lng: 76.7293, verified: true, fate: "standing",
+    story: "Palsaura on the 1915 sheet. It is still a village, and had more than 5,000 people in 2001.",
+    source: `${SRC.district}; ${SRC.census01}` },
+  { name: "Kajheri", lat: 30.7151, lng: 76.7387, verified: true, fate: "standing",
+    story: "In 1915 it sat beside a winding stream. Still a village, now in Sector 52, with more than 5,000 people in 2001.",
+    source: `${SRC.district}; ${SRC.census01}` },
+  { name: "Maloya", lat: 30.7545, lng: 76.7171, verified: true, fate: "standing",
+    story: "Maloia on the 1915 sheet, near the Patiali Rao stream. Still a village on the city's western edge, with more than 5,000 people in 2001.",
+    source: `${SRC.district}; ${SRC.census01}` },
+  { name: "Dadu Majra", lat: 30.7578, lng: 76.7326, verified: true, fate: "standing",
+    story: "In 1915 it sat on the bank of the Patiali Rao. It is still a village, on the city's north-western edge.",
+    source: SRC.district },
+  { name: "Dhanas", lat: 30.7687, lng: 76.7567, verified: true, fate: "standing",
+    story: "Part of its land went to Panjab University, but the village stayed. The 2011 census still counted it as rural, one of only six such villages in Chandigarh.",
+    source: `${SRC.tribune}; ${SRC.rural11}` },
+  { name: "Sarangpur", lat: 30.7802, lng: 76.7582, verified: true, fate: "standing",
+    story: "On the north-western edge, near the Patiali Rao. The 2011 census still counted it as a rural village.",
+    source: SRC.rural11 },
+  { name: "Khuda Lahora", lat: 30.7763, lng: 76.7732, verified: true, fate: "standing",
+    story: "Lohora on the 1915 sheet. It still stands just north of the PGI hospital, by the Patiali Rao.",
+    source: `${SRC.soi1915}; ${SRC.census01}` },
+  { name: "Khuda Jassu", lat: 30.7743, lng: 76.7747, verified: true, fate: "standing",
+    story: "Part of its land went to the PGI hospital and the engineering college, but the village itself still stands.",
+    source: SRC.tribune },
+  { name: "Khuda Ali Sher", lat: 30.7746, lng: 76.8131, verified: true, fate: "standing",
+    story: "Khoda Ali Sher on the 1915 sheet, at the foot of the Shivalik hills. It is still a village today.",
+    source: SRC.census01 },
+  { name: "Hallo Majra", lat: 30.6907, lng: 76.8024, verified: true, fate: "standing",
+    story: "Halo Majra on the 1915 sheet. Still a village on the city's southern side, with more than 5,000 people in 2001.",
+    source: `${SRC.district}; ${SRC.census01}` },
+  { name: "Behlana", lat: 30.6775, lng: 76.7999, verified: true, fate: "standing",
+    story: "Bahlana on the 1915 sheet. Still a village today, right beside the airport, with more than 5,000 people in 2001.",
+    source: `${SRC.district}; ${SRC.census01}` },
+  { name: "Daria", lat: 30.6991, lng: 76.8187, verified: true, fate: "standing",
+    story: "Darya on the 1915 sheet, near the Sukhna Choe. Still a village, close to today's railway station, with more than 5,000 people in 2001.",
+    source: `${SRC.district}; ${SRC.census01}` },
+  { name: "Raipur Khurd", lat: 30.6789, lng: 76.8133, verified: true, fate: "standing",
+    story: "Chhota Raipur on the 1915 sheet: chhota and khurd both mean small. It is still a village today.",
+    source: SRC.district },
+  { name: "Mani Majra", lat: 30.7152, lng: 76.8397, verified: true, fate: "standing",
+    story: "Already a small town in 1915, with its own dispensary marked on the sheet. In 2001 it was merged into Chandigarh town.",
+    source: `${SRC.soi1915}; ${SRC.census01}` },
+
+  /* Not yet verified: on the 1915 sheet, but the story or today's identity
+     is unclear or the sources disagree. Shown only with ?dev. */
+  { name: "Bara Raipur (Raipur Kalan?)", lat: 30.6848, lng: 76.8271, verified: false, fate: "standing",
+    story: "Bara Raipur on the 1915 sheet. Probably today's Raipur Kalan, not yet confirmed.", source: SRC.soi1915 },
+  { name: "Mauli (Mauli Jagran?)", lat: 30.6924, lng: 76.8277, verified: false, fate: "standing",
+    story: "Mauli on the 1915 sheet. Link to today's Mauli Jagran not yet confirmed.", source: SRC.soi1915 },
+  { name: "Faidan", lat: 30.6921, lng: 76.7715, verified: false, fate: "standing",
+    story: "Phedan on the 1915 sheet. One source lists it as displaced, another as a current village.", source: SRC.soi1915 },
+  { name: "Karsan", lat: 30.6916, lng: 76.7859, verified: false, fate: "standing",
+    story: "Kursan on the 1915 sheet. Sources disagree on whether it was cleared.", source: SRC.soi1915 },
+  { name: "Bair Majra", lat: 30.6841, lng: 76.7784, verified: false, fate: "standing",
+    story: "On the 1915 sheet. Sources disagree on whether it was cleared.", source: SRC.soi1915 },
+  { name: "Kanthala", lat: 30.7055, lng: 76.7891, verified: false, fate: "lost",
+    story: "Khantala on the 1915 and 1960 sheets. Said to have been cleared from 1960; not yet confirmed.", source: SRC.soi1915 },
+  { name: "Jaipur", lat: 30.7008, lng: 76.8004, verified: false, fate: "lost",
+    story: "On the 1915 and 1960 sheets. Possibly the Jaipura cleared from 1960; not yet confirmed.", source: SRC.soi1915 },
+  { name: "Dalheri Rajputan", lat: 30.7036, lng: 76.8084, verified: false, fate: "lost",
+    story: "Listed as cleared in the first phase, yet still named on the 1960 sheet.", source: SRC.soi1915 },
+  { name: "Fatehgarh", lat: 30.7201, lng: 76.7665, verified: false, fate: "lost",
+    story: "On the 1915 and 1960 sheets. Fate not yet confirmed.", source: SRC.soi1915 },
+  { name: "Bajwari Bakhta", lat: 30.7391, lng: 76.7569, verified: false, fate: "lost",
+    story: "On the 1915 sheet. Fate not yet confirmed.", source: SRC.soi1915 },
+  { name: "Hamirgarh", lat: 30.7296, lng: 76.8124, verified: false, fate: "lost",
+    story: "On the 1915 sheet, gone by 1960. No written source found yet.", source: SRC.soi1915 },
+  { name: "Chuharpur", lat: 30.6719, lng: 76.8076, verified: false, fate: "lost",
+    story: "On the 1915 sheet. Fate not yet confirmed.", source: SRC.soi1915 }
 ];
 
 const CHD_CENTER = [30.7400, 76.7800];   // the Capital Project site and its villages
@@ -648,20 +774,28 @@ opacitySlider.addEventListener("input", () => {
 });
 
 /* Village markers. The public site shows only villages whose location and
-   story have been checked; ?dev shows every located village. */
-const villageIcon = L.divIcon({ className: "", html: '<div class="village-dot"></div>',
-                                iconSize: [12, 12], iconAnchor: [6, 6] });
+   story have been checked; ?dev shows every located village. A 26 px tap
+   area wraps the 12 px dot so it is easy to hit on a phone. */
+const villageIcon = fate => L.divIcon({ className: "village-hit",
+  html: `<div class="village-dot ${fate === "lost" ? "is-lost" : "is-standing"}"></div>`,
+  iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -8] });
 const shownVillages = VILLAGES.filter(v => v.lat != null && (DEV || v.verified));
 const villageLayer = L.layerGroup(shownVillages.map(v =>
-  L.marker([v.lat, v.lng], { icon: villageIcon, alt: v.name })
-   .bindPopup(`<p class="popup-title">${v.name}</p><p class="popup-body">${v.story}</p>` +
-              (v.verified ? "" : `<p class="popup-body popup-unverified">Location approximate — not yet checked against the 1915 sheet.</p>`))
+  L.marker([v.lat, v.lng], { icon: villageIcon(v.fate), alt: v.name, title: v.name, riseOnHover: true })
+   .bindPopup(`<p class="popup-title">${v.name}</p>` +
+              `<p class="popup-fate ${v.fate === "lost" ? "is-lost" : "is-standing"}">${v.fate === "lost" ? "Lost to the city" : "Still standing"}</p>` +
+              `<p class="popup-body">${v.story}</p>` +
+              `<p class="popup-source">Source: ${v.source}</p>` +
+              (v.verified ? "" : `<p class="popup-body popup-unverified">Not yet verified, hidden from visitors.</p>`),
+              { maxWidth: 260, autoPanPaddingTopLeft: [16, 110], autoPanPaddingBottomRight: [16, 120] })
 ));
 
 const toggleVillages = document.getElementById("toggleVillages");
+const villageLegend = document.getElementById("villageLegend");
 if (shownVillages.length) {
   toggleVillages.hidden = false;
   toggleVillages.textContent = DEV ? `Villages (${shownVillages.length}, dev)` : "The villages";
+  villageLegend.hidden = false;
   toggleVillages.setAttribute("aria-pressed", "true");
   villageLayer.addTo(map);
 }

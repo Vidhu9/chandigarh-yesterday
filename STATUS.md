@@ -40,8 +40,15 @@
    otherwise re-run the line fit
 2. Esri Wayback era (2014 onwards, free with a free ArcGIS developer key)
 3. Corona / Hexagon / Landsat eras from USGS EarthExplorer (free login)
-4. ?dev on the 1915 era: place the 9 un-located villages; gazetteer-check
-   stories and set verified: true one by one
+4. Villages (Dec 11): 35 verified and public. Each marker sits on the abadi
+   read off the 1915 sheet; stories come from The Tribune ("Chandigarh the
+   revenant"), Hill Post (2026, first and second phase lists, cross-checked
+   against the 1960 sheet), the district administration's village list and
+   the 2001 census handbook. 12 more are in VILLAGES with verified: false
+   (?dev only): Bara Raipur, Mauli, Faidan, Karsan, Bair Majra, Kanthala,
+   Jaipur, Dalheri Rajputan, Fatehgarh, Bajwari Bakhta, Hamirgarh, Chuharpur.
+   The old guessed list (wrong spots by up to 2 km, a made-up "Chandigarh
+   village") was replaced.
 5. Spyglass mode (a round lens of the old map under the pointer)
 
 ## Dead ends (don't re-suggest)
