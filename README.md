@@ -23,7 +23,7 @@ chandigarh-yesterday/
 
 ## Licensing rule
 
-Pre-1960 Survey of India sheets are treated as public domain and may be tiled. Post-1960 SoI sheets are **link-out only** (the `LINKS` block in `index.html`) — never tiled. AMS sheets are US government work, public domain. The Zenodo scans are CC BY: the credit line is written from the record's own author list by `fetch_zenodo_53b.sh`.
+Survey of India sheets more than 60 years old may be tiled: Indian copyright on government works runs 60 years from the year after publication, so a 1960 sheet has been public domain since 2021. Newer SoI sheets are **link-out only** (the `LINKS` block in `index.html`) — never tiled. AMS sheets are US government work, public domain. The Zenodo scans are CC BY: the credit line is written from the record's own author list by `fetch_zenodo_53b.sh`.
 
 ## Build an era
 
@@ -39,7 +39,7 @@ Each build warps to EPSG:3857, clips to the city (`CLIP_TE`, default `76.65 30.6
 
 `VILLAGES` in `index.html` lists the ~24 villages acquired for the Capital Project. Visitors only see villages marked `verified: true` (location checked on the 1915 overlay **and** story checked against the gazetteer). Open the site with `?dev` to see every located village, a banner for eras without tiles, and click-to-copy lat/lng for placing the rest.
 
-The 1915 era is four one-inch sheets: 53 B/13–14 (76°45'–77°E) hold the city centre and the east; 53 B/9–10 (76°30'–76°45'E) hold the western villages (Dadu Majra, Maloya, Palsora, Kajheri, Badheri, Buterla). All four have 1914–15 editions in Zenodo record 8395738 (John Brown, CC BY 4.0); the 1960-and-later editions there are link-out only.
+The 1915 era is four one-inch sheets: 53 B/13–14 (76°45'–77°E) hold the city centre and the east; 53 B/9–10 (76°30'–76°45'E) hold the western villages (Dadu Majra, Maloya, Palsora, Kajheri, Badheri, Buterla). All four have 1914–15 editions in Zenodo record 8395738 (John Brown, CC BY 4.0); editions under 60 years old are link-out only.
 
 ## Test
 

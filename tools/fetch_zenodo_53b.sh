@@ -7,7 +7,8 @@
 #   ./tools/fetch_zenodo_53b.sh            # 53 B/9, 10 (1914), 13 (1915), 14 (1914)
 #   ./tools/fetch_zenodo_53b.sh 13 14      # just the eastern pair
 # 53 B/9-10 cover west of 76°45'E (Dadu Majra, Maloya, Palsora, Badheri...).
-# Pre-1960 SoI only — that's the licensing rule. Needs curl + python3.
+# Only sheets 60+ years old (Indian copyright on government works runs 60 years
+# from the year after publication). Needs curl + python3.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 REC=8395738
@@ -35,8 +36,9 @@ for s in want:
         m = re.findall(r"(1[89]\d\d)", f["key"]); return int(m[0]) if m else 9999
     # oldest edition first; among equals prefer the "Ambala District" printing
     f = sorted(hits, key=lambda f: (year(f), "ambala" not in f["key"].lower()))[0]
-    if year(f) >= 1960:
-        print(f"# 53B/{s}: only post-1960 editions ({f['key']}) — link-out only, skipping", file=sys.stderr); continue
+    import datetime
+    if year(f) + 61 > datetime.date.today().year:
+        print(f"# 53B/{s}: only editions under 60 years old ({f['key']}) — link-out only, skipping", file=sys.stderr); continue
     ext = f["key"].rsplit(".", 1)[-1].lower()
     print(f"{f['links']['self']}\tscans/{names.get(s, 'soi-53b' + s.zfill(2))}.{ext}\t{f['key']}")
 md = rec["metadata"]
