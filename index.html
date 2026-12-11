@@ -546,14 +546,15 @@ L.control.zoom({ position: "bottomright" }).addTo(map);
 /* Today's street map. ?today=<key> previews another free base map without
    changing what visitors see by default (used to pick a new default). */
 const TODAY_PREVIEWS = {
+  esristreet: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+    { maxZoom: 19, attribution: "Tiles &copy; Esri &mdash; Source: Esri, HERE, Garmin, USGS, OpenStreetMap contributors and the GIS User Community" }],
+  esritopo: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+    { maxZoom: 19, attribution: "Tiles &copy; Esri &mdash; Source: Esri, HERE, Garmin, USGS, OpenStreetMap contributors and the GIS User Community" }],
+  hot: ["https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
+    { maxZoom: 19, attribution: "&copy; OpenStreetMap contributors, style by Humanitarian OpenStreetMap Team, hosted by OpenStreetMap France" }],
   topo: ["https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
     { maxZoom: 19, maxNativeZoom: 17,
-      attribution: "&copy; OpenStreetMap contributors, SRTM | Style &copy; OpenTopoMap (CC-BY-SA)" }],
-  eox: ["https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg",
-    { maxZoom: 19, maxNativeZoom: 16,
-      attribution: "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2024)" }],
-  clarity: ["https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-    { maxZoom: 19, attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community" }]
+      attribution: "&copy; OpenStreetMap contributors, SRTM | Style &copy; OpenTopoMap (CC-BY-SA)" }]
 };
 const todayKey = new URLSearchParams(location.search).get("today");
 const baseOSM = TODAY_PREVIEWS[todayKey]
@@ -562,7 +563,7 @@ const baseOSM = TODAY_PREVIEWS[todayKey]
       maxZoom: 19, attribution: "&copy; OpenStreetMap contributors"
     });
 const baseSat = L.tileLayer(
-  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+  "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
   maxZoom: 19, attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community"
 });
 baseOSM.addTo(map);
