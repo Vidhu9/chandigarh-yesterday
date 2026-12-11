@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Dev helper: lays Esri World Imagery (Clarity) tiles out at 1:1 from a known tile corner, so a browser
+     screenshot gives a reference picture with exact coordinates for lining up old photos.
+     ref.html?z=13&tx=5839&ty=3355&px=0&py=0  (px,py = pixel offset from that tile's top-left corner) -->
+<html><head><meta charset="utf-8"><title>ref</title>
+<style>html,body{margin:0;overflow:hidden;background:#000}img{position:absolute;width:256px;height:256px}</style></head>
+<body><script>
+const q=new URLSearchParams(location.search), z=+q.get("z")||13, tx=+q.get("tx")||0, ty=+q.get("ty")||0,
+      px=+q.get("px")||0, py=+q.get("py")||0;
+const nx=Math.ceil((innerWidth+px)/256)+1, ny=Math.ceil((innerHeight+py)/256)+1; let left=nx*ny;
+for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const im=new Image();
+  im.onload=im.onerror=()=>{if(--left===0)document.title="loaded";};
+  im.style.left=(i*256-px)+"px"; im.style.top=(j*256-py)+"px";
+  im.src=`https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/${z}/${ty+j}/${tx+i}`;
+  document.body.appendChild(im);}
+</script></body></html>
