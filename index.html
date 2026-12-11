@@ -543,13 +543,48 @@ const PHONE = window.matchMedia("(max-width: 560px)").matches;
 const map = L.map("map", { center: CHD_CENTER, zoom: PHONE ? 12 : 13, zoomControl: false });
 L.control.zoom({ position: "bottomright" }).addTo(map);
 
-const baseOSM = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 19, attribution: "&copy; OpenStreetMap contributors"
-});
+/* Today's street map. ?today=<key> previews another free base map without
+   changing what visitors see by default (used to pick a new default). */
+const TODAY_PREVIEWS = {
+  topo: ["https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
+    { maxZoom: 19, maxNativeZoom: 17,
+      attribution: "&copy; OpenStreetMap contributors, SRTM | Style &copy; OpenTopoMap (CC-BY-SA)" }],
+  eox: ["https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg",
+    { maxZoom: 19, maxNativeZoom: 16,
+      attribution: "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2024)" }],
+  clarity: ["https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    { maxZoom: 19, attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community" }]
+};
+const VECTOR_PREVIEWS = { positron: "positron", liberty: "liberty", bright: "bright" };
+const todayKey = new URLSearchParams(location.search).get("today");
+const baseOSM = TODAY_PREVIEWS[todayKey]
+  ? L.tileLayer(...TODAY_PREVIEWS[todayKey])
+  : L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19, attribution: "&copy; OpenStreetMap contributors"
+    });
 const baseSat = L.tileLayer(
   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
   maxZoom: 19, attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community"
 });
+if (VECTOR_PREVIEWS[todayKey]) {
+  /* OpenFreeMap vector styles: free, no key. Loaded only for this preview. */
+  const css = document.createElement("link");
+  css.rel = "stylesheet"; css.href = "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css";
+  document.head.appendChild(css);
+  const load = src => new Promise((ok, fail) => {
+    const t = document.createElement("script"); t.src = src; t.onload = ok; t.onerror = fail;
+    document.head.appendChild(t);
+  });
+  load("https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js")
+    .then(() => load("https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"))
+    .then(() => {
+      const v = L.maplibreGL({
+        style: `https://tiles.openfreemap.org/styles/${VECTOR_PREVIEWS[todayKey]}`,
+        attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      });
+      map.removeLayer(baseOSM); v.addTo(map);
+    }).catch(() => {});
+}
 baseOSM.addTo(map);
 
 /* Historical overlay handling */
