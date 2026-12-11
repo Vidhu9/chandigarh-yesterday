@@ -30,13 +30,12 @@ if [[ -z "$ONLY" || "$ONLY" == soi-1915 ]]; then
 fi
 if [[ -z "$ONLY" || "$ONLY" == soi-1960 ]]; then
   ARGS=()
-  # 1914-15 sheets first for the two corners with no 1960s sheet; the 1960s
-  # sheets go last so they sit on top.
-  for s in soi-53b10 soi-53b13-1915 soi-53b14-1960 soi-53b09-1961; do
+  # The four one-inch sheets around the city, 1951-61.
+  for s in soi-53b10-1957 soi-53b13-1951 soi-53b14-1960 soi-53b09-1961; do
     f="$(scan "$s")"
     if [[ -n "$f" ]] && filled "tools/gcps/$s.txt"; then ARGS+=("$f" "tools/gcps/$s.txt"); fi
   done
   if (( ${#ARGS[@]} )); then ./tools/merge_and_tile.sh soi-1960 10-14 "${ARGS[@]}"
-  else echo "-- soi-1960: need scans/soi-53b14-1960.jpg and/or soi-53b09-1961.jpg"; fi
+  else echo "-- soi-1960: need scans/soi-53b{10-1957,13-1951,14-1960,09-1961}.jpg"; fi
 fi
 echo "==> tiles/:"; du -sh tiles/*/ 2>/dev/null || echo "   (none yet)"

@@ -23,12 +23,11 @@
   (checked against an interior 15' cross to 1 px); tiled z9–12 over the same extent (82 tiles).
   The scan is ~57 m/px, so this layer is soft when zoomed in
 
-- 1960 layer built (Dec 11): SoI 53 B/14 7th ed. 1960 and 53 B/9 5th ed. 1961
-  (licensing rule moved to "60+ years old" on Vidhu's say), 16 line-fit GCPs
-  each, tiled z10–14. Burail, Mani Majra and Sukhna Choe line up with 1915.
-  53 B/10 (1957) and 53 B/13 (1951) exist only inside the big 53 Quad zip
-  (Zenodo 18139478), so the 1914-15 sheets of the same series fill those
-  two quarters (stated in the note and credit)
+- 1960 layer (Dec 11): four SoI one-inch sheets, 53 B/13 1951, 53 B/10 1957,
+  53 B/14 1960, 53 B/9 1961 (licensing rule "60+ years old" on Vidhu's say),
+  16 line-fit GCPs each, tiled z10-14. Roads, rivers and the printed grid
+  carry across the joins. The 1951 and 1957 sheets came from Zenodo 10460334
+  (single files); the NE sheet predates the city, which the note says
 - Look (Dec 11, after Vidhu found the patchy 1960 view unpleasant): the old
   side of the divider sits on plain map paper, never today's map; the view is
   held on the eras' area (min zoom, max bounds); levels.py evens each sheet's
