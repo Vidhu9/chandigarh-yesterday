@@ -543,7 +543,7 @@ const PHONE = window.matchMedia("(max-width: 560px)").matches;
 const map = L.map("map", { center: CHD_CENTER, zoom: PHONE ? 12 : 13, zoomControl: false });
 L.control.zoom({ position: "bottomright" }).addTo(map);
 
-/* Today's street map. ?today=<key> previews another free base map without
+/* Today's street map: Esri World Street Map. ?today=<key> previews another free base map without
    changing what visitors see by default (used to pick a new default). */
 const TODAY_PREVIEWS = {
   esristreet: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
@@ -559,9 +559,7 @@ const TODAY_PREVIEWS = {
 const todayKey = new URLSearchParams(location.search).get("today");
 const baseOSM = TODAY_PREVIEWS[todayKey]
   ? L.tileLayer(...TODAY_PREVIEWS[todayKey])
-  : L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19, attribution: "&copy; OpenStreetMap contributors"
-    });
+  : L.tileLayer(...TODAY_PREVIEWS.esristreet);
 const baseSat = L.tileLayer(
   "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
   maxZoom: 19, attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community"
