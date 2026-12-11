@@ -28,4 +28,13 @@ if [[ -z "$ONLY" || "$ONLY" == soi-1915 ]]; then
     ./tools/merge_and_tile.sh soi-1915 10-14 "${ARGS[@]}"
   else echo "-- soi-1915: run tools/fetch_zenodo_53b.sh, then fill tools/gcps/soi-53b1*.txt"; fi
 fi
+if [[ -z "$ONLY" || "$ONLY" == soi-1960 ]]; then
+  ARGS=()
+  for s in soi-53b14-1960 soi-53b09-1961; do
+    f="$(scan "$s")"
+    if [[ -n "$f" ]] && filled "tools/gcps/$s.txt"; then ARGS+=("$f" "tools/gcps/$s.txt"); fi
+  done
+  if (( ${#ARGS[@]} )); then ./tools/merge_and_tile.sh soi-1960 10-14 "${ARGS[@]}"
+  else echo "-- soi-1960: need scans/soi-53b14-1960.jpg and/or soi-53b09-1961.jpg"; fi
+fi
 echo "==> tiles/:"; du -sh tiles/*/ 2>/dev/null || echo "   (none yet)"

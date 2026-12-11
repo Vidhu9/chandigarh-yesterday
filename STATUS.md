@@ -23,6 +23,13 @@
   (checked against an interior 15' cross to 1 px); tiled z9–12 over the same extent (82 tiles).
   The scan is ~57 m/px, so this layer is soft when zoomed in
 
+- 1960 layer built (Dec 11): SoI 53 B/14 7th ed. 1960 and 53 B/9 5th ed. 1961
+  (licensing rule moved to "60+ years old" on Vidhu's say), 16 line-fit GCPs
+  each, tiled z10–14. Burail, Mani Majra and Sukhna Choe line up with 1915.
+  53 B/10 (1957) and 53 B/13 (1951) exist only inside the big 53 Quad zip
+  (Zenodo 18139478), so those two corners are empty for now
+- Compare any two eras: "Against" picker in the panel and on the divider
+
 ## Next
 1. Optional: swap in the full-size Zenodo 8395738 originals (the uploads
    were compressed to ~1.4 MB); same GCPs work only if the pixel size matches,
