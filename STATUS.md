@@ -6,8 +6,8 @@
   panel starts collapsed on phones
 - Pipeline: warp clipped to the city, WebP tiles, meta.json per era;
   verified end to end on a synthetic scan (`tools/selftest.sh`)
-- Frontend checks: 27 headless checks, including the real built tiles, pass (`npm test`)
-- Compare: swipe divider by default (old map at full strength left, today right),
+- Frontend checks: 32 headless checks, including the real built tiles, pass (`npm test`)
+- Compare: swipe divider by default (picked era left, today or any other era right),
   Fade mode with an opacity slider (80%), era timeline at the bottom
   (oldest first), start view on the Capital Project villages, zoom capped
   two levels past each scan's own detail

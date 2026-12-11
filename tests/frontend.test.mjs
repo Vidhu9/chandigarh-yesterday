@@ -128,6 +128,18 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
 {
   const t = await open({ "soi-1915": SOI, "ams-1955": AMS });
   assert.deepEqual(buttons(t.d), ["1915", "1955", "Today"]);
+  const cw = t.d.getElementById("compareWith");
+  assert.deepEqual([...cw.options].map(o => o.textContent), ["Today", "1955"]); ok("compare list offers today and the other eras");
+  cw.value = "ams-1955"; cw.dispatchEvent(new t.w.Event("change"));
+  const urls = overlays(t.w).map(l => [l._url.split("/")[1], l.options.pane]).sort();
+  assert.deepEqual(urls, [["ams-1955", "eraBase"], ["soi-1915", "eraTop"]]); ok("1915 can be compared against 1955");
+  assert.equal(t.d.getElementById("swipeNow").value, "ams-1955"); ok("divider label follows the comparison");
+  t.d.querySelector('[data-id="ams-1955"]').click();
+  assert.equal(overlays(t.w).length, 1); assert.equal(cw.value, "none"); ok("picking the compared era falls back to today");
+  cw.value = "soi-1915"; cw.dispatchEvent(new t.w.Event("change"));
+  assert.equal(overlays(t.w).length, 2);
+  t.d.querySelector('[data-id="none"]').click();
+  assert.equal(overlays(t.w).length, 0); ok("Today clears both maps");
   t.d.querySelector('[data-id="ams-1955"]').click();
   assert.equal(overlays(t.w).length, 1); assert.equal(overlays(t.w)[0]._url, "tiles/ams-1955/{z}/{x}/{y}.webp");
   assert.equal(pressed(t.d), "1955"); ok("switching eras swaps the overlay");

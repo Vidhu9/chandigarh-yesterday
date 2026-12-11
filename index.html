@@ -232,7 +232,14 @@
     background: var(--ink); color: var(--plaster); padding: 4px 6px; border-radius: var(--radius);
   }
   .swipe-tag.then { right: 30px; }
-  .swipe-tag.now  { left: 30px; }
+  .swipe-tag.now  { left: 30px; pointer-events: auto; }
+  select.swipe-tag { border: none; font: inherit; font: 600 .7rem/1 var(--font-display);
+    letter-spacing: .12em; text-transform: uppercase; padding: 4px 18px 4px 6px; cursor: pointer;
+    appearance: none; -webkit-appearance: none;
+    background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%23f2ede3'/%3E%3C/svg%3E") no-repeat right 6px center; }
+  select.swipe-tag:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .compare-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: .8rem var(--font-display); }
+  .compare-row select { font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--plaster); color: var(--ink); }
 
   @media (max-width: 560px) {
     .panel { top: 12px; left: 12px; width: calc(100vw - 24px); max-height: 50vh; }
@@ -264,6 +271,9 @@
         <button class="chip" id="modeSwipe" aria-pressed="true">Swipe</button>
         <button class="chip" id="modeFade" aria-pressed="false">Fade</button>
       </div>
+      <label class="compare-row">Against
+        <select id="compareWith" aria-label="Compare the old map against"></select>
+      </label>
       <div id="opacitySection" hidden>
         <p class="section-label">Old map opacity</p>
         <div class="opacity-row">
@@ -295,7 +305,7 @@
 <div class="swipe" id="swipe" hidden>
   <div class="swipe-line"></div>
   <span class="swipe-tag then" id="swipeThen"></span>
-  <span class="swipe-tag now">Today</span>
+  <select class="swipe-tag now" id="swipeNow" aria-label="Map shown right of the divider"></select>
   <button class="swipe-handle" id="swipeHandle" role="slider" aria-label="Drag to compare the old map with today"
           aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">&#8596;</button>
 </div>
@@ -409,7 +419,13 @@ const baseSat = L.tileLayer(
 baseOSM.addTo(map);
 
 /* Historical overlay handling */
-let currentOverlay = null;
+let currentOverlay = null;   // the era picked on the timeline: left of the divider, or faded on top
+let baseOverlay = null;      // the era it is compared against (right of the divider), or null for today
+let currentDef = null, compareDef = null, availableDefs = [];
+map.createPane("eraBase").style.zIndex = 410;
+map.createPane("eraTop").style.zIndex = 420;
+const compareWith = document.getElementById("compareWith");
+const swipeNow = document.getElementById("swipeNow");
 const yearButtons = document.getElementById("yearButtons");
 const layerNote = document.getElementById("layerNote");
 const opacitySection = document.getElementById("opacitySection");
@@ -430,28 +446,55 @@ function devHint(msg) {
   tileHint.classList.add("visible");
 }
 
-function setLayer(def) {
-  if (currentOverlay) { map.removeLayer(currentOverlay); currentOverlay = null; }
-  layerNote.textContent = def ? def.note : "Today's map. Pick a year below to see what was here before.";
-  compareSection.hidden = !def;
-  [...yearButtons.children].forEach(btn =>
-    btn.setAttribute("aria-pressed", String(btn.dataset.id === (def ? def.id : "none"))));
-  document.getElementById("swipeThen").textContent = def ? def.year : "";
-  if (!def) { map.setMaxZoom(19); applyMode(); return; }
-
+function eraLayer(def, pane) {
   const m = def.meta;
   const [w, s, e, n] = m.bounds;
-  currentOverlay = L.tileLayer(`tiles/${def.id}/{z}/{x}/{y}.${m.format || "png"}`, {
-    minZoom: 0, maxZoom: 19,
+  const layer = L.tileLayer(`tiles/${def.id}/{z}/{x}/{y}.${m.format || "png"}`, {
+    minZoom: 0, maxZoom: 19, pane,
     minNativeZoom: m.minzoom, maxNativeZoom: m.maxzoom,
     bounds: L.latLngBounds([s, w], [n, e]),
     opacity: 1,
     attribution: def.name
   });
+  if (DEV) layer.on("tileerror", ev => console.warn(`[dev] ${def.id}: missing tile`, ev.coords));
+  return layer;
+}
+function capZoom() {
   // The scans hold no detail past a couple of levels beyond their own zoom.
-  map.setMaxZoom(Math.min(19, m.maxzoom + 2));
-  if (DEV) currentOverlay.on("tileerror", ev =>
-    console.warn(`[dev] ${def.id}: missing tile`, ev.coords));
+  const tops = [currentDef, compareDef].filter(Boolean).map(d => d.meta.maxzoom);
+  map.setMaxZoom(tops.length ? Math.min(19, Math.max(...tops) + 2) : 19);
+}
+function fillCompareChoices() {
+  const opts = [{ id: "none", label: "Today" }]
+    .concat(availableDefs.filter(d => d !== currentDef).map(d => ({ id: d.id, label: d.year })));
+  const sel = compareDef ? compareDef.id : "none";
+  for (const el of [compareWith, swipeNow]) {
+    el.innerHTML = opts.map(o => `<option value="${o.id}"${o.id === sel ? " selected" : ""}>${o.label}</option>`).join("");
+    el.value = sel;
+  }
+}
+function setCompare(id) {
+  compareDef = availableDefs.find(d => d.id === id && d !== currentDef) || null;
+  if (baseOverlay) { map.removeLayer(baseOverlay); baseOverlay = null; }
+  if (compareDef) { baseOverlay = eraLayer(compareDef, "eraBase"); baseOverlay.addTo(map); }
+  fillCompareChoices();
+  capZoom();
+}
+compareWith.addEventListener("change", () => setCompare(compareWith.value));
+swipeNow.addEventListener("change", () => setCompare(swipeNow.value));
+
+function setLayer(def) {
+  if (currentOverlay) { map.removeLayer(currentOverlay); currentOverlay = null; }
+  currentDef = def;
+  if (!def || compareDef === def) compareDef = null;   // Today, or picked the era it was compared with
+  layerNote.textContent = def ? def.note : "Today's map. Pick a year below to see what was here before.";
+  compareSection.hidden = !def;
+  [...yearButtons.children].forEach(btn =>
+    btn.setAttribute("aria-pressed", String(btn.dataset.id === (def ? def.id : "none"))));
+  document.getElementById("swipeThen").textContent = def ? def.year : "";
+  setCompare(compareDef ? compareDef.id : "none");
+  if (!def) { applyMode(); return; }
+  currentOverlay = eraLayer(def, "eraTop");
   currentOverlay.addTo(map);
   applyMode();
 }
@@ -533,6 +576,7 @@ async function loadMeta(def) {
 
 const ready = Promise.all(LAYERS.map(loadMeta)).then(results => {
   const available = results.filter(Boolean);
+  availableDefs = available;
   if (available.length) {             // oldest first, today last, like a timeline
     available.forEach(def => makeYearBtn(def.year, def.id, def));
     makeYearBtn("Today", "none", null);
@@ -605,7 +649,6 @@ toggleSatellite.addEventListener("click", () => {
   toggleSatellite.setAttribute("aria-pressed", String(on));
   if (on) { map.removeLayer(baseOSM); baseSat.addTo(map); }
   else    { map.removeLayer(baseSat); baseOSM.addTo(map); }
-  if (currentOverlay) currentOverlay.bringToFront();
 });
 
 /* Panel collapse */
