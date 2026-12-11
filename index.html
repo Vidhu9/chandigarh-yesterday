@@ -231,6 +231,22 @@
     border-top: 1px solid var(--ink);
   }
 
+  /* ---- Maps / Satellite switch (above the timeline) ---- */
+  .tracks {
+    position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%);
+    z-index: 1000; display: flex; gap: 0;
+    background: var(--panel-bg); border: 1px solid var(--ink);
+    border-radius: 999px; box-shadow: var(--shadow); padding: 3px;
+  }
+  .tracks[hidden] { display: none; }
+  .track-btn {
+    border: none; background: none; cursor: pointer; border-radius: 999px;
+    padding: 6px 14px; color: var(--ink);
+    font: 600 .7rem/1 var(--font-display); letter-spacing: .12em; text-transform: uppercase;
+  }
+  .track-btn[aria-pressed="true"] { background: var(--ink); color: var(--plaster); }
+  .track-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
   /* ---- Swipe compare ---- */
   .swipe { position: fixed; top: 0; bottom: 0; left: 50%; width: 0; z-index: 600; pointer-events: none; }
   /* the divider sits above the map, so step it aside while a story is open */
@@ -327,6 +343,10 @@
   </div>
 </section>
 
+<div class="tracks" id="tracks" role="group" aria-label="Old maps or satellite photos" hidden>
+  <button class="track-btn" data-track="map" aria-pressed="true">Maps</button>
+  <button class="track-btn" data-track="photo" aria-pressed="false">Satellite</button>
+</div>
 <nav class="timeline" id="yearButtons" role="group" aria-label="Choose a map era"></nav>
 
 <div class="swipe" id="swipe" hidden>
@@ -373,6 +393,7 @@ const LAYERS = [
   {
     id: "hexagon-1975",
     year: "1975",
+    kind: "photo",
     name: "KH-9 Hexagon satellite photo, 11 December 1975",
     note: "A declassified American spy-satellite photo taken on 11 December 1975. The first-phase sectors are built up around the Capitol and Sukhna Lake, and much of the land to the south and west is still farmland. The photo’s southern edge runs through the city’s southern sectors."
   }
@@ -544,6 +565,13 @@ const CHD_CENTER = [30.7400, 76.7800];   // the Capital Project site and its vil
 
 /* ===================== app ===================== */
 const DEV = new URLSearchParams(location.search).has("dev");
+/* ?tracks previews two separate timelines: drawn maps (with today's street map)
+   and satellite photos (with today's satellite view), so a swipe always
+   compares like with like. */
+const TRACKS = new URLSearchParams(location.search).has("tracks");
+let track = "map";
+const kindOf = def => (def && def.kind) || "map";
+const trackDefs = () => availableDefs.filter(d => !TRACKS || kindOf(d) === track);
 
 const PHONE = window.matchMedia("(max-width: 560px)").matches;
 const map = L.map("map", { center: CHD_CENTER, zoom: PHONE ? 12 : 13, zoomControl: false });
@@ -629,7 +657,7 @@ function capZoom() {
 }
 function fillCompareChoices() {
   const opts = [{ id: "none", label: "Today" }]
-    .concat(availableDefs.filter(d => d !== currentDef).map(d => ({ id: d.id, label: d.year })));
+    .concat(trackDefs().filter(d => d !== currentDef).map(d => ({ id: d.id, label: d.year })));
   const sel = compareDef ? compareDef.id : "none";
   for (const el of [compareWith, swipeNow]) {
     el.innerHTML = opts.map(o => `<option value="${o.id}"${o.id === sel ? " selected" : ""}>${o.label}</option>`).join("");
@@ -637,7 +665,7 @@ function fillCompareChoices() {
   }
 }
 function setCompare(id) {
-  compareDef = availableDefs.find(d => d.id === id && d !== currentDef) || null;
+  compareDef = trackDefs().find(d => d.id === id && d !== currentDef) || null;
   if (baseOverlay) { map.removeLayer(baseOverlay); baseOverlay = null; }
   if (compareDef) { baseOverlay = eraLayer(compareDef, "eraBase"); baseOverlay.addTo(map); paperBase.addTo(map); }
   else map.removeLayer(paperBase);
@@ -675,7 +703,9 @@ function setLayer(def) {
   if (currentOverlay) { map.removeLayer(currentOverlay); currentOverlay = null; }
   currentDef = def;
   if (!def || compareDef === def) compareDef = null;   // Today, or picked the era it was compared with
-  layerNote.textContent = def ? def.note : "Today's map. Pick a year below to see what was here before.";
+  layerNote.textContent = def ? def.note : (TRACKS && track === "photo"
+    ? "Today's satellite view. Pick a year below to see the same ground from space back then."
+    : "Today's map. Pick a year below to see what was here before.");
   compareSection.hidden = !def;
   [...yearButtons.children].forEach(btn =>
     btn.setAttribute("aria-pressed", String(btn.dataset.id === (def ? def.id : "none"))));
@@ -752,6 +782,27 @@ function makeYearBtn(label, id, def) {
   yearButtons.appendChild(b);
 }
 
+function buildTimeline() {          // oldest first, today last, like a timeline
+  yearButtons.innerHTML = "";
+  const defs = trackDefs();
+  if (!defs.length) return;
+  defs.forEach(def => makeYearBtn(def.year, def.id, def));
+  makeYearBtn("Today", "none", null);
+}
+function setTodayBase(sat) {
+  if (sat) { map.removeLayer(baseOSM); baseSat.addTo(map); }
+  else     { map.removeLayer(baseSat); baseOSM.addTo(map); }
+}
+function setTrack(t) {
+  track = t;
+  document.querySelectorAll(".track-btn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.track === t)));
+  setTodayBase(t === "photo");
+  compareDef = null;
+  buildTimeline();
+  setLayer(trackDefs()[0] || null);
+}
+document.querySelectorAll(".track-btn").forEach(b => b.addEventListener("click", () => setTrack(b.dataset.track)));
+
 /* Find out which eras actually have tiles (tiles/<id>/meta.json). */
 async function loadMeta(def) {
   try {
@@ -766,10 +817,8 @@ async function loadMeta(def) {
 const ready = Promise.all(LAYERS.map(loadMeta)).then(results => {
   const available = results.filter(Boolean);
   availableDefs = available;
-  if (available.length) {             // oldest first, today last, like a timeline
-    available.forEach(def => makeYearBtn(def.year, def.id, def));
-    makeYearBtn("Today", "none", null);
-  }
+  buildTimeline();
+  if (TRACKS && available.some(d => kindOf(d) === "photo")) document.getElementById("tracks").hidden = false;
 
   const credits = available.map(d => d.meta.credit).filter(Boolean);
   document.getElementById("layerCredits").innerHTML = credits.join("<br>");
@@ -781,7 +830,7 @@ const ready = Promise.all(LAYERS.map(loadMeta)).then(results => {
     devHint(`No tiles yet for <code>${missing.join(", ")}</code>. Build them with ` +
             `<code>tools/build_all.sh</code>; each era needs <code>tiles/&lt;id&gt;/meta.json</code>.`);
   }
-  setLayer(available[0] || null);   // start on the oldest era that has tiles
+  setLayer(trackDefs()[0] || null);   // start on the oldest era that has tiles
   return available;
 });
 
@@ -843,6 +892,7 @@ if (DEV) {
 
 /* Satellite toggle */
 const toggleSatellite = document.getElementById("toggleSatellite");
+if (TRACKS) toggleSatellite.hidden = true;
 toggleSatellite.addEventListener("click", () => {
   const on = toggleSatellite.getAttribute("aria-pressed") !== "true";
   toggleSatellite.setAttribute("aria-pressed", String(on));
