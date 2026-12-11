@@ -233,6 +233,8 @@
 
   /* ---- Swipe compare ---- */
   .swipe { position: fixed; top: 0; bottom: 0; left: 50%; width: 0; z-index: 600; pointer-events: none; }
+  /* the divider sits above the map, so step it aside while a story is open */
+  body.popup-open .swipe { visibility: hidden; }
   .swipe-line {
     position: absolute; top: 0; bottom: 0; left: -1.5px; width: 3px;
     background: var(--plaster); box-shadow: 0 0 0 1px rgba(38,36,31,.55);
@@ -790,6 +792,8 @@ const villageLayer = L.layerGroup(shownVillages.map(v =>
               { maxWidth: 260, autoPanPaddingTopLeft: [16, 110], autoPanPaddingBottomRight: [16, 120] })
 ));
 
+map.on("popupopen", () => document.body.classList.add("popup-open"));
+map.on("popupclose", () => document.body.classList.remove("popup-open"));
 const toggleVillages = document.getElementById("toggleVillages");
 const villageLegend = document.getElementById("villageLegend");
 if (shownVillages.length) {

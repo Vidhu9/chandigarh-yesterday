@@ -85,7 +85,9 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
     t.d.querySelector(".leaflet-marker-icon[title='Burail']").click();
     const pop = t.d.querySelector(".leaflet-popup-content").textContent;
     assert.match(pop, /Burail/); assert.match(pop, /Still standing/); assert.match(pop, /Source:/); ok("village popup shows fate and source");
+    assert.ok(t.d.body.classList.contains("popup-open")); ok("divider steps aside while a story is open");
     t.w.eval("map").closePopup();
+    assert.ok(!t.d.body.classList.contains("popup-open"));
   }
   assert.equal(t.d.getElementById("layerCredits").hidden, true);
   assert.ok(!t.logs.some(([k]) => k === "jsdomError"), JSON.stringify(t.logs));  ok("no script errors");
