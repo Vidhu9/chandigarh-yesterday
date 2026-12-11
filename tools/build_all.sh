@@ -12,7 +12,14 @@ scan()   { ls scans/"$1".* 2>/dev/null | grep -Ev '\.(txt|md|json|aux\.xml)$' | 
 
 if [[ -z "$ONLY" || "$ONLY" == ams-1955 ]]; then
   A="$(scan ams-nh43-8)"
-  if [[ -n "$A" ]] && filled tools/gcps/ams-1955.txt; then
+  # The scan is ~57 m/px, so the city part is first enlarged 4x (Lanczos +
+  # unsharp, no AI) and tiled to z14; without OpenCV fall back to z9-12.
+  if [[ -n "$A" && ! -f scans/ams-nh43-8-up4.png ]]; then
+    python3 -I tools/upscale_ams.py "$A" scans/ams-nh43-8-up4.png 2>/dev/null || true
+  fi
+  if [[ -f scans/ams-nh43-8-up4.png ]] && filled tools/gcps/ams-1955-up4.txt; then
+    ./tools/merge_and_tile.sh ams-1955 9-14 scans/ams-nh43-8-up4.png tools/gcps/ams-1955-up4.txt
+  elif [[ -n "$A" ]] && filled tools/gcps/ams-1955.txt; then
     ./tools/merge_and_tile.sh ams-1955 9-12 "$A" tools/gcps/ams-1955.txt
   else echo "-- ams-1955: need scans/ams-nh43-8.(jpg|tif) + filled tools/gcps/ams-1955.txt"; fi
 fi

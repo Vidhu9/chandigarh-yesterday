@@ -1,4 +1,4 @@
-# Status — updated 2026-12-10
+# Status — updated 2026-12-11
 
 ## Done
 - App: eras appear only once their tiles exist; dev banner only with `?dev`;
@@ -20,8 +20,14 @@
 
 - 1955 layer built: AMS NH 43-8 (Edition 1-AMS) corners confirmed on the
   printed graticule; 35 GCPs from a Transverse Mercator fit of the neatline
-  (checked against an interior 15' cross to 1 px); tiled z9–12 over the same extent (82 tiles).
+  (checked against an interior 15' cross to 1 px); tiled over the same extent.
   The scan is ~57 m/px, so this layer is soft when zoomed in
+- 1955 sharpened (Dec 11): the city part of the scan is enlarged 4x with
+  Lanczos plus a light unsharp mask (tools/upscale_ams.py) and tiled z9–14,
+  so close zooms no longer show blocks. Real-ESRGAN (x4plus and animevideov3)
+  was tested and rejected: it rewrote village names (Mohali came out
+  "Aoholl", Burail as "00I0II"). A sharper scan is the only real fix; the one
+  online copy found is Western Michigan's LUNA viewer
 
 - 1960 layer (Dec 11): four SoI one-inch sheets, 53 B/13 1951, 53 B/10 1957,
   53 B/14 1960, 53 B/9 1961 (licensing rule "60+ years old" on Vidhu's say),
