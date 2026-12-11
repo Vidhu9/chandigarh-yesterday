@@ -63,8 +63,8 @@ while (( $# )); do
     echo "  [$i] $SCAN with $n GCPs"
     IN="$SCAN"
     if [[ "$ENHANCE" == 1 && -n "$GDAL_PY" ]]; then
-      # Stretch each band from its 1st..99th percentile to a common ink and
-      # warm-paper colour, so faded and fresh prints sit together.
+      # Map each band's ink level and paper colour to one common ink and one
+      # warm paper, so faded, yellowed and grey prints sit together.
       IFS=';' read -r B1 B2 B3 < <("$GDAL_PY" -I "$(dirname "$0")/levels.py" "$SCAN")
       INK=(30 28 24); PAPER=(244 238 224); SC=(); k=0
       for b in "$B1" "$B2" "$B3"; do

@@ -30,7 +30,9 @@ if [[ -z "$ONLY" || "$ONLY" == soi-1915 ]]; then
 fi
 if [[ -z "$ONLY" || "$ONLY" == soi-1960 ]]; then
   ARGS=()
-  for s in soi-53b14-1960 soi-53b09-1961; do
+  # 1914-15 sheets first for the two corners with no 1960s sheet; the 1960s
+  # sheets go last so they sit on top.
+  for s in soi-53b10 soi-53b13-1915 soi-53b14-1960 soi-53b09-1961; do
     f="$(scan "$s")"
     if [[ -n "$f" ]] && filled "tools/gcps/$s.txt"; then ARGS+=("$f" "tools/gcps/$s.txt"); fi
   done
