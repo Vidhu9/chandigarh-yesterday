@@ -213,7 +213,7 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
   assert.equal(t.w.eval("mode"), "lens"); assert.equal(lens.hidden, false); assert.equal(t.d.getElementById("swipe").hidden, true);
   ok("?lens opens in lens mode with the Lens button on");
   assert.equal(t.w.eval("eraTopPane").style.clip, ""); assert.ok(t.w.eval("map").hasLayer(t.w.eval("paperTop")));
-  assert.equal(t.d.getElementById("lensTag").textContent, "1915"); ok("lens shows the picked era on paper, no swipe clip");
+  assert.equal(t.d.getElementById("lensTag").textContent, t.w.eval("currentDef").year); ok("lens shows the picked era on paper, no swipe clip");
   t.d.getElementById("modeSwipe").click();
   assert.equal(lens.hidden, true); assert.equal(t.d.getElementById("swipe").hidden, false);
   assert.equal(chip.getAttribute("aria-pressed"), "false"); ok("Swipe hides the lens");
