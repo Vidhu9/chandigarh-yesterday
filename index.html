@@ -391,6 +391,13 @@ const LAYERS = [
     note: "One-inch sheets printed 1951–61. The first sectors of the new city sit beside the villages still standing around them. The north-east sheet dates from 1951, before building began, so the Capitol end still shows fields and villages."
   },
   {
+    id: "soi-1975",
+    year: "1975",
+    preview: true,
+    name: "Survey of India 1:250,000 sheet 53 B (1st edition, 1975)",
+    note: "Survey of India's quarter-inch map, printed in 1975 from surveys made in 1964–68 and checked in 1971. The first-phase sectors, Sukhna Lake and the university are in place, while Mohali and Panchkula still show as villages."
+  },
+  {
     id: "hexagon-1975",
     year: "1975",
     kind: "photo",
@@ -570,6 +577,9 @@ const CHD_CENTER = [30.7400, 76.7800];   // the Capital Project site and its vil
 
 /* ===================== app ===================== */
 const DEV = new URLSearchParams(location.search).has("dev");
+/* ?preview also shows eras marked preview: true, so a new era can be
+   checked on the live site before visitors see it. */
+const PREVIEW = new URLSearchParams(location.search).has("preview");
 /* ?tracks previews two separate timelines: drawn maps (with today's street map)
    and satellite photos (with today's satellite view), so a swipe always
    compares like with like. */
@@ -819,7 +829,7 @@ async function loadMeta(def) {
   } catch { return null; }
 }
 
-const ready = Promise.all(LAYERS.map(loadMeta)).then(results => {
+const ready = Promise.all(LAYERS.filter(d => !d.preview || PREVIEW).map(loadMeta)).then(results => {
   const available = results.filter(Boolean);
   availableDefs = available;
   buildTimeline();

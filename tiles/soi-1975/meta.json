@@ -1,0 +1,13 @@
+{
+  "id": "soi-1975",
+  "minzoom": 10,
+  "maxzoom": 14,
+  "format": "webp",
+  "bounds": [
+    76.5,
+    30.5,
+    77.0,
+    31.0
+  ],
+  "credit": "Survey of India 1:250,000 sheet 53 B \"Chandigarh\", 1st edition 1975, surveyed 1964\u201368 with a check survey in 1971. &copy; Government of India 1975. Scan from the <a href=\"https://openresearch-repository.anu.edu.au/items/15b96a3b-60a0-4d07-abed-a65f96ea977a\" target=\"_blank\" rel=\"noopener\">ANU Open Research</a> map collection (open access)."
+}
