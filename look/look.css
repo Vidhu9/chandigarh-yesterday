@@ -70,7 +70,7 @@ html.look .section-label {   /* plain headings, no small capitals */
   font: 600 1.06rem/1.15 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--text);
   margin: 22px 0 8px;
 }
-html.look .section-label:first-child { margin-top: 2px; }
+html.look .panel-body > .section-label:first-child { margin-top: 2px; }
 html.look .layer-dates { font: 600 .92rem/1.35 var(--font-ui); letter-spacing: 0; color: var(--text); }
 html.look .layer-note { font: 400 1rem/1.5 var(--font-body); font-style: normal; color: var(--text); }
 
