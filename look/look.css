@@ -123,6 +123,7 @@ html.look .village-legend .village-dot { box-shadow: none; }
 
 html.look .leaflet-popup-content-wrapper {
   background: var(--surface); color: var(--text); border: 0; border-radius: var(--r-lg); padding: 0; box-shadow: var(--shadow);
+  display: flow-root;   /* keeps the story's top margin inside the card */
 }
 html.look .leaflet-popup-content { margin: 16px 40px 16px 16px; }
 /* each village story opens with the chair, as if pulled up to hear it */
