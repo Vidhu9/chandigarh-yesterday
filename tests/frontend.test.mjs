@@ -234,15 +234,14 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
   const t = await open({ "soi-1915": SOI }, "?look", 390);
   assert.equal(t.d.documentElement.classList.contains("look"), true);
   assert.ok(t.d.querySelector('link[href^="look/look.css"]')); ok("?look loads the Chandigarh look");
-  assert.equal(t.d.querySelector(".cy-brand .cy-mark img").getAttribute("src"), "look/open-hand.jpg"); assert.ok(t.d.querySelector(".cy-brand h1")); ok("Open Hand photo sits beside the title");
+  assert.equal(t.d.querySelector(".cy-brand .cy-mark img").getAttribute("src"), "look/open-hand.svg"); assert.ok(t.d.querySelector(".cy-brand h1")); ok("hand-drawn Open Hand sits beside the title");
   const h = t.d.getElementById("swipeHandle");
   assert.ok(h.querySelector("svg")); assert.equal(h.getAttribute("role"), "slider"); ok("swipe handle is the manhole cover and still a slider");
   assert.ok(t.d.querySelector(".village-legend .cy-chair")); ok("chair sits by the village legend");
   assert.match(t.d.getElementById("credit").textContent, /not affiliated with the Chandigarh Administration/); ok("says it is not an official site");
   { const c = t.d.getElementById("credit").textContent;
-    assert.match(c, /Ravjot Singh/); assert.match(c, /CC BY-SA 3\.0/);
     assert.match(c, /Pedja Hadži-Manović/); assert.match(c, /CC BY 4\.0/);
-    ok("credits both photos with their licences"); }
+    ok("credits the chair photo with its licence"); }
   t.d.getElementById("panelHeader").click(); assert.equal(t.d.getElementById("panel").classList.contains("collapsed"), false);
   ok("tapping the title still opens the panel on a phone");
   assert.ok(!t.logs.some(([k]) => k === "jsdomError"), JSON.stringify(t.logs)); ok("no script errors with the look");
