@@ -1,0 +1,190 @@
+/* Chandigarh look (preview: ?look). Scoped to html.look so the live site is
+   untouched until LOOK_LIVE is set in look/look.js.
+   Colours: béton brut concrete, cast iron, teak and cane, and the bright
+   enamel colours of the Capitol (red, yellow, blue, green) used in small
+   doses, the way the city uses them. Display type is a stencil, after the
+   painted lettering on the Capitol buildings. */
+html.look {
+  --ink:        #1f1e1b;
+  --plaster:    #f4f1ea;
+  --concrete:   #e4e0d7;
+  --concrete-2: #cfcabf;
+  --iron:       #2b2925;
+  --teak:       #6b4423;
+  --cane:       #c49a5c;
+  --brick:      #c23a2b;   /* Capitol red (keeps the old variable name) */
+  --red:        #c23a2b;
+  --ochre:      #e7b330;   /* Capitol yellow */
+  --yellow:     #e7b330;
+  --blue:       #2f5d9b;
+  --green:      #3f7d4e;
+  --line:       rgba(31, 30, 27, 0.16);
+  --panel-bg:   #ebe7df;
+  --shadow:     0 1px 2px rgba(31,30,27,.18), 0 10px 28px rgba(31,30,27,.18);
+  --radius:     0;
+  --font-display: "Stardos Stencil", "Jost", serif;
+  --font-ui:      "Archivo", "Jost", system-ui, sans-serif;
+  --font-body:    "Source Serif 4", Georgia, serif;
+  /* the five enamel colours as one band, in Modulor-ish widths */
+  --poly: linear-gradient(90deg,
+            var(--red) 0 34%, var(--yellow) 34% 55%, var(--blue) 55% 76%,
+            var(--green) 76% 89%, var(--ink) 89% 100%);
+  /* board-formed concrete: faint plank lines */
+  --boards: repeating-linear-gradient(0deg, rgba(31,30,27,.035) 0 1px, transparent 1px 12px);
+}
+
+html.look body { color: var(--ink); background: var(--concrete); }
+
+/* ---------- panel ---------- */
+html.look .panel {
+  background: var(--boards), var(--panel-bg);
+  border: 1.5px solid var(--ink);
+  backdrop-filter: none;
+}
+html.look .panel-header {
+  padding: 10px 12px 10px 10px;
+  align-items: center; gap: 10px;
+  border-bottom: 0; position: relative;
+}
+html.look .panel-header::after {   /* enamel band under the title */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--poly);
+}
+html.look .panel.collapsed .panel-header::after { height: 4px; }
+html.look .cy-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+html.look .cy-mark {
+  flex: none; width: 38px; height: 38px; display: grid; place-items: center;
+  background: var(--yellow); color: var(--ink);
+}
+html.look .cy-mark svg { width: 30px; height: 30px; display: block; }
+html.look .panel-header h1 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 1.32rem; line-height: .95; letter-spacing: .04em;
+  display: flex; flex-direction: column;
+}
+html.look .panel-header h1 .yesterday { color: var(--red); }
+html.look .cy-tagline {
+  font: 500 .62rem/1.2 var(--font-ui); letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(31,30,27,.7); margin-top: 3px;
+}
+html.look .panel-toggle {
+  font: 600 .66rem/1 var(--font-ui); letter-spacing: .14em;
+  border: 1.5px solid var(--ink); padding: 6px 8px; align-self: center; flex: none;
+}
+html.look .panel-body { padding: 14px 16px 16px; }
+
+html.look .section-label {
+  font: 700 .64rem/1 var(--font-ui); letter-spacing: .2em; color: var(--ink);
+  display: flex; align-items: center; gap: 8px; margin: 18px 0 9px;
+}
+html.look .section-label::before { content: ""; width: 8px; height: 8px; background: var(--blue); flex: none; }
+html.look .section-label:first-child { margin-top: 2px; }
+html.look .layer-dates { font: 600 .8rem/1.35 var(--font-ui); letter-spacing: .01em; }
+html.look .layer-note { font-size: .9rem; line-height: 1.5; font-style: normal; }
+
+html.look .chip, html.look .compare-row, html.look .compare-row select, html.look .opacity-val {
+  font-family: var(--font-ui);
+}
+html.look .chip { border: 1.5px solid var(--ink); font-weight: 600; font-size: .76rem; padding: 6px 11px; }
+html.look .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--plaster); }
+html.look .compare-row select { border: 1.5px solid var(--ink); background: var(--plaster); }
+html.look .slider { height: 3px; }
+html.look .slider::-webkit-slider-thumb { background: var(--red); border: 2px solid var(--ink); border-radius: 0; }
+html.look .slider::-moz-range-thumb { background: var(--red); border: 2px solid var(--ink); border-radius: 0; }
+
+html.look .links { font-family: var(--font-ui); font-size: .8rem; }
+html.look .links a, html.look .credit a { color: var(--blue); text-underline-offset: 2px; }
+html.look .credit { font-family: var(--font-ui); font-size: .7rem; color: rgba(31,30,27,.72); }
+html.look .cy-independent { margin-top: 8px !important; font-style: italic; }
+
+/* chair beside the village legend */
+html.look .village-legend { font-family: var(--font-ui); font-size: .78rem; align-items: center; }
+html.look .village-legend .legend-hint { color: var(--ink); font-style: normal; display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+html.look .cy-chair { width: 54px; height: auto; flex: none; display: block; }
+
+/* ---------- village dots and stories ---------- */
+html.look .village-dot { box-shadow: 0 0 0 2px var(--plaster), 0 1px 4px rgba(31,30,27,.5); }
+html.look .village-dot.is-standing { background: var(--yellow); border: 2px solid var(--ink); }
+html.look .village-dot.is-lost { background: var(--plaster); border: 3px solid var(--red); }
+html.look .village-legend .village-dot { box-shadow: none; }
+
+html.look .leaflet-popup-content-wrapper {
+  background: var(--plaster); border: 1.5px solid var(--ink); border-radius: 0;
+  border-top: 6px solid var(--ink); padding: 0;
+}
+html.look .leaflet-popup-content { margin: 12px 14px 12px; }
+html.look .leaflet-popup-tip { background: var(--plaster); border: 1.5px solid var(--ink); }
+html.look .popup-title {
+  font: 700 1.12rem/1.1 var(--font-display); letter-spacing: .03em; text-transform: none; margin: 0 0 6px;
+}
+html.look .popup-fate {
+  display: inline-block; font: 700 .6rem/1 var(--font-ui); letter-spacing: .14em;
+  padding: 4px 6px; margin: 0 0 8px;
+}
+html.look .popup-fate.is-standing { background: var(--yellow); color: var(--ink); }
+html.look .popup-fate.is-lost { background: var(--red); color: #fff; }
+html.look .popup-body { font-size: .9rem; line-height: 1.5; }
+html.look .popup-source { font-family: var(--font-ui); font-size: .68rem; color: rgba(31,30,27,.7);
+  border-top: 1px solid var(--line); padding-top: 7px; }
+html.look .leaflet-container a.leaflet-popup-close-button { color: var(--plaster); top: -1px; right: 2px; font-size: 18px; }
+
+/* ---------- Maps / Satellite and the era timeline ---------- */
+html.look .tracks {
+  border-radius: 0; border: 1.5px solid var(--ink); padding: 0; background: var(--panel-bg);
+}
+html.look .track-btn { border-radius: 0; font: 700 .66rem/1 var(--font-ui); letter-spacing: .16em; padding: 8px 14px; }
+html.look .track-btn[aria-pressed="true"] { background: var(--ink); color: var(--plaster); }
+
+html.look .timeline {
+  border: 1.5px solid var(--ink); padding: 0; background: var(--boards), var(--panel-bg);
+}
+html.look .timeline::before {   /* thin enamel band along the top edge */
+  content: ""; position: absolute; left: 0; right: 0; top: -1.5px; height: 4px; background: var(--poly);
+}
+html.look .timeline .year-btn {
+  font: 700 1.02rem/1 var(--font-display); letter-spacing: .03em;
+  min-width: 0; padding: 12px 12px 10px; margin: 0; border-radius: 0;
+}
+html.look .timeline .year-btn + .year-btn { margin-left: 0; border-left: 1px solid var(--line); }
+html.look .timeline .year-btn + .year-btn::before { content: none; }
+html.look .timeline .year-btn[aria-pressed="true"] { background: var(--red); color: #fff; }
+html.look .timeline .year-btn[data-id="none"] { font-family: var(--font-ui); font-weight: 700; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; }
+html.look .timeline .year-btn:hover:not([aria-pressed="true"]) { background: rgba(31,30,27,.07); }
+
+/* ---------- swipe: the divider is a road, the handle a manhole cover ---------- */
+html.look .swipe-line { background: var(--plaster); width: 4px; left: -2px; box-shadow: 0 0 0 1.5px var(--ink); }
+html.look .swipe-handle {
+  width: 52px; height: 52px; left: -26px; border: 0; padding: 0;
+  background: transparent; border-radius: 50%;
+  box-shadow: 0 0 0 2.5px var(--plaster), 0 0 0 4px var(--ink), 0 6px 16px rgba(31,30,27,.45);
+}
+html.look .swipe-handle svg { width: 100%; height: 100%; display: block; border-radius: 50%; }
+html.look .swipe-handle::before, html.look .swipe-handle::after {   /* drag hints */
+  content: ""; position: absolute; top: 50%; margin-top: -6px;
+  border: 6px solid transparent;
+}
+html.look .swipe-handle::before { left: -17px; border-right: 8px solid var(--ink); border-left-width: 0; }
+html.look .swipe-handle::after { right: -17px; border-left: 8px solid var(--ink); border-right-width: 0; }
+html.look .swipe-tag { font: 700 .86rem/1 var(--font-display); letter-spacing: .04em; text-transform: none;
+  background: var(--ink); color: var(--plaster); padding: 6px 8px; bottom: 133px; }
+html.look .swipe-tag.then { right: 36px; }
+html.look .swipe-tag.now { left: 36px; }
+html.look select.swipe-tag { font: 700 .86rem/1 var(--font-display); letter-spacing: .04em; text-transform: none; padding: 6px 20px 6px 8px; }
+
+/* ---------- map controls ---------- */
+html.look .leaflet-bar { border: 1.5px solid var(--ink); border-radius: 0; box-shadow: var(--shadow); }
+html.look .leaflet-bar a, html.look .leaflet-bar a:hover {
+  border-radius: 0 !important; background: var(--panel-bg); color: var(--ink);
+  font: 400 20px/30px var(--font-ui); width: 32px; height: 32px;
+}
+html.look .leaflet-bar a:first-child { border-bottom: 1px solid var(--line); }
+html.look .leaflet-control-attribution { font-family: var(--font-ui); background: rgba(244,241,234,.85); }
+
+@media (max-width: 560px) {
+  html.look .panel-header h1 { font-size: 1.18rem; }
+  html.look .cy-mark { width: 34px; height: 34px; }
+  html.look .cy-mark svg { width: 27px; height: 27px; }
+  html.look .timeline { bottom: 22px; max-width: calc(100vw - 16px); }
+  html.look .timeline .year-btn { padding: 12px 9px 10px; font-size: .96rem; }
+  html.look .timeline .year-btn[data-id="none"] { font-size: .68rem; letter-spacing: .08em; }
+  html.look .tracks { bottom: 74px; }
+}
