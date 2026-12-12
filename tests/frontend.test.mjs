@@ -199,4 +199,27 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
     t.close();
   }
 }
+// 7. Spyglass lens (preview only, ?lens)
+{
+  const t = await open({ "soi-1915": SOI });
+  assert.equal(t.d.getElementById("modeLens").hidden, true); assert.equal(t.d.getElementById("lens").hidden, true);
+  assert.equal(t.w.eval("mode"), "swipe"); ok("lens hidden from visitors without ?lens");
+  t.close();
+}
+{
+  const t = await open({ "soi-1915": SOI }, "?lens", 390);
+  const lens = t.d.getElementById("lens"), chip = t.d.getElementById("modeLens");
+  assert.equal(chip.hidden, false); assert.equal(chip.getAttribute("aria-pressed"), "true");
+  assert.equal(t.w.eval("mode"), "lens"); assert.equal(lens.hidden, false); assert.equal(t.d.getElementById("swipe").hidden, true);
+  ok("?lens opens in lens mode with the Lens button on");
+  assert.equal(t.w.eval("eraTopPane").style.clip, ""); assert.ok(t.w.eval("map").hasLayer(t.w.eval("paperTop")));
+  assert.equal(t.d.getElementById("lensTag").textContent, "1915"); ok("lens shows the picked era on paper, no swipe clip");
+  t.d.getElementById("modeSwipe").click();
+  assert.equal(lens.hidden, true); assert.equal(t.d.getElementById("swipe").hidden, false);
+  assert.equal(chip.getAttribute("aria-pressed"), "false"); ok("Swipe hides the lens");
+  chip.click(); assert.equal(lens.hidden, false); assert.equal(t.d.getElementById("swipe").hidden, true); ok("Lens button brings it back");
+  t.d.querySelector('[data-id="none"]').click(); assert.equal(lens.hidden, true); ok("no lens on Today");
+  assert.ok(!t.logs.some(([k]) => k === "jsdomError"), JSON.stringify(t.logs)); ok("no script errors with the lens");
+  t.close();
+}
 console.log(`\nall ${n} checks passed`);

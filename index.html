@@ -313,6 +313,7 @@
       <div class="chips" role="group" aria-label="How to compare">
         <button class="chip" id="modeSwipe" aria-pressed="true">Swipe</button>
         <button class="chip" id="modeFade" aria-pressed="false">Fade</button>
+        <button class="chip" id="modeLens" aria-pressed="false" hidden>Lens</button>
       </div>
       <label class="compare-row">Against
         <select id="compareWith" aria-label="Compare the old map against"></select>
@@ -755,6 +756,7 @@ function setLayer(def) {
 /* Swipe / fade compare */
 function clipOverlay() {
   // The whole old-map side (paper and sheets) is clipped at the divider.
+  if (mode === "lens" && typeof lensClip === "function") { lensClip(); return; }   // lens.js
   if (!currentOverlay || mode !== "swipe") { eraTopPane.style.clip = ""; return; }
   const size = map.getSize();
   const nw = map.containerPointToLayerPoint([0, 0]);
@@ -775,8 +777,9 @@ function applyMode() {
   document.getElementById("modeSwipe").setAttribute("aria-pressed", String(mode === "swipe"));
   document.getElementById("modeFade").setAttribute("aria-pressed", String(mode === "fade"));
   if (on) currentOverlay.setOpacity(mode === "fade" ? opacitySlider.value / 100 : 1);
-  // Paper backs the old side in swipe mode; in fade mode the old map blends straight onto what's below.
-  if (on && mode === "swipe") paperTop.addTo(map); else map.removeLayer(paperTop);
+  // Paper backs the old side in swipe and lens mode; in fade mode the old map blends straight onto what's below.
+  if (on && (mode === "swipe" || mode === "lens")) paperTop.addTo(map); else map.removeLayer(paperTop);
+  if (typeof lensApply === "function") lensApply(on && mode === "lens");   // lens.js
   placeSwipe();
 }
 map.on("move zoomend resize", clipOverlay);
@@ -950,5 +953,6 @@ if (window.matchMedia("(max-width: 820px)").matches) togglePanel();  // map firs
 document.getElementById("hintClose").addEventListener("click",
   () => tileHint.classList.remove("visible"));
 </script>
+<script src="lens.js"></script>
 </body>
 </html>
