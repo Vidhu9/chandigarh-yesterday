@@ -111,7 +111,7 @@ html.look .leaflet-popup-content-wrapper {
   background: var(--plaster); border: 1.5px solid var(--ink); border-radius: 0;
   border-top: 6px solid var(--ink); padding: 0;
 }
-html.look .leaflet-popup-content { margin: 12px 14px 12px; }
+html.look .leaflet-popup-content { margin: 12px 34px 12px 14px; }
 html.look .leaflet-popup-tip { background: var(--plaster); border: 1.5px solid var(--ink); }
 html.look .popup-title {
   font: 700 1.12rem/1.1 var(--font-display); letter-spacing: .03em; text-transform: none; margin: 0 0 6px;
@@ -125,7 +125,7 @@ html.look .popup-fate.is-lost { background: var(--red); color: #fff; }
 html.look .popup-body { font-size: .9rem; line-height: 1.5; }
 html.look .popup-source { font-family: var(--font-ui); font-size: .68rem; color: rgba(31,30,27,.7);
   border-top: 1px solid var(--line); padding-top: 7px; }
-html.look .leaflet-container a.leaflet-popup-close-button { color: var(--plaster); top: -1px; right: 2px; font-size: 18px; }
+html.look .leaflet-container a.leaflet-popup-close-button { color: var(--ink); top: 6px; right: 6px; font: 400 22px/24px var(--font-ui); width: 28px; height: 28px; }
 
 /* ---------- Maps / Satellite and the era timeline ---------- */
 html.look .tracks {
