@@ -87,6 +87,6 @@
   touch.rel = "apple-touch-icon"; touch.href = "look/apple-touch-icon.png";
   document.head.appendChild(touch);
   const theme = document.createElement("meta");
-  theme.name = "theme-color"; theme.content = "#f3f5f6";
+  theme.name = "theme-color"; theme.content = "#22262a";
   document.head.appendChild(theme);
 })();

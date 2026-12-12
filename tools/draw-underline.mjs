@@ -3,7 +3,7 @@
 import rough from 'roughjs';
 import fs from 'fs';
 const gen = rough.generator();
-const blue = '#1c4aa3';
+const blue = '#e7b330';
 const opts = { stroke: blue, strokeWidth: 3.2, roughness: 1.6, bowing: 1.4, seed: 7 };
 const shapes = [
   gen.curve([[4, 14], [60, 9], [130, 11], [196, 6]], opts),

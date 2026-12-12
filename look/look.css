@@ -1,54 +1,60 @@
 /* Chandigarh look (preview: ?look). Scoped to html.look so the live site is
    untouched until LOOK_LIVE is set in index.html.
-   Quality line: reads like the margin of a Survey of India sheet set in
-   Chandigarh's cool béton brut, so the old map stays the loudest thing.
-   Rules followed: cool flat colours checked for contrast, no eyebrow labels,
-   no colour bands or gradients, one accent (Le Corbusier ultramarine) for
-   the era you are on, and one highlight idea: the pencil line under
-   "Yesterday", drawn in the same hand as the Open Hand.
+   Round 5 (Vidhu): no boxy tiles and no pale beige-white panels, and the
+   village dots keep their Capitol yellow and red ring. So the controls are
+   rounded slabs of dark béton brut that sit on the map, and the yellow of the
+   standing villages is the one accent (the era you are on, the pencil line).
    Type: Anek Latin (by Ek Type in Mumbai, with Gurmukhi and Devanagari
    siblings, so village names can follow in Punjabi and Hindi) for titles and
    controls, and Newsreader (made for reading history and news on screens)
    for the stories.
-   Contrast on --surface #f3f5f6: text 16.3:1, muted 7.4:1, accent 7.5:1;
-   white on accent 8.2:1; lost red on white 6.5:1. */
+   Contrast on --surface #22262a: text 15.2:1, muted 7.9:1, yellow 7.9:1;
+   ink on yellow 8.6:1. */
 html.look {
-  --text:       #15181c;
-  --text-muted: #4a5058;
-  --bg:         #e6ebf0;
-  --surface:    #f3f5f6;
-  --raised:     #ffffff;
-  --line:       #c4cad0;
-  --accent:     #1c4aa3;
-  --lost:       #b3261e;
+  --text:       #ffffff;
+  --text-muted: #b4bcc4;
+  --bg:         #1b1e21;
+  --surface:    #22262a;   /* dark béton brut */
+  --raised:     #2e3338;
+  --line:       #3d444b;
+  --accent:     #e7b330;   /* Capitol yellow, the colour of the standing villages */
+  --on-accent:  #1f1e1b;
+  --standing:   #e7b330;
+  --lost:       #c23a2b;
+  --dot-ink:    #1f1e1b;
+  --dot-paper:  #f4f1ea;
   /* the base page's names, pointed at the new colours */
   --ink:        var(--text);
   --plaster:    var(--surface);
   --brick:      var(--lost);
-  --ochre:      var(--text);
+  --ochre:      var(--standing);
   --blue:       var(--accent);
   --panel-bg:   var(--surface);
-  --shadow:     0 1px 2px rgba(21,24,28,.16), 0 6px 18px rgba(21,24,28,.14);
-  --radius:     0;
+  --shadow:     0 2px 4px rgba(0,0,0,.22), 0 10px 26px rgba(0,0,0,.28);
+  --r-lg: 16px; --r-md: 10px; --r-sm: 6px;
+  --radius:     var(--r-sm);
   --font-display: "Anek Latin", system-ui, sans-serif;
   --font-ui:      "Anek Latin", system-ui, sans-serif;
   --font-body:    "Newsreader", Georgia, serif;
 }
-html.look ::selection { background: var(--accent); color: #fff; }
+html.look ::selection { background: var(--accent); color: var(--on-accent); }
 html.look :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 html.look body { color: var(--text); background: var(--bg); }
 
-/* ---------- panel ---------- */
-html.look .panel { background: var(--surface); border: 1.5px solid var(--text); backdrop-filter: none; }
-html.look .panel-header { padding: 10px 12px 10px 10px; align-items: center; gap: 10px; border-bottom: 0; }
-html.look .panel:not(.collapsed) .panel-header { border-bottom: 1px solid var(--line); }
-html.look .cy-brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
-html.look .cy-mark {   /* our hand-drawn Open Hand */
-  flex: none; width: 44px; height: 44px; display: block; overflow: hidden;
-  border: 1.5px solid var(--text); background: var(--raised);
+/* ---------- panel: a rounded slab of dark concrete ---------- */
+html.look .panel {
+  background: var(--surface); color: var(--text); border: 0; border-radius: var(--r-lg);
+  box-shadow: var(--shadow); backdrop-filter: none; overflow: hidden;
 }
-html.look .cy-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+html.look .panel-header { padding: 10px 10px 10px 10px; align-items: center; gap: 10px; border-bottom: 0; }
+html.look .panel:not(.collapsed) .panel-header { border-bottom: 1px solid var(--line); }
+html.look .cy-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+html.look .cy-mark {   /* our hand-drawn Open Hand on a pale disc */
+  flex: none; width: 48px; height: 48px; display: block; overflow: hidden;
+  border-radius: 50%; background: #e9ecef;
+}
+html.look .cy-mark img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); }
 html.look .panel-header h1 {
   font-family: var(--font-display); font-weight: 700; font-stretch: 88%;
   font-size: 1.5rem; line-height: .95; letter-spacing: -.01em; text-transform: none;
@@ -58,12 +64,13 @@ html.look .panel-header h1 .yesterday {   /* the one highlight: a pencil line */
   color: var(--text); align-self: flex-start; padding-bottom: 5px;
   background: url("pencil-underline.svg") no-repeat left bottom / 100% 9px;
 }
-html.look .cy-tagline { font: 400 .9rem/1.2 var(--font-body); font-style: italic; color: var(--text-muted); margin-top: 3px; }
+html.look .cy-tagline { font: 400 .92rem/1.2 var(--font-body); font-style: italic; color: var(--text-muted); margin-top: 3px; }
 html.look .panel-toggle {
-  font: 600 .9rem/1 var(--font-ui); letter-spacing: 0; text-transform: none; color: var(--text);
-  border: 1.5px solid var(--text); background: var(--raised); min-height: 44px; min-width: 64px;
-  padding: 0 12px; align-self: center; flex: none; cursor: pointer;
+  font: 600 .95rem/1 var(--font-ui); letter-spacing: 0; text-transform: none; color: var(--text);
+  border: 0; border-radius: 999px; background: var(--raised); min-height: 44px; min-width: 70px;
+  padding: 0 16px; align-self: center; flex: none; cursor: pointer;
 }
+html.look .panel-toggle:hover { background: #3a4046; }
 html.look .panel-body { padding: 14px 16px 18px; }
 
 html.look .section-label {   /* plain headings, no small capitals */
@@ -71,20 +78,23 @@ html.look .section-label {   /* plain headings, no small capitals */
   margin: 22px 0 8px;
 }
 html.look .panel-body > .section-label:first-child { margin-top: 2px; }
-html.look .layer-dates { font: 600 .92rem/1.35 var(--font-ui); letter-spacing: 0; color: var(--text); }
-html.look .layer-note { font: 400 1rem/1.5 var(--font-body); font-style: normal; color: var(--text); }
+html.look .layer-dates { font: 600 .92rem/1.35 var(--font-ui); letter-spacing: 0; color: var(--accent); }
+html.look .layer-note { font: 400 1.02rem/1.5 var(--font-body); font-style: normal; color: var(--text); }
 
 html.look .chip, html.look .compare-row, html.look .compare-row select, html.look .opacity-val { font-family: var(--font-ui); }
-html.look .compare-row { font-size: .95rem; color: var(--text); }
+html.look .compare-row, html.look .opacity-val { font-size: .95rem; color: var(--text-muted); }
 html.look .chip {
-  border: 1.5px solid var(--text); border-radius: 0; background: var(--raised); color: var(--text);
-  font-weight: 600; font-size: .95rem; letter-spacing: 0; text-transform: none; padding: 8px 14px; min-height: 40px;
+  border: 0; border-radius: 999px; background: var(--raised); color: var(--text);
+  font-weight: 600; font-size: .95rem; letter-spacing: 0; text-transform: none; padding: 8px 16px; min-height: 40px;
 }
-html.look .chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: #fff; }
-html.look .compare-row select { border: 1.5px solid var(--text); background: var(--raised); color: var(--text); min-height: 40px; }
+html.look .chip:hover { background: #3a4046; }
+html.look .chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+html.look .compare-row select {
+  border: 0; border-radius: var(--r-md); background: var(--raised); color: var(--text); min-height: 40px; padding: 0 10px;
+}
 html.look .slider { height: 3px; accent-color: var(--accent); }
-html.look .slider::-webkit-slider-thumb { background: var(--accent); border: 2px solid #fff; border-radius: 0; }
-html.look .slider::-moz-range-thumb { background: var(--accent); border: 2px solid #fff; border-radius: 0; }
+html.look .slider::-webkit-slider-thumb { background: var(--accent); border: 0; border-radius: 50%; }
+html.look .slider::-moz-range-thumb { background: var(--accent); border: 0; border-radius: 50%; }
 
 html.look .links { font-family: var(--font-ui); font-size: .95rem; }
 html.look .links a, html.look .credit a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
@@ -94,106 +104,112 @@ html.look .cy-independent { margin-top: 10px !important; }
 /* village stories: the chair photo heads the legend */
 html.look .village-legend { font-family: var(--font-ui); font-size: .95rem; color: var(--text); align-items: center; }
 html.look .village-legend .legend-hint {
-  color: var(--text-muted); font: 400 .95rem/1.4 var(--font-body); font-style: normal;
-  display: flex; align-items: flex-end; gap: 14px; margin-top: 14px;
+  color: var(--text-muted); font: 400 .98rem/1.4 var(--font-body); font-style: normal;
+  display: flex; align-items: center; gap: 14px; margin-top: 14px;
 }
 html.look .village-legend .legend-hint b {
   display: block; font: 600 1.06rem/1.15 var(--font-display); color: var(--text); margin-bottom: 3px;
 }
-html.look .cy-chair { height: 72px; width: auto; flex: none; display: block; }
+html.look .cy-chair {   /* the chair sits on a pale disc so its teak reads on dark */
+  height: 76px; width: 76px; flex: none; display: block; object-fit: contain;
+  background: #e9ecef; border-radius: 50%; padding: 6px 10px;
+}
 
-/* ---------- village dots and stories ---------- */
-html.look .village-dot { box-shadow: 0 0 0 2px #fff, 0 1px 3px rgba(21,24,28,.45); }
-html.look .village-dot.is-standing { background: var(--text); border: 2px solid var(--text); }
-html.look .village-dot.is-lost { background: #fff; border: 3px solid var(--lost); }
+/* ---------- village dots: back to Capitol yellow and the red ring ---------- */
+html.look .village-dot { box-shadow: 0 0 0 2px var(--dot-paper), 0 1px 4px rgba(31,30,27,.5); }
+html.look .village-dot.is-standing { background: var(--standing); border: 2px solid var(--dot-ink); }
+html.look .village-dot.is-lost { background: var(--dot-paper); border: 3px solid var(--lost); }
 html.look .village-legend .village-dot { box-shadow: none; }
-html.look .village-legend .village-dot.is-standing { border-color: var(--text); }
 
 html.look .leaflet-popup-content-wrapper {
-  background: var(--surface); color: var(--text); border: 1.5px solid var(--text); border-radius: 0; padding: 0; box-shadow: var(--shadow);
+  background: var(--surface); color: var(--text); border: 0; border-radius: var(--r-lg); padding: 0; box-shadow: var(--shadow);
 }
-html.look .leaflet-popup-content { margin: 14px 38px 14px 14px; }
+html.look .leaflet-popup-content { margin: 16px 40px 16px 16px; }
 /* each village story opens with the chair, as if pulled up to hear it */
 html.look .leaflet-popup-content:has(.popup-title) { position: relative; }
 html.look .leaflet-popup-content:has(.popup-title)::before {
-  content: ""; position: absolute; left: 0; top: -2px; width: 36px; height: 55px;
-  background: url("chair.png") no-repeat left top / contain;
+  content: ""; position: absolute; left: 0; top: -4px; width: 52px; height: 52px; border-radius: 50%;
+  background: #e9ecef url("chair.png") no-repeat center / 26px auto;
 }
 html.look .leaflet-popup-content:has(.popup-title) .popup-title,
-html.look .leaflet-popup-content:has(.popup-title) .popup-fate { margin-left: 48px; }
-html.look .leaflet-popup-content:has(.popup-title) .popup-fate { margin-bottom: 14px; }
-html.look .leaflet-popup-tip { background: var(--surface); border: 1.5px solid var(--text); }
+html.look .leaflet-popup-content:has(.popup-title) .popup-fate { margin-left: 64px; }
+html.look .leaflet-popup-content:has(.popup-title) .popup-fate { margin-bottom: 16px; }
+html.look .leaflet-popup-tip { background: var(--surface); border: 0; box-shadow: none; }
 html.look .popup-title { font: 700 1.4rem/1.05 var(--font-display); font-stretch: 88%; letter-spacing: -.005em; text-transform: none; color: var(--text); margin: 0 0 6px; }
 html.look .popup-fate {   /* the same mark as on the map, then the words */
-  display: flex; align-items: center; gap: 7px; font: 500 .92rem/1.2 var(--font-ui);
-  letter-spacing: 0; text-transform: none; color: var(--text-muted); margin: 0 0 8px;
+  display: flex; align-items: center; gap: 7px; font: 500 .95rem/1.2 var(--font-ui);
+  letter-spacing: 0; text-transform: none; margin: 0 0 8px;
 }
-html.look .popup-fate::before { content: ""; width: 9px; height: 9px; border-radius: 50%; flex: none; box-sizing: content-box; }
+html.look .popup-fate::before { content: ""; border-radius: 50%; flex: none; box-sizing: content-box; }
 html.look .popup-fate.is-standing, html.look .popup-fate.is-lost { color: var(--text-muted); background: none; }
-html.look .popup-fate.is-standing::before { background: var(--text); border: 2px solid var(--text); width: 7px; height: 7px; }
-html.look .popup-fate.is-lost::before { background: #fff; border: 2.5px solid var(--lost); width: 6px; height: 6px; }
-html.look .popup-body { font: 400 1.02rem/1.5 var(--font-body); color: var(--text); }
-html.look .popup-source { font: 400 .82rem/1.4 var(--font-ui); color: var(--text-muted); margin-top: 12px; }
+html.look .popup-fate.is-standing::before { background: var(--standing); border: 2px solid var(--dot-ink); width: 7px; height: 7px; box-shadow: 0 0 0 1.5px var(--dot-paper); }
+html.look .popup-fate.is-lost::before { background: var(--dot-paper); border: 2.5px solid var(--lost); width: 6px; height: 6px; }
+html.look .popup-body { font: 400 1.04rem/1.5 var(--font-body); color: var(--text); }
+html.look .popup-source { font: 400 .84rem/1.4 var(--font-ui); color: var(--text-muted); margin-top: 12px; }
 html.look .popup-unverified { color: var(--text-muted); }
-html.look .leaflet-container a.leaflet-popup-close-button { color: var(--text); top: 4px; right: 4px; font: 400 24px/32px var(--font-ui); width: 32px; height: 32px; }
+html.look .leaflet-container a.leaflet-popup-close-button {
+  color: var(--text); top: 8px; right: 8px; font: 400 22px/32px var(--font-ui); width: 32px; height: 32px;
+  border-radius: 50%; background: var(--raised); text-align: center;
+}
 
 /* ---------- Maps / Satellite and the era timeline ---------- */
-html.look .tracks { border-radius: 0; border: 1.5px solid var(--text); padding: 0; background: var(--surface); }
+html.look .tracks { border-radius: 999px; border: 0; padding: 4px; background: var(--surface); box-shadow: var(--shadow); }
 html.look .track-btn {
-  border-radius: 0; font: 600 .95rem/1 var(--font-ui); letter-spacing: 0; text-transform: none;
-  padding: 0 16px; min-height: 36px; color: var(--text);
+  border-radius: 999px; font: 600 .95rem/1 var(--font-ui); letter-spacing: 0; text-transform: none;
+  padding: 0 16px; min-height: 34px; color: var(--text-muted);
 }
-html.look .track-btn[aria-pressed="true"] { background: var(--text); color: #fff; }
+html.look .track-btn[aria-pressed="true"] { background: var(--raised); color: var(--text); }
 
-html.look .timeline { border: 1.5px solid var(--text); padding: 0; background: var(--surface); box-shadow: var(--shadow); }
+html.look .timeline { border: 0; border-radius: var(--r-lg); padding: 5px; gap: 2px; background: var(--surface); box-shadow: var(--shadow); }
 html.look .timeline::before { content: none; }
 html.look .timeline .year-btn {
   font: 600 1.12rem/1 var(--font-display); font-stretch: 88%; letter-spacing: 0; text-transform: none;
   font-variant-numeric: tabular-nums lining-nums; color: var(--text);
-  min-width: 0; min-height: 46px; padding: 0 13px; margin: 0; border-radius: 0;
+  min-width: 0; min-height: 44px; padding: 0 12px; margin: 0; border-radius: var(--r-md); border: 0;
 }
-html.look .timeline .year-btn + .year-btn { margin-left: 0; border-left: 1px solid var(--line); }
+html.look .timeline .year-btn + .year-btn { margin-left: 0; border-left: 0; }
 html.look .timeline .year-btn + .year-btn::before { content: none; }
-html.look .timeline .year-btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
-html.look .timeline .year-btn[aria-pressed="true"] + .year-btn { border-left-color: var(--accent); }
+html.look .timeline .year-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 html.look .timeline .year-btn[data-id="none"] { font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; letter-spacing: 0; text-transform: none; }
-html.look .timeline .year-btn:hover:not([aria-pressed="true"]) { background: #e2e7ec; }
+html.look .timeline .year-btn:hover:not([aria-pressed="true"]) { background: var(--raised); }
 
 /* ---------- swipe: the divider is a road, the handle a manhole cover ---------- */
-html.look .swipe-line { background: var(--surface); width: 4px; left: -2px; box-shadow: 0 0 0 1.5px var(--text); }
+html.look .swipe-line { background: #fff; width: 3px; left: -1.5px; box-shadow: 0 0 0 1px rgba(0,0,0,.45); }
 html.look .swipe-handle {
   width: 52px; height: 52px; left: -26px; border: 0; padding: 0;
   background: transparent; border-radius: 50%;
-  box-shadow: 0 0 0 2.5px var(--surface), 0 0 0 4px var(--text), 0 6px 16px rgba(21,24,28,.4);
+  box-shadow: 0 0 0 3px #fff, 0 6px 16px rgba(0,0,0,.45);
 }
 html.look .swipe-handle svg { width: 100%; height: 100%; display: block; border-radius: 50%; }
 html.look .swipe-handle::before, html.look .swipe-handle::after {   /* drag hints */
   content: ""; position: absolute; top: 50%; margin-top: -6px;
   border: 6px solid transparent;
 }
-html.look .swipe-handle::before { left: -17px; border-right: 8px solid var(--text); border-left-width: 0; }
-html.look .swipe-handle::after { right: -17px; border-left: 8px solid var(--text); border-right-width: 0; }
+html.look .swipe-handle::before { left: -17px; border-right: 8px solid #fff; border-left-width: 0; }
+html.look .swipe-handle::after { right: -17px; border-left: 8px solid #fff; border-right-width: 0; }
 html.look .swipe-tag { font: 600 1rem/1 var(--font-display); font-stretch: 88%; letter-spacing: 0; text-transform: none;
-  background: var(--text); color: #fff; padding: 7px 9px; bottom: 133px; }
+  background: var(--surface); color: var(--text); padding: 7px 10px; border-radius: var(--r-sm); bottom: 133px; }
 html.look .swipe-tag.then { right: 36px; }
 html.look .swipe-tag.now { left: 36px; }
-html.look select.swipe-tag { font: 600 1rem/1 var(--font-display); font-stretch: 88%; letter-spacing: 0; text-transform: none; padding: 6px 20px 6px 8px; }
+html.look select.swipe-tag { font: 600 1rem/1 var(--font-display); font-stretch: 88%; letter-spacing: 0; text-transform: none; padding: 7px 24px 7px 10px;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%23ffffff'/%3E%3C/svg%3E") no-repeat right 9px center; }
 
 /* ---------- map controls ---------- */
-html.look .leaflet-bar { border: 1.5px solid var(--text); border-radius: 0; box-shadow: var(--shadow); }
+html.look .leaflet-bar { border: 0; border-radius: var(--r-md); box-shadow: var(--shadow); overflow: hidden; }
 html.look .leaflet-bar a, html.look .leaflet-bar a:hover {
-  border-radius: 0 !important; background: var(--surface); color: var(--text);
-  font: 400 22px/40px var(--font-ui); width: 40px; height: 40px;
+  border-radius: 0 !important; background: var(--surface); color: var(--text); border-bottom-color: var(--line);
+  font: 400 22px/42px var(--font-ui); width: 42px; height: 42px;
 }
-html.look .leaflet-bar a:hover { background: #e2e7ec; }
-html.look .leaflet-bar a:first-child { border-bottom: 1px solid var(--line); }
-html.look .leaflet-control-attribution { font-family: var(--font-ui); background: rgba(243,245,246,.9); color: var(--text-muted); }
+html.look .leaflet-bar a:hover { background: var(--raised); }
+html.look .leaflet-bar a.leaflet-disabled { color: #6b7279; background: var(--surface); }
+html.look .leaflet-control-attribution { font-family: var(--font-ui); background: rgba(34,38,42,.85); color: var(--text-muted); border-radius: var(--r-sm) 0 0 0; }
+html.look .leaflet-control-attribution a { color: var(--text); }
 
 @media (max-width: 560px) {
   html.look .panel-header h1 { font-size: 1.34rem; }
   html.look .cy-mark { width: 40px; height: 40px; }
   html.look .timeline { bottom: 22px; max-width: calc(100vw - 16px); }
-  html.look .timeline .year-btn { padding: 0 10px; font-size: 1.06rem; }
+  html.look .timeline .year-btn { padding: 0 9px; font-size: 1.06rem; }
   html.look .timeline .year-btn[data-id="none"] { font-size: 1.06rem; }
   html.look .tracks { bottom: 80px; }
 }
