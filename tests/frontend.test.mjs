@@ -226,14 +226,14 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
 {
   const t = await open({ "soi-1915": SOI });
   assert.equal(t.d.documentElement.classList.contains("look"), false);
-  assert.equal(t.d.querySelector(".cy-brand"), null); assert.equal(t.d.querySelector('link[href="look/look.css"]'), null);
+  assert.equal(t.d.querySelector(".cy-brand"), null); assert.equal(t.d.querySelector('link[href^="look/look.css"]'), null);
   ok("visitors keep the current look without ?look");
   t.close();
 }
 {
   const t = await open({ "soi-1915": SOI }, "?look", 390);
   assert.equal(t.d.documentElement.classList.contains("look"), true);
-  assert.ok(t.d.querySelector('link[href="look/look.css"]')); ok("?look loads the Chandigarh look");
+  assert.ok(t.d.querySelector('link[href^="look/look.css"]')); ok("?look loads the Chandigarh look");
   assert.ok(t.d.querySelector(".cy-brand .cy-mark svg")); assert.ok(t.d.querySelector(".cy-brand h1")); ok("hand mark sits beside the title");
   const h = t.d.getElementById("swipeHandle");
   assert.ok(h.querySelector("svg")); assert.equal(h.getAttribute("role"), "slider"); ok("swipe handle is the manhole cover and still a slider");
