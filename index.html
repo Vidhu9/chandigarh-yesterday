@@ -108,6 +108,11 @@
   }
   .year-btn:hover:not([aria-pressed="true"]) { background: rgba(38,36,31,.07); }
 
+  .layer-dates {
+    font-size: .8rem; line-height: 1.35; font-weight: 600;
+    margin: 8px 0 0;
+  }
+  .layer-dates + .layer-note { margin-top: 4px; }
   .layer-note {
     font-size: .84rem; line-height: 1.45;
     margin: 8px 0 0; font-style: italic;
@@ -300,6 +305,7 @@
 
   <div class="panel-body" id="panelBody">
     <p class="section-label">This map</p>
+    <p class="layer-dates" id="layerDates" hidden></p>
     <p class="layer-note" id="layerNote"></p>
 
     <div id="compareSection" hidden>
@@ -367,48 +373,56 @@
 <script>
 /* =====================================================================
    CONFIG — this is the only part you need to edit as the archive grows.
-   Each layer: an id (= folder under tiles/), a year label, a name and a
-   note shown in the panel. Zoom range, bounds, tile format and the
+   Each layer: an id (= folder under tiles/), a year label, a dates line,
+   a name and a note shown in the panel. The year label is when the map
+   was surveyed (or the photo taken), not when it was printed; the dates
+   line gives the survey and print years in full. Zoom range, bounds, tile format and the
    source credit come from tiles/<id>/meta.json, which the build scripts
    write. An era whose meta.json is missing is simply not shown.
    ===================================================================== */
 const LAYERS = [
   {
     id: "soi-1915",
-    year: "1915",
+    year: "1914",
+    dates: "Surveyed 1912–14 · printed 1914–15",
     name: "Survey of India one-inch (53 B/9, 10, 13, 14)",
-    note: "One-inch sheets surveyed 1914–15. Every village of the future Capital Project site, four decades before acquisition."
+    note: "Survey of India's one-inch sheets. Every village of the future Capital Project site, four decades before acquisition."
   },
   {
     id: "ams-1955",
     year: "1955",
+    dates: "Compiled 1955 from older surveys · printed 1959",
     preview: true,   /* off the timeline since Dec 2026: drawn from pre-city surveys, so it adds no progress; ?preview shows it */
     name: "AMS Ambala sheet (NH 43-8)",
     note: "U.S. Army Map Service 1:250,000 topo. Chandigarh appears as a village — the city is still a drawing on Corbusier's desk."  },
   {
     id: "soi-1960",
-    year: "1960",
+    year: "1950s",
+    dates: "Surveyed 1948–54 from air photos · printed 1951–61",
     name: "Survey of India one-inch (53 B/9, 10, 13, 14, 1951–61)",
-    note: "One-inch sheets printed 1951–61. The first sectors of the new city sit beside the villages still standing around them. The north-east sheet dates from 1951, before building began, so the Capitol end still shows fields and villages."
+    note: "The 1960 printing of the city-centre sheet adds the first sectors, beside the villages still standing around them. The north-east sheet is a 1951 reprint of an older survey, so the Capitol end still shows fields and villages."
   },
   {
     id: "soi-1975",
-    year: "1975",
+    year: "1968",
+    dates: "Surveyed 1964–68, checked 1971 · printed 1975",
     name: "Survey of India 1:250,000 sheet 53 B (1st edition, 1975)",
-    note: "Survey of India's quarter-inch map, printed in 1975 from surveys made in 1964–68 and checked in 1971. The first-phase sectors, Sukhna Lake and the university are in place, while Mohali and Panchkula still show as villages."
+    note: "Survey of India's quarter-inch map. The first-phase sectors, Sukhna Lake and the university are in place, while Mohali and Panchkula still show as villages."
   },
   {
     id: "hexagon-1975",
     year: "1975",
     kind: "photo",
+    dates: "Photographed 11 December 1975",
     name: "KH-9 Hexagon satellite photo, 11 December 1975",
-    note: "A declassified American spy-satellite photo taken on 11 December 1975. The first-phase sectors are built up around the Capitol and Sukhna Lake, and much of the land to the south and west is still farmland. The photo’s southern edge runs through the city’s southern sectors."
+    note: "A declassified American spy-satellite photo. The first-phase sectors are built up around the Capitol and Sukhna Lake, and much of the land to the south and west is still farmland. The photo’s southern edge runs through the city’s southern sectors."
   },
   {
     id: "soi-2005",
-    year: "2005",
+    year: "2006",
+    dates: "Surveyed 1994–96, updated 2005–06 · printed 2008–10",
     name: "Survey of India Open Series 1:50,000 (H43K9, K10, K13, K14)",
-    note: "Survey of India's modern map, printed 2008–10 from a 1990s survey brought up to date in 2005–06. Chandigarh's sectors are built out to the south, and Mohali to the west and Panchkula to the east have grown into towns of their own."
+    note: "Survey of India's modern map. Chandigarh's sectors are built out to the south, and Mohali to the west and Panchkula to the east have grown into towns of their own."
   }
   /* Later eras (Corona 1968, Landsat, Esri Wayback) get added
      here as their tiles are built. */
@@ -723,6 +737,9 @@ function setLayer(def) {
   layerNote.textContent = def ? def.note : (TRACKS && track === "photo"
     ? "Today's satellite view. Pick a year below to see the same ground from space back then."
     : "Today's map. Pick a year below to see what was here before.");
+  const layerDates = document.getElementById("layerDates");
+  layerDates.textContent = def && def.dates ? def.dates : "";
+  layerDates.hidden = !(def && def.dates);
   compareSection.hidden = !def;
   [...yearButtons.children].forEach(btn =>
     btn.setAttribute("aria-pressed", String(btn.dataset.id === (def ? def.id : "none"))));

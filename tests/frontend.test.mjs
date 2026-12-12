@@ -110,8 +110,9 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
 // 3. One era built (1915)
 {
   const t = await open({ "soi-1915": SOI });
-  assert.deepEqual(buttons(t.d), ["1915", "Today"]); ok("only the built era gets a button, oldest first");
-  assert.equal(pressed(t.d), "1915"); ok("starts on the oldest built era");
+  assert.deepEqual(buttons(t.d), ["1914", "Today"]); ok("only the built era gets a button, oldest first");
+  assert.equal(pressed(t.d), "1914"); ok("starts on the oldest built era");
+  assert.match(t.d.getElementById("layerDates").textContent, /^Surveyed 1912–14/); ok("caption leads with when the map was surveyed");
   const [ov] = overlays(t.w);
   assert.equal(ov._url, "tiles/soi-1915/{z}/{x}/{y}.webp"); ok("overlay uses meta.json format");
   assert.equal(ov.options.maxNativeZoom, 16); assert.equal(ov.options.minNativeZoom, 10);
@@ -145,10 +146,10 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
 // 4. Both eras, switching
 {
   const h = await open({ "soi-1915": SOI, "ams-1955": AMS });
-  assert.deepEqual(buttons(h.d), ["1915", "Today"]); ok("an era marked preview stays off the timeline");
+  assert.deepEqual(buttons(h.d), ["1914", "Today"]); ok("an era marked preview stays off the timeline");
   h.close();
   const t = await open({ "soi-1915": SOI, "ams-1955": AMS }, "?preview");
-  assert.deepEqual(buttons(t.d), ["1915", "1955", "Today"]);
+  assert.deepEqual(buttons(t.d), ["1914", "1955", "Today"]);
   const cw = t.d.getElementById("compareWith");
   assert.deepEqual([...cw.options].map(o => o.textContent), ["Today", "1955"]); ok("compare list offers today and the other eras");
   cw.value = "ams-1955"; cw.dispatchEvent(new t.w.Event("change"));
