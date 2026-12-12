@@ -23,7 +23,7 @@ chandigarh-yesterday/
 
 ## Licensing rule
 
-Survey of India sheets more than 60 years old may be tiled: Indian copyright on government works runs 60 years from the year after publication, so a 1960 sheet has been public domain since 2021. Newer SoI sheets are **link-out only** (the `LINKS` block in `index.html`) — never tiled. AMS sheets are US government work, public domain. The Zenodo scans are CC BY: the credit line is written from the record's own author list by `fetch_zenodo_53b.sh`.
+Survey of India sheets more than 60 years old may be tiled: Indian copyright on government works runs 60 years from the year after publication, so a 1960 sheet has been public domain since 2021. Newer SoI sheets were link-out only until December 2026, when the site owner chose to tile the 2008–10 Open Series 1:50,000 sheets as the 2005 era (`tools/prep_soi2005.sh`, then `merge_and_tile.sh` with `-` for each pre-georeferenced GeoTIFF). Those sheets carry a printed Government of India copyright notice; the credit line says so. AMS sheets are US government work, public domain. The Zenodo scans are CC BY: the credit line is written from the record's own author list by `fetch_zenodo_53b.sh`.
 
 ## Build an era
 
