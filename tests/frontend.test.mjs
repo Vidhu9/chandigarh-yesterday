@@ -144,7 +144,10 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
 }
 // 4. Both eras, switching
 {
-  const t = await open({ "soi-1915": SOI, "ams-1955": AMS });
+  const h = await open({ "soi-1915": SOI, "ams-1955": AMS });
+  assert.deepEqual(buttons(h.d), ["1915", "Today"]); ok("an era marked preview stays off the timeline");
+  h.close();
+  const t = await open({ "soi-1915": SOI, "ams-1955": AMS }, "?preview");
   assert.deepEqual(buttons(t.d), ["1915", "1955", "Today"]);
   const cw = t.d.getElementById("compareWith");
   assert.deepEqual([...cw.options].map(o => o.textContent), ["Today", "1955"]); ok("compare list offers today and the other eras");
@@ -181,7 +184,7 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
     if (fs.existsSync(f)) real[id] = JSON.parse(fs.readFileSync(f, "utf8"));
   }
   if (Object.keys(real).length) {
-    const t = await open(real);
+    const t = await open(real, "?preview");
     assert.equal(buttons(t.d).length, 1 + Object.keys(real).length); ok("every built era gets a button");
     for (const [id, m] of Object.entries(real)) {
       // the tile under the city centre at maxzoom must exist on disk
