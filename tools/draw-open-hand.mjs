@@ -1,3 +1,4 @@
+// Draws look/open-hand.svg (our own Open Hand). Run: npm i roughjs, then node tools/draw-open-hand.mjs concrete 3
 import rough from 'roughjs';
 import fs from 'fs';
 const gen = rough.generator();
