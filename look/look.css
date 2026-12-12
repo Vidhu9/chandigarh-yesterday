@@ -51,11 +51,11 @@ html.look .panel-header::after {   /* enamel band under the title */
 }
 html.look .panel.collapsed .panel-header::after { height: 4px; }
 html.look .cy-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-html.look .cy-mark {
-  flex: none; width: 38px; height: 38px; display: grid; place-items: center;
-  background: var(--yellow); color: var(--ink);
+html.look .cy-mark {   /* Open Hand photo, cropped square */
+  flex: none; width: 42px; height: 42px; display: block; overflow: hidden;
+  border: 1.5px solid var(--ink); background: #2f6fb7;
 }
-html.look .cy-mark svg { width: 30px; height: 30px; display: block; }
+html.look .cy-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
 html.look .panel-header h1 {
   font-family: var(--font-display); font-weight: 700;
   font-size: 1.32rem; line-height: .95; letter-spacing: .04em;
@@ -96,10 +96,16 @@ html.look .links a, html.look .credit a { color: var(--blue); text-underline-off
 html.look .credit { font-family: var(--font-ui); font-size: .7rem; color: rgba(31,30,27,.72); }
 html.look .cy-independent { margin-top: 8px !important; font-style: italic; }
 
-/* chair beside the village legend */
+/* village stories: the chair photo heads the legend */
 html.look .village-legend { font-family: var(--font-ui); font-size: .78rem; align-items: center; }
-html.look .village-legend .legend-hint { color: var(--ink); font-style: normal; display: flex; align-items: center; gap: 10px; margin-top: 6px; }
-html.look .cy-chair { width: 54px; height: auto; flex: none; display: block; }
+html.look .village-legend .legend-hint {
+  color: var(--ink); font-style: normal; display: flex; align-items: flex-end; gap: 12px;
+  margin-top: 10px; padding-bottom: 8px; border-bottom: 3px solid var(--teak);
+}
+html.look .village-legend .legend-hint b {
+  display: block; font: 700 .98rem/1.1 var(--font-display); letter-spacing: .03em; margin-bottom: 3px;
+}
+html.look .cy-chair { height: 72px; width: auto; flex: none; display: block; margin-bottom: -1px; }
 
 /* ---------- village dots and stories ---------- */
 html.look .village-dot { box-shadow: 0 0 0 2px var(--plaster), 0 1px 4px rgba(31,30,27,.5); }
@@ -112,6 +118,15 @@ html.look .leaflet-popup-content-wrapper {
   border-top: 6px solid var(--ink); padding: 0;
 }
 html.look .leaflet-popup-content { margin: 12px 34px 12px 14px; }
+/* each village story opens with the chair, as if pulled up to hear it */
+html.look .leaflet-popup-content:has(.popup-title) { position: relative; }
+html.look .leaflet-popup-content:has(.popup-title)::before {
+  content: ""; position: absolute; left: 0; top: -2px; width: 36px; height: 55px;
+  background: url("chair.png") no-repeat left top / contain;
+}
+html.look .leaflet-popup-content:has(.popup-title) .popup-title,
+html.look .leaflet-popup-content:has(.popup-title) .popup-fate { margin-left: 46px; }
+html.look .leaflet-popup-content:has(.popup-title) .popup-fate { margin-bottom: 12px; }
 html.look .leaflet-popup-tip { background: var(--plaster); border: 1.5px solid var(--ink); }
 html.look .popup-title {
   font: 700 1.12rem/1.1 var(--font-display); letter-spacing: .03em; text-transform: none; margin: 0 0 6px;
@@ -181,8 +196,7 @@ html.look .leaflet-control-attribution { font-family: var(--font-ui); background
 
 @media (max-width: 560px) {
   html.look .panel-header h1 { font-size: 1.18rem; }
-  html.look .cy-mark { width: 34px; height: 34px; }
-  html.look .cy-mark svg { width: 27px; height: 27px; }
+  html.look .cy-mark { width: 38px; height: 38px; }
   html.look .timeline { bottom: 22px; max-width: calc(100vw - 16px); }
   html.look .timeline .year-btn { padding: 12px 9px 10px; font-size: .96rem; }
   html.look .timeline .year-btn[data-id="none"] { font-size: .68rem; letter-spacing: .08em; }
