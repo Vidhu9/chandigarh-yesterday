@@ -82,7 +82,7 @@
   const pinIcon = place => L.divIcon({
     className: "photo-pin",
     html: `<span class="photo-pin-img" style="background-image:url('${place.pin}')"></span>` +
-          (place.photos.length > 1 ? `<span class="photo-pin-count">${place.photos.length}</span>` : ""),
+          (place.photos.length > 1 ? `<span class="photo-pin-count" aria-hidden="true">${place.photos.length}</span>` : ""),
     iconSize: [48, 48], iconAnchor: [24, 24], popupAnchor: [0, -22]
   });
 
@@ -90,7 +90,11 @@
                       autoPanPaddingTopLeft: [16, 110], autoPanPaddingBottomRight: [16, 120] };
   const markers = PLACES.map(place =>
     L.marker([place.lat, place.lng], { icon: pinIcon(place), alt: place.name, title: place.name, riseOnHover: true, zIndexOffset: 500 })
-     .bindPopup(cardHTML(place, 0), popupOpts));
+     .bindPopup(cardHTML(place, 0), popupOpts)
+     .on("add", e => {
+       const el = e.target.getElement();
+       if (el) el.setAttribute("aria-label", `${place.name}, ${place.photos.length} old photo${place.photos.length > 1 ? "s" : ""}`);
+     }));
   const photoLayer = L.layerGroup(markers).addTo(map);
 
   /* Prev / next inside a card, and the full-screen view. */
