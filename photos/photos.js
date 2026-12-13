@@ -3,7 +3,8 @@
    everyone. Each pin is a place; tap it for a card with that place's photos,
    oldest first. Tap a photo to see it full screen.
 
-   Only real archival photos whose licence allows reuse go here, and every
+   Only real archival photos whose licence allows reuse go here (Wikimedia
+   Commons, and ETH Library Zurich's E-Pics archive for 1989–92 colour slides), and every
    one is credited in the panel's "Sources and credits" fold (built by
    look/look.js) and in photos/CREDITS.md. */
 (function () {
@@ -14,7 +15,7 @@
   const PLACES = [
     {
       id: "capitol",
-      name: "High Court, Capitol Complex",
+      name: "Capitol Complex",
       lat: 30.7573, lng: 76.8067,
       pin: "photos/hc-1955-pin.webp",
       photos: [
@@ -29,7 +30,47 @@
           credit: "Photographer unknown, 1955", file: "High_court_Chandigarh.jpg" },
         { src: "photos/nehru-corbu-1955.webp", w: 900, h: 844, year: "1955",
           caption: "Le Corbusier and Prime Minister Jawaharlal Nehru at the High Court's inauguration.",
-          credit: "Photographer unknown, 1955", file: "Le_Corbusier_and_Jawaharlal_Nehru.jpg" }
+          credit: "Photographer unknown, 1955", file: "Le_Corbusier_and_Jawaharlal_Nehru.jpg" },
+        { src: "photos/open-hand-1992.webp", w: 900, h: 604, year: "1992",
+          caption: "Le Corbusier's Open Hand on its pedestal at the Capitol, with the Shivalik hills behind. It was only built in 1985, twenty years after his death.",
+          credit: "Hans-Peter Bärtschi, Feb 1992, ETH Library Zurich, Image Archive / SIK_03-044892, CC BY-SA 4.0", file: "SIK_03-044892",
+          url: "https://doi.org/10.3932/ethz-a-000785842", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
+        { src: "photos/assembly-1992.webp", w: 607, h: 900, year: "1992",
+          caption: "The Assembly's curved tower and pyramid roof rising above the building's concrete frame.",
+          credit: "Hans-Peter Bärtschi, Feb 1992, ETH Library Zurich, Image Archive / SIK_03-045456, CC BY-SA 4.0", file: "SIK_03-045456",
+          url: "https://doi.org/10.3932/ethz-a-000795345", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" }
+      ]
+    },
+    {
+      id: "rock-garden",
+      name: "Rock Garden, Sector 1",
+      lat: 30.7532, lng: 76.8066,
+      pin: "photos/rock-garden-1989-falls-pin.webp",
+      photos: [
+        { src: "photos/rock-garden-1989-chairs.webp", w: 900, h: 613, year: "1989",
+          caption: "Rows of figures and concrete chairs in Nek Chand's Rock Garden, made from rubble and waste the growing city threw away.",
+          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045194, CC BY-SA 4.0", file: "SIK_03-045194",
+          url: "https://doi.org/10.3932/ethz-a-000786144", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
+        { src: "photos/rock-garden-1989-falls.webp", w: 900, h: 613, year: "1989",
+          caption: "Water spills down a stone wall into a pool in the Rock Garden.",
+          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045196, CC BY-SA 4.0", file: "SIK_03-045196",
+          url: "https://doi.org/10.3932/ethz-a-000786146", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
+        { src: "photos/rock-garden-1992.webp", w: 900, h: 613, year: "1992",
+          caption: "Visitors on one of the Rock Garden's narrow paths, squeezed between high walls of stone.",
+          credit: "Hans-Peter Bärtschi, Feb 1992, ETH Library Zurich, Image Archive / SIK_03-045451, CC BY-SA 4.0", file: "SIK_03-045451",
+          url: "https://doi.org/10.3932/ethz-a-000795340", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" }
+      ]
+    },
+    {
+      id: "sector-22",
+      name: "Sector 22",
+      lat: 30.7334, lng: 76.7713,
+      pin: "photos/sector22-1992-pin.webp",
+      photos: [
+        { src: "photos/sector22-1992.webp", w: 607, h: 900, year: "1992",
+          caption: "Looking down from the Piccadilly Hotel in Sector 22: cycle carts on the lane below and the sector's flats beyond. The pin marks the sector, not the hotel.",
+          credit: "Hans-Peter Bärtschi, Feb 1992, ETH Library Zurich, Image Archive / SIK_03-045455, CC BY-SA 4.0", file: "SIK_03-045455",
+          url: "https://doi.org/10.3932/ethz-a-000795344", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" }
       ]
     },
     {
@@ -51,14 +92,22 @@
     },
     {
       id: "gandhi-bhawan",
-      name: "Gandhi Bhawan, Panjab University",
+      name: "Panjab University, Sector 14",
       lat: 30.7619, lng: 76.7714,
       pin: "photos/gandhi-bhawan-1989-pin.webp",
       photos: [
         { src: "photos/gandhi-bhawan-1989.webp", w: 900, h: 600, year: "1989",
           caption: "Pierre Jeanneret's Gandhi Bhawan, standing in its pool on the Panjab University campus.",
           credit: "Hartmut Schmidt, 1989, CC BY-SA 4.0", file: "Gandhi_Bhawan_at_Chandigarh,_India,_1989,_currently_digitized.jpg",
-          licence: "https://creativecommons.org/licenses/by-sa/4.0/" }
+          licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
+        { src: "photos/pu-admin-1989.webp", w: 900, h: 613, year: "1989",
+          caption: "The university's administration block, a few minutes' walk from Gandhi Bhawan.",
+          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045199, CC BY-SA 4.0", file: "SIK_03-045199",
+          url: "https://doi.org/10.3932/ethz-a-000786149", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
+        { src: "photos/gandhi-bhawan-1992.webp", w: 900, h: 613, year: "1992",
+          caption: "Gandhi Bhawan at dusk, reflected in its pool.",
+          credit: "Hans-Peter Bärtschi, Feb 1992, ETH Library Zurich, Image Archive / SIK_03-045457, CC BY-SA 4.0", file: "SIK_03-045457",
+          url: "https://doi.org/10.3932/ethz-a-000795346", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" }
       ]
     }
   ];
@@ -154,7 +203,7 @@
 
   /* Credits, inside "Sources and credits". */
   const lines = PLACES.flatMap(pl => pl.photos.map(p =>
-    `${esc(pl.name)}, ${p.year}: ${esc(p.credit)}, <a href="${commons(p.file)}" target="_blank" rel="noopener">Wikimedia Commons</a>` +
+    `${esc(pl.name)}, ${p.year}: ${esc(p.credit)}, <a href="${p.url || commons(p.file)}" target="_blank" rel="noopener">${esc(p.source || "Wikimedia Commons")}</a>` +
     (p.licence ? `, <a href="${p.licence}" target="_blank" rel="noopener">licence</a>` : ", public domain in India")));
   const credit = document.createElement("p");
   credit.className = "cy-photo-credits photo-credits";
