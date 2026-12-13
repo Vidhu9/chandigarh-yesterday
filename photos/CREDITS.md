@@ -2,7 +2,12 @@
 
 Live for everyone (`PHOTOS_LIVE` in photos.js).
 Taken from Wikimedia Commons, cropped and resized to 900 px WebP (portrait ones 900 px tall).
-Black-and-white photos from 1951-1963 only (Vidhu asked on Dec 13 to drop the 1989-92 colour ones).
+Also colour photos from 1989-92: ETH Library Zurich's E-Pics image archive
+(Hans-Peter Bärtschi's reportage "India, 1986-1992", CC BY-SA 4.0) and one Commons photo by
+Hartmut Schmidt (CC BY-SA 4.0). Vidhu asked on Dec 13 for these to look old and grainy, so each
+colour photo is edited: colour faded and warmed, blacks lifted, a light vignette and film grain added
+(script kept in the task notes). The credit lines say "colour faded and grain added" as CC BY-SA asks.
+These edited versions are shared under the same licence, CC BY-SA 4.0.
 The credit lines on the page (added by photos/photos.js, inside
 "Sources and credits") must stay while these photos are used.
 
@@ -21,9 +26,24 @@ The credit lines on the page (added by photos/photos.js, inside
 | istc-nehru-1963.webp | Indo-Swiss Training Centre, Sector 30-C | 1963 | unknown | Public domain in India (PD-India) | https://commons.wikimedia.org/wiki/File:Jawaharlal_Nehru_at_the_Indo-Swiss_Training_Centre,_Chandigarh,_1963.jpg |
 | istc-1963-speak.webp | Indo-Swiss Training Centre, Sector 30-C | 1963 | unknown | Public domain in India (PD-India) | https://commons.wikimedia.org/wiki/File:Jawaharlal_Nehru_speaking_at_the_inauguration_of_the_Indo-Swiss_Training_Centre,_Chandigarh,_1963.jpg |
 | istc-1963-exhibit.webp | Indo-Swiss Training Centre, Sector 30-C | 1963 | unknown | Public domain in India (PD-India) | https://commons.wikimedia.org/wiki/File:Jawaharlal_Nehru_shown_an_exhibit_at_the_Indo-Swiss_Training_Centre,_Chandigarh,_1963.jpg |
+| gandhi-bhawan-1989.webp, gandhi-bhawan-1989-pin.webp | Gandhi Bhawan, Panjab University | 1989 | Hartmut Schmidt | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gandhi_Bhawan_at_Chandigarh,_India,_1989,_currently_digitized.jpg |
+| open-hand-1992.webp | Open Hand, Capitol Complex | Feb 1992 | Hans-Peter Bärtschi | CC BY-SA 4.0, notice "ETH Library Zurich, Image Archive / SIK_03-044892" | https://doi.org/10.3932/ethz-a-000785842 |
+| assembly-1992.webp | Assembly, Capitol Complex | Feb 1992 | Hans-Peter Bärtschi | CC BY-SA 4.0, notice "ETH Library Zurich, Image Archive / SIK_03-045456" | https://doi.org/10.3932/ethz-a-000795345 |
+| rock-garden-1989-chairs.webp | Rock Garden | Feb 1989 | Hans-Peter Bärtschi | CC BY-SA 4.0, notice "ETH Library Zurich, Image Archive / SIK_03-045194" | https://doi.org/10.3932/ethz-a-000786144 |
+| rock-garden-1989-falls.webp, rock-garden-1989-falls-pin.webp | Rock Garden | Feb 1989 | Hans-Peter Bärtschi | CC BY-SA 4.0, notice "ETH Library Zurich, Image Archive / SIK_03-045196" | https://doi.org/10.3932/ethz-a-000786146 |
+| rock-garden-1992.webp | Rock Garden | Feb 1992 | Hans-Peter Bärtschi | CC BY-SA 4.0, notice "ETH Library Zurich, Image Archive / SIK_03-045451" | https://doi.org/10.3932/ethz-a-000795340 |
+| sector22-1992.webp, sector22-1992-pin.webp | Sector 22, seen from the Piccadilly Hotel | Feb 1992 | Hans-Peter Bärtschi | CC BY-SA 4.0, notice "ETH Library Zurich, Image Archive / SIK_03-045455" | https://doi.org/10.3932/ethz-a-000795344 |
+| pu-admin-1989.webp | Panjab University administration block | Feb 1989 | Hans-Peter Bärtschi | CC BY-SA 4.0, notice "ETH Library Zurich, Image Archive / SIK_03-045199" | https://doi.org/10.3932/ethz-a-000786149 |
+| gandhi-bhawan-1992.webp | Gandhi Bhawan, Panjab University | Feb 1992 | Hans-Peter Bärtschi | CC BY-SA 4.0, notice "ETH Library Zurich, Image Archive / SIK_03-045457" | https://doi.org/10.3932/ethz-a-000795346 |
+| high-court-1989.webp | High Court, Capitol Complex | Feb 1989 | Hans-Peter Bärtschi | CC BY-SA 4.0, ETH Library Zurich, Image Archive / SIK_03-045204 | https://doi.org/10.3932/ethz-a-000786154 |
+| secretariat-1989.webp | Secretariat, Capitol Complex | Feb 1989 | Hans-Peter Bärtschi | CC BY-SA 4.0, ETH Library Zurich, Image Archive / SIK_03-045206 | https://doi.org/10.3932/ethz-a-000786156 |
+| museum-1989.webp, museum-1989-pin.webp | Government Museum and Art Gallery, Sector 10 | Feb 1989 | Hans-Peter Bärtschi | CC BY-SA 4.0, ETH Library Zurich, Image Archive / SIK_03-045209 | https://doi.org/10.3932/ethz-a-000786159 |
 
 The 1951–1963 photos are public domain in India (60 years after publication).
 Commons notes the 1963 set may still be in copyright in the United States (URAA).
 Pins: the High Court position is from OpenStreetMap; all the 1950s photos share the
 Capitol Complex pin. The Indo-Swiss Training Centre sits at the middle of Sector 30
 (its address is CSIO, Sector 30-C).
+Colour photo pins: Open Hand and Assembly share the Capitol Complex pin; Rock Garden and
+Museum pins from OpenStreetMap; Gandhi Bhawan from its Commons category; the Sector 22 pin sits at
+the middle of the sector (the Piccadilly Hotel is not on OpenStreetMap).
