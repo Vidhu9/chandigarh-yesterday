@@ -7,7 +7,7 @@
    one is credited in the panel's "Sources and credits" fold (built by
    look/look.js) and in photos/CREDITS.md. */
 (function () {
-  const PHOTOS_LIVE = false;
+  const PHOTOS_LIVE = true;
   if (!PHOTOS_LIVE && !new URLSearchParams(location.search).has("photos")) return;
   if (typeof map === "undefined" || typeof L === "undefined") return;
 
