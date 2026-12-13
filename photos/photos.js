@@ -31,6 +31,14 @@
         { src: "photos/nehru-corbu-1955.webp", w: 900, h: 844, year: "1955",
           caption: "Le Corbusier and Prime Minister Jawaharlal Nehru at the High Court's inauguration.",
           credit: "Photographer unknown, 1955", file: "Le_Corbusier_and_Jawaharlal_Nehru.jpg" },
+        { src: "photos/high-court-1989.webp", w: 900, h: 613, year: "1989",
+          caption: "The High Court thirty years on, its three tall pillars now painted green, yellow and pink.",
+          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045204, CC BY-SA 4.0", file: "SIK_03-045204",
+          url: "https://doi.org/10.3932/ethz-a-000786154", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
+        { src: "photos/secretariat-1989.webp", w: 900, h: 613, year: "1989",
+          caption: "The Secretariat, the long office block of the Capitol, with scooters and cycles parked under the trees.",
+          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045206, CC BY-SA 4.0", file: "SIK_03-045206",
+          url: "https://doi.org/10.3932/ethz-a-000786156", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
         { src: "photos/open-hand-1992.webp", w: 900, h: 604, year: "1992",
           caption: "Le Corbusier's Open Hand on its pedestal at the Capitol, with the Shivalik hills behind. It was only built in 1985, twenty years after his death.",
           credit: "Hans-Peter Bärtschi, Feb 1992, ETH Library Zurich, Image Archive / SIK_03-044892, CC BY-SA 4.0", file: "SIK_03-044892",
@@ -88,6 +96,18 @@
         { src: "photos/istc-1963-exhibit.webp", w: 600, h: 900, year: "1963",
           caption: "Still garlanded, Nehru is shown an exhibit on the same day. The centre was set up with Swiss help to train toolmakers and is now part of CSIR-CSIO.",
           credit: "Photographer unknown, 1963, print kept by the centre's alumni", file: "Jawaharlal_Nehru_shown_an_exhibit_at_the_Indo-Swiss_Training_Centre,_Chandigarh,_1963.jpg" }
+      ]
+    },
+    {
+      id: "museum",
+      name: "Government Museum and Art Gallery, Sector 10",
+      lat: 30.7489, lng: 76.7874,
+      pin: "photos/museum-1989-pin.webp",
+      photos: [
+        { src: "photos/museum-1989.webp", w: 900, h: 613, year: "1989",
+          caption: "Le Corbusier's museum and art gallery in Sector 10, its brick walls raised on concrete stilts, seen across the paved forecourt.",
+          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045209, CC BY-SA 4.0", file: "SIK_03-045209",
+          url: "https://doi.org/10.3932/ethz-a-000786159", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" }
       ]
     },
     {

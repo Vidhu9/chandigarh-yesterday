@@ -25,6 +25,9 @@ The credit lines on the page (added by photos/photos.js, inside
 | sector22-1992.webp, sector22-1992-pin.webp | Sector 22, seen from the Piccadilly Hotel | Feb 1992 | Hans-Peter Bärtschi | CC BY-SA 4.0, notice "ETH Library Zurich, Image Archive / SIK_03-045455" | https://doi.org/10.3932/ethz-a-000795344 |
 | pu-admin-1989.webp | Panjab University administration block | Feb 1989 | Hans-Peter Bärtschi | CC BY-SA 4.0, notice "ETH Library Zurich, Image Archive / SIK_03-045199" | https://doi.org/10.3932/ethz-a-000786149 |
 | gandhi-bhawan-1992.webp | Gandhi Bhawan, Panjab University | Feb 1992 | Hans-Peter Bärtschi | CC BY-SA 4.0, notice "ETH Library Zurich, Image Archive / SIK_03-045457" | https://doi.org/10.3932/ethz-a-000795346 |
+| high-court-1989.webp | High Court, Capitol Complex | Feb 1989 | Hans-Peter Bärtschi | CC BY-SA 4.0, ETH Library Zurich, Image Archive / SIK_03-045204 | https://doi.org/10.3932/ethz-a-000786154 |
+| secretariat-1989.webp | Secretariat, Capitol Complex | Feb 1989 | Hans-Peter Bärtschi | CC BY-SA 4.0, ETH Library Zurich, Image Archive / SIK_03-045206 | https://doi.org/10.3932/ethz-a-000786156 |
+| museum-1989.webp, museum-1989-pin.webp | Government Museum and Art Gallery, Sector 10 | Feb 1989 | Hans-Peter Bärtschi | CC BY-SA 4.0, ETH Library Zurich, Image Archive / SIK_03-045209 | https://doi.org/10.3932/ethz-a-000786159 |
 
 The 1951–1963 photos are public domain in India (60 years after publication).
 Commons notes the 1963 set may still be in copyright in the United States (URAA).
@@ -34,3 +37,4 @@ its Commons category; the Indo-Swiss Training Centre sits at the middle of Secto
 Rock Garden pin from OpenStreetMap; the Sector 22 pin sits at the middle of the sector
 (the Piccadilly Hotel is not on OpenStreetMap). The Open Hand and Assembly photos share the
 Capitol Complex pin.
+Museum pin from OpenStreetMap (Government Museum and Art Gallery, Sector 10).
