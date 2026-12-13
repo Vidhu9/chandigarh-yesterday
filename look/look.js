@@ -5,7 +5,7 @@
      out (village stories), look/chair.png, from Pedja Hadži-Manović,
      P! Galerie, on Wikimedia Commons, CC BY 4.0.
    - A city-plan manhole cover: our own drawing (the swipe handle).
-   The chair photo's licence needs the credit line this file adds to #credit; keep it.
+   The chair photo's licence needs the credit line this file adds under Sources and credits; keep it.
    Styles are in look/look.css, scoped to html.look.
 
    Preview: only with ?look in the address. index.html decides (LOOK_LIVE in
@@ -63,20 +63,31 @@
       '<span><b>Village stories</b>Tap a dot on the map to read what became of that village.</span>';
   }
 
-  /* Say plainly that this is not an official site. */
+  /* Credits: "Inspired by BLR Yesterday" stays in view; every source line,
+     the not-official note and the chair photo credit fold into one line
+     that opens. The chair photo's licence needs its credit; keep it. */
   const credit = document.getElementById("credit");
-  if (credit && !credit.querySelector(".cy-independent")) {
+  if (credit && !credit.querySelector(".cy-credits")) {
+    const layerCredits = document.getElementById("layerCredits");
+    const inspired = Array.from(credit.querySelectorAll("p")).find(p => /Inspired by/.test(p.textContent));
+    if (inspired) inspired.className = "cy-inspired";
+    const details = document.createElement("details");
+    details.className = "cy-credits";
+    details.innerHTML = '<summary>Sources and credits</summary><div class="cy-credits-body"></div>';
+    const body = details.querySelector(".cy-credits-body");
+    if (layerCredits) body.appendChild(layerCredits);
     const p = document.createElement("p");
     p.className = "cy-independent";
     p.textContent = "An independent history project, not affiliated with the Chandigarh Administration.";
-    credit.appendChild(p);
+    body.appendChild(p);
     const photos = document.createElement("p");
     photos.className = "cy-photo-credits";
     photos.innerHTML =
       'Chair photo: Pedja Hadži-Manović, P! Galerie, <a href="https://commons.wikimedia.org/wiki/File:Office_chair_by_Pierre_Jeanneret_(PJ-SI-28-A),_P!_Galerie.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, ' +
       '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, background removed. ' +
       'Open Hand and manhole cover drawings: our own.';
-    credit.appendChild(photos);
+    body.appendChild(photos);
+    credit.appendChild(details);
   }
 
   /* Favicon and phone browser colour. */

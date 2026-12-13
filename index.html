@@ -300,8 +300,18 @@
   const LOOK_LIVE = false;
   if (!LOOK_LIVE && !new URLSearchParams(location.search).has("look")) return;
   document.documentElement.classList.add("look");
-  document.write('<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">' +
-                 '<link rel="stylesheet" href="look/look.css?v=9">');
+  /* Font trial: ?look&font=1 to 4 shows one of four type pairings to choose from. */
+  const FONTS = {
+    "1": "Saira+Stencil+One&family=Atkinson+Hyperlegible:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400",
+    "2": "Old+Standard+TT:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Spectral:ital,wght@0,400;0,600;1,400",
+    "3": "Special+Elite&family=Atkinson+Hyperlegible:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400",
+    "4": "Syne:wght@500..800&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400"
+  };
+  const pick = new URLSearchParams(location.search).get("font");
+  let fams = "Anek+Latin:wdth,wght@75..125,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400";
+  if (FONTS[pick]) { fams = FONTS[pick]; document.documentElement.classList.add("font-" + pick); }
+  document.write('<link href="https://fonts.googleapis.com/css2?family=' + fams + '&display=swap" rel="stylesheet">' +
+                 '<link rel="stylesheet" href="look/look.css?v=10">');
 })();
 </script>
 </head>
@@ -966,6 +976,6 @@ document.getElementById("hintClose").addEventListener("click",
   () => tileHint.classList.remove("visible"));
 </script>
 <script src="lens.js"></script>
-<script src="look/look.js?v=7"></script>
+<script src="look/look.js?v=8"></script>
 </body>
 </html>
