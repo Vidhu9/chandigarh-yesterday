@@ -45,7 +45,8 @@ html.look body { color: var(--text); background: var(--bg); }
 /* ---------- panel: a rounded slab of dark concrete ---------- */
 html.look .panel {
   background: var(--surface); color: var(--text); border: 0; border-radius: var(--r-lg);
-  box-shadow: var(--shadow); backdrop-filter: none; overflow: hidden;
+  box-shadow: var(--shadow); backdrop-filter: none;
+  overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
 }
 html.look .panel-header { padding: 10px 10px 10px 10px; align-items: center; gap: 10px; border-bottom: 0; }
 html.look .panel:not(.collapsed) .panel-header { border-bottom: 1px solid var(--line); }
