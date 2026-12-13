@@ -49,6 +49,18 @@ npm install && npm test      # index.html in headless jsdom: eras, opacity, ?dev
 python3 -m http.server 8000  # then open http://localhost:8000 and http://localhost:8000/?dev
 ```
 
+## Security
+
+GitHub Pages serves the site over HTTPS and can't send custom headers, so the page sets its own rules in `<head>`:
+
+- **Content Security Policy** (meta tag): code, styles, fonts and pictures load only from this site, Leaflet 1.9.4 on unpkg, Google Fonts and the listed tile servers. A new tile server, font host or outside picture must be added to the policy, or browsers block it. `npm test` checks that every tile server, script and stylesheet in the code is allowed.
+- **Referrer policy** `strict-origin-when-cross-origin`: outside servers see only the site's address. OpenStreetMap needs that to serve tiles, so don't switch to `no-referrer`.
+- Leaflet's script and stylesheet carry Subresource Integrity hashes, so a changed copy on unpkg won't run. Google Fonts CSS can't take a hash (it changes per browser).
+- Links that open a new tab use `rel="noopener"`. Address options (`?today=`, `?font=` and the rest) only pick from fixed lists; nothing from the address goes into the page as HTML.
+- No secrets, keys or private addresses in the repo or its history (checked Dec 13, 2026). Commits use GitHub's no-reply address.
+
+Not possible on GitHub Pages: response headers such as `frame-ancestors`/`X-Frame-Options` (the site can be shown inside another site's frame) and HSTS on the github.io domain beyond what GitHub sets itself. The site has no logins, forms or stored data, so this matters little.
+
 ## Deploy
 
 Push to `main`, then repo Settings → Pages → Deploy from a branch → `main` / root. `.nojekyll` is in place. GitHub Pages is free for public repos; tile folders are clipped and WebP so they stay in the tens of MB.
