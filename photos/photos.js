@@ -4,7 +4,7 @@
    oldest first. Tap a photo to see it full screen.
 
    Only real archival photos whose licence allows reuse go here (Wikimedia
-   Commons, and ETH Library Zurich's E-Pics archive for 1989–92 colour slides), and every
+   Commons), and every
    one is credited in the panel's "Sources and credits" fold (built by
    look/look.js) and in photos/CREDITS.md. */
 (function () {
@@ -39,55 +39,7 @@
           credit: "Photographer unknown, 1955", file: "Le_Corbusier_and_Jawaharlal_Nehru.jpg" },
         { src: "photos/corbu-jeanneret-1950s.webp", w: 900, h: 890, year: "1950s",
           caption: "Le Corbusier, seated, and his cousin Pierre Jeanneret, who stayed on to build much of the city, in a drawing office in Chandigarh with sketches pinned along the wall.",
-          credit: "Photographer unknown, about 1950–57", file: "Pierre_Jeanneret_Le_Corbusier.jpg" },
-        { src: "photos/high-court-1989.webp", w: 900, h: 613, year: "1989",
-          caption: "The High Court thirty years on, its three tall pillars now painted green, yellow and pink.",
-          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045204, CC BY-SA 4.0", file: "SIK_03-045204",
-          url: "https://doi.org/10.3932/ethz-a-000786154", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
-        { src: "photos/secretariat-1989.webp", w: 900, h: 613, year: "1989",
-          caption: "The Secretariat, the long office block of the Capitol, with scooters and cycles parked under the trees.",
-          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045206, CC BY-SA 4.0", file: "SIK_03-045206",
-          url: "https://doi.org/10.3932/ethz-a-000786156", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
-        { src: "photos/open-hand-1992.webp", w: 900, h: 604, year: "1992",
-          caption: "Le Corbusier's Open Hand on its pedestal at the Capitol, with the Shivalik hills behind. It was only built in 1985, twenty years after his death.",
-          credit: "Hans-Peter Bärtschi, Feb 1992, ETH Library Zurich, Image Archive / SIK_03-044892, CC BY-SA 4.0", file: "SIK_03-044892",
-          url: "https://doi.org/10.3932/ethz-a-000785842", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
-        { src: "photos/assembly-1992.webp", w: 607, h: 900, year: "1992",
-          caption: "The Assembly's curved tower and pyramid roof rising above the building's concrete frame.",
-          credit: "Hans-Peter Bärtschi, Feb 1992, ETH Library Zurich, Image Archive / SIK_03-045456, CC BY-SA 4.0", file: "SIK_03-045456",
-          url: "https://doi.org/10.3932/ethz-a-000795345", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" }
-      ]
-    },
-    {
-      id: "rock-garden",
-      name: "Rock Garden, Sector 1",
-      lat: 30.7532, lng: 76.8066,
-      pin: "photos/rock-garden-1989-falls-pin.webp",
-      photos: [
-        { src: "photos/rock-garden-1989-chairs.webp", w: 900, h: 613, year: "1989",
-          caption: "Rows of figures and concrete chairs in Nek Chand's Rock Garden, made from rubble and waste the growing city threw away.",
-          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045194, CC BY-SA 4.0", file: "SIK_03-045194",
-          url: "https://doi.org/10.3932/ethz-a-000786144", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
-        { src: "photos/rock-garden-1989-falls.webp", w: 900, h: 613, year: "1989",
-          caption: "Water spills down a stone wall into a pool in the Rock Garden.",
-          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045196, CC BY-SA 4.0", file: "SIK_03-045196",
-          url: "https://doi.org/10.3932/ethz-a-000786146", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
-        { src: "photos/rock-garden-1992.webp", w: 900, h: 613, year: "1992",
-          caption: "Visitors on one of the Rock Garden's narrow paths, squeezed between high walls of stone.",
-          credit: "Hans-Peter Bärtschi, Feb 1992, ETH Library Zurich, Image Archive / SIK_03-045451, CC BY-SA 4.0", file: "SIK_03-045451",
-          url: "https://doi.org/10.3932/ethz-a-000795340", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" }
-      ]
-    },
-    {
-      id: "sector-22",
-      name: "Sector 22",
-      lat: 30.7334, lng: 76.7713,
-      pin: "photos/sector22-1992-pin.webp",
-      photos: [
-        { src: "photos/sector22-1992.webp", w: 607, h: 900, year: "1992",
-          caption: "Looking down from the Piccadilly Hotel in Sector 22: cycle carts on the lane below and the sector's flats beyond. The pin marks the sector, not the hotel.",
-          credit: "Hans-Peter Bärtschi, Feb 1992, ETH Library Zurich, Image Archive / SIK_03-045455, CC BY-SA 4.0", file: "SIK_03-045455",
-          url: "https://doi.org/10.3932/ethz-a-000795344", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" }
+          credit: "Photographer unknown, about 1950–57", file: "Pierre_Jeanneret_Le_Corbusier.jpg" }
       ]
     },
     {
@@ -105,38 +57,6 @@
         { src: "photos/istc-1963-exhibit.webp", w: 600, h: 900, year: "1963",
           caption: "Still garlanded, Nehru is shown an exhibit on the same day. The centre was set up with Swiss help to train toolmakers and is now part of CSIR-CSIO.",
           credit: "Photographer unknown, 1963, print kept by the centre's alumni", file: "Jawaharlal_Nehru_shown_an_exhibit_at_the_Indo-Swiss_Training_Centre,_Chandigarh,_1963.jpg" }
-      ]
-    },
-    {
-      id: "museum",
-      name: "Government Museum and Art Gallery, Sector 10",
-      lat: 30.7489, lng: 76.7874,
-      pin: "photos/museum-1989-pin.webp",
-      photos: [
-        { src: "photos/museum-1989.webp", w: 900, h: 613, year: "1989",
-          caption: "Le Corbusier's museum and art gallery in Sector 10, its brick walls raised on concrete stilts, seen across the paved forecourt.",
-          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045209, CC BY-SA 4.0", file: "SIK_03-045209",
-          url: "https://doi.org/10.3932/ethz-a-000786159", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" }
-      ]
-    },
-    {
-      id: "gandhi-bhawan",
-      name: "Panjab University, Sector 14",
-      lat: 30.7619, lng: 76.7714,
-      pin: "photos/gandhi-bhawan-1989-pin.webp",
-      photos: [
-        { src: "photos/gandhi-bhawan-1989.webp", w: 900, h: 600, year: "1989",
-          caption: "Pierre Jeanneret's Gandhi Bhawan, standing in its pool on the Panjab University campus.",
-          credit: "Hartmut Schmidt, 1989, CC BY-SA 4.0", file: "Gandhi_Bhawan_at_Chandigarh,_India,_1989,_currently_digitized.jpg",
-          licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
-        { src: "photos/pu-admin-1989.webp", w: 900, h: 613, year: "1989",
-          caption: "The university's administration block, a few minutes' walk from Gandhi Bhawan.",
-          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045199, CC BY-SA 4.0", file: "SIK_03-045199",
-          url: "https://doi.org/10.3932/ethz-a-000786149", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
-        { src: "photos/gandhi-bhawan-1992.webp", w: 900, h: 613, year: "1992",
-          caption: "Gandhi Bhawan at dusk, reflected in its pool.",
-          credit: "Hans-Peter Bärtschi, Feb 1992, ETH Library Zurich, Image Archive / SIK_03-045457, CC BY-SA 4.0", file: "SIK_03-045457",
-          url: "https://doi.org/10.3932/ethz-a-000795346", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" }
       ]
     }
   ];
