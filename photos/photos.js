@@ -1,0 +1,159 @@
+/* Old photos of Chandigarh, pinned where they were taken.
+   Preview only: index.html?photos. Set PHOTOS_LIVE to true to show them to
+   everyone. Each pin is a place; tap it for a card with that place's photos,
+   oldest first. Tap a photo to see it full screen.
+
+   Only real archival photos whose licence allows reuse go here, and every
+   one is credited in the panel's "Sources and credits" fold (built by
+   look/look.js) and in photos/CREDITS.md. */
+(function () {
+  const PHOTOS_LIVE = false;
+  if (!PHOTOS_LIVE && !new URLSearchParams(location.search).has("photos")) return;
+  if (typeof map === "undefined" || typeof L === "undefined") return;
+
+  const PLACES = [
+    {
+      id: "capitol",
+      name: "High Court, Capitol Complex",
+      lat: 30.7573, lng: 76.8067,
+      pin: "photos/hc-1955-pin.webp",
+      photos: [
+        { src: "photos/modulor-1951.webp", w: 900, h: 884, year: "1951",
+          caption: "Le Corbusier holds up a cut-out of his Modulor man against the empty plain chosen for the new capital. Photo filed with the Capitol Complex; the exact spot is not recorded.",
+          credit: "Pierre Jeanneret, 1951", file: "Modulor_Chandigarh_le_Corbusier.jpg" },
+        { src: "photos/hc-1952.webp", w: 900, h: 897, year: "1952",
+          caption: "Digging the High Court's foundations with donkeys and hand tools. The three shadows in front are Le Corbusier, Jeet Malhotra and Pierre Jeanneret.",
+          credit: "Pierre Jeanneret, 1952", file: "Excavation_of_foundation_of_High_Court_Building_Chandigarh.jpg" },
+        { src: "photos/hc-1955.webp", w: 900, h: 890, year: "1955",
+          caption: "The finished High Court, the first building of the Capitol, with Le Corbusier waving in the foreground. Its columns were first painted white.",
+          credit: "Photographer unknown, 1955", file: "High_court_Chandigarh.jpg" },
+        { src: "photos/nehru-corbu-1955.webp", w: 900, h: 844, year: "1955",
+          caption: "Le Corbusier and Prime Minister Jawaharlal Nehru at the High Court's inauguration.",
+          credit: "Photographer unknown, 1955", file: "Le_Corbusier_and_Jawaharlal_Nehru.jpg" }
+      ]
+    },
+    {
+      id: "istc",
+      name: "Indo-Swiss Training Centre, Sector 30",
+      lat: 30.7157, lng: 76.7870,
+      pin: "photos/istc-1963-pin.webp",
+      photos: [
+        { src: "photos/istc-1963.webp", w: 900, h: 599, year: "1963",
+          caption: "Jawaharlal Nehru arrives to open the Indo-Swiss Training Centre on 18 December 1963. The new flats of the city's early sectors stand behind him.",
+          credit: "Photographer unknown, 1963, print kept by the centre's alumni", file: "Jawaharlal_Nehru_arriving_at_the_Indo-Swiss_Training_Centre,_Chandigarh,_1963.jpg" }
+      ]
+    },
+    {
+      id: "gandhi-bhawan",
+      name: "Gandhi Bhawan, Panjab University",
+      lat: 30.7619, lng: 76.7714,
+      pin: "photos/gandhi-bhawan-1989-pin.webp",
+      photos: [
+        { src: "photos/gandhi-bhawan-1989.webp", w: 900, h: 600, year: "1989",
+          caption: "Pierre Jeanneret's Gandhi Bhawan, standing in its pool on the Panjab University campus.",
+          credit: "Hartmut Schmidt, 1989, CC BY-SA 4.0", file: "Gandhi_Bhawan_at_Chandigarh,_India,_1989,_currently_digitized.jpg",
+          licence: "https://creativecommons.org/licenses/by-sa/4.0/" }
+      ]
+    }
+  ];
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const commons = f => "https://commons.wikimedia.org/wiki/File:" + encodeURI(f);
+
+  /* The card for one place, showing photo i. */
+  function cardHTML(place, i) {
+    const p = place.photos[i], n = place.photos.length;
+    return `<div class="photo-card" data-place="${place.id}" data-i="${i}">` +
+      `<button class="photo-frame" type="button" aria-label="See this photo full screen">` +
+        `<img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(place.name)}, ${p.year}"></button>` +
+      `<div class="photo-text">` +
+        `<p class="photo-year">${p.year}</p>` +
+        `<p class="photo-title">${esc(place.name)}</p>` +
+        `<p class="photo-caption">${esc(p.caption)}</p>` +
+        `<p class="photo-credit">${esc(p.credit)}</p>` +
+        (n > 1 ? `<div class="photo-nav">` +
+          `<button type="button" class="photo-step" data-step="-1" aria-label="Earlier photo"${i === 0 ? " disabled" : ""}>&#8249;</button>` +
+          `<span>${i + 1} of ${n}</span>` +
+          `<button type="button" class="photo-step" data-step="1" aria-label="Later photo"${i === n - 1 ? " disabled" : ""}>&#8250;</button>` +
+        `</div>` : "") +
+      `</div></div>`;
+  }
+
+  const pinIcon = place => L.divIcon({
+    className: "photo-pin",
+    html: `<span class="photo-pin-img" style="background-image:url('${place.pin}')"></span>` +
+          (place.photos.length > 1 ? `<span class="photo-pin-count">${place.photos.length}</span>` : ""),
+    iconSize: [48, 48], iconAnchor: [24, 24], popupAnchor: [0, -22]
+  });
+
+  const popupOpts = { className: "photo-popup", maxWidth: 300, minWidth: 260,
+                      autoPanPaddingTopLeft: [16, 110], autoPanPaddingBottomRight: [16, 120] };
+  const markers = PLACES.map(place =>
+    L.marker([place.lat, place.lng], { icon: pinIcon(place), alt: place.name, title: place.name, riseOnHover: true, zIndexOffset: 500 })
+     .bindPopup(cardHTML(place, 0), popupOpts));
+  const photoLayer = L.layerGroup(markers).addTo(map);
+
+  /* Prev / next inside a card, and the full-screen view. */
+  const viewer = document.createElement("div");
+  viewer.className = "photo-viewer"; viewer.hidden = true;
+  viewer.setAttribute("role", "dialog"); viewer.setAttribute("aria-modal", "true"); viewer.setAttribute("aria-label", "Photo");
+  viewer.innerHTML = '<button type="button" class="photo-viewer-close" aria-label="Close">&times;</button>' +
+                     '<img alt=""><p class="photo-viewer-caption"></p>';
+  document.body.appendChild(viewer);
+  const closeViewer = () => { viewer.hidden = true; };
+  viewer.addEventListener("click", closeViewer);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !viewer.hidden) closeViewer(); });
+
+  document.addEventListener("click", e => {
+    const card = e.target.closest && e.target.closest(".photo-card");
+    if (!card) return;
+    const place = PLACES.find(p => p.id === card.dataset.place);
+    const i = +card.dataset.i;
+    const step = e.target.closest(".photo-step");
+    if (step) {
+      const j = Math.max(0, Math.min(place.photos.length - 1, i + +step.dataset.step));
+      const m = markers[PLACES.indexOf(place)];
+      m.setPopupContent(cardHTML(place, j));
+      m.getPopup().update();
+      return;
+    }
+    if (e.target.closest(".photo-frame")) {
+      const p = place.photos[i];
+      viewer.querySelector("img").src = p.src;
+      viewer.querySelector("img").alt = `${place.name}, ${p.year}`;
+      viewer.querySelector(".photo-viewer-caption").textContent = `${p.year} · ${place.name} · ${p.credit}`;
+      viewer.hidden = false;
+      viewer.querySelector(".photo-viewer-close").focus();
+    }
+  });
+
+  /* "Old photos" switch beside "The villages", on by default. */
+  const chips = document.getElementById("toggleVillages")?.parentElement;
+  if (chips) {
+    const chip = document.createElement("button");
+    chip.className = "chip"; chip.id = "togglePhotos"; chip.type = "button";
+    chip.setAttribute("aria-pressed", "true"); chip.textContent = "Old photos";
+    chip.addEventListener("click", () => {
+      const on = chip.getAttribute("aria-pressed") !== "true";
+      chip.setAttribute("aria-pressed", String(on));
+      on ? photoLayer.addTo(map) : map.removeLayer(photoLayer);
+    });
+    chips.insertBefore(chip, document.getElementById("toggleSatellite"));
+  }
+
+  /* Credits, inside "Sources and credits". */
+  const lines = PLACES.flatMap(pl => pl.photos.map(p =>
+    `${esc(pl.name)}, ${p.year}: ${esc(p.credit)}, <a href="${commons(p.file)}" target="_blank" rel="noopener">Wikimedia Commons</a>` +
+    (p.licence ? `, <a href="${p.licence}" target="_blank" rel="noopener">licence</a>` : ", public domain in India")));
+  const credit = document.createElement("p");
+  credit.className = "cy-photo-credits photo-credits";
+  credit.id = "photoCredits";
+  credit.innerHTML = "Old photos: " + lines.join("; ") + ". Cropped and resized.";
+  const fold = document.querySelector("#cyCredits .cy-credits-body") || document.getElementById("credit");
+  if (fold) fold.appendChild(credit);
+
+  /* Styles */
+  const css = document.createElement("link");
+  css.rel = "stylesheet"; css.href = "photos/photos.css?v=1";
+  document.head.appendChild(css);
+})();
