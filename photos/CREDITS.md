@@ -51,3 +51,8 @@ Museum pins from OpenStreetMap; Gandhi Bhawan from its Commons category.
 | assembly-porch-1950s.webp | Assembly porch under construction, Capitol Complex | late 1950s | unknown | Owner unknown; sent by Vidhu Dec 13 | none |
 | neelam-1970s.webp, neelam-1970s-pin.webp | Neelam cinema, Sector 17 | about 1970s | unknown | Owner unknown; sent by Vidhu Dec 13 | none |
 | sector17-shops-1970s.webp | Shops, most likely Sector 17 market | about 1960s–70s | unknown | Owner unknown; sent by Vidhu Dec 13 | none |
+| bus-stand-1960s.webp | Bus stand, Sector 17 | about 1960 | unknown | Original owner unknown; from the chandigarhbackstory Instagram account, sent by Vidhu Dec 13 | none |
+| kc-cinema-1980s.webp | KC cinema, Sector 17 | 1980s | unknown | Original owner unknown; chandigarhbackstory Instagram, sent by Vidhu Dec 13; colour faded and grain added | none |
+| gandhi-bhawan-1960s.webp | Gandhi Bhawan, Panjab University | about 1960s | unknown | Original owner unknown; chandigarhbackstory Instagram, sent by Vidhu Dec 13; carries a facebook.com/davc10 mark and an "i was here" caption, left as found | none |
+| model-school-16.webp, model-school-16-pin.webp | Government Model School, Sector 16 | about 1950s–60s | unknown | Original owner unknown; chandigarhbackstory Instagram, sent by Vidhu Dec 13 | none |
+| kiran-recent.webp, kiran-recent-pin.webp | Kiran cinema, Sector 22 | recent | unknown | Owner unknown; a recent photo turned black and white; sent by Vidhu Dec 13 | none |

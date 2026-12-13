@@ -4,7 +4,7 @@
    oldest first. Tap a photo to see it full screen.
 
    Real archival photos only, mostly from Wikimedia Commons and ETH Library;
-   a few that Vidhu sent are of unknown owner. Every
+   a few that Vidhu sent (some from the chandigarhbackstory Instagram account) are of unknown owner. Every
    one is credited in the panel's "Sources and credits" fold (built by
    look/look.js) and in photos/CREDITS.md. */
 (function () {
@@ -109,16 +109,44 @@
     },
     {
       id: "sector17",
-      name: "Neelam cinema and Sector 17 market",
+      name: "Sector 17: bus stand, cinemas and market",
       lat: 30.7397, lng: 76.7808,
       pin: "photos/neelam-1970s-pin.webp",
       photos: [
+        { src: "photos/bus-stand-1960s.webp", w: 873, h: 900, year: "1960s",
+          caption: "Buses lined up under the long concrete canopy of the city's bus stand in Sector 17, in its first years. The photo was shared with the title Chandigarh Bus Service, 1960.",
+          credit: "Photographer unknown, about 1960", source: "Instagram, chandigarhbackstory", rights: "original owner unknown" },
         { src: "photos/neelam-1970s.webp", w: 900, h: 501, year: "1970s",
           caption: "Cycle rickshaws wait outside Neelam cinema in Sector 17, with its curved concrete roof and a film poster over the door. Aditya Prakash designed it, and it opened in 1961. The long brick shopping block runs off beside it.",
           credit: "Photographer unknown, about 1970s", source: "found online", rights: "owner unknown" },
         { src: "photos/sector17-shops-1970s.webp", w: 900, h: 613, year: "1970s",
           caption: "Shops under a covered walkway, with brick screen walls on the floors above. Signs read Palace, Britannia Bakers and Bakshi Stores. Most likely Sector 17 market; the exact block is not confirmed.",
-          credit: "Photographer unknown, about 1960s–70s", source: "found online", rights: "owner unknown" }
+          credit: "Photographer unknown, about 1960s–70s", source: "found online", rights: "owner unknown" },
+        { src: "photos/kc-cinema-1980s.webp", w: 900, h: 638, year: "1980s",
+          caption: "KC cinema in Sector 17, with its tall curved vaulted roof, and a row of Fiats and early Maruti cars parked in front.",
+          credit: "Photographer unknown, 1980s, colour faded and grain added", source: "Instagram, chandigarhbackstory", rights: "original owner unknown" }
+      ]
+    },
+    {
+      id: "model-school-16",
+      name: "Government Model School, Sector 16",
+      lat: 30.7471, lng: 76.7740,
+      pin: "photos/model-school-16-pin.webp",
+      photos: [
+        { src: "photos/model-school-16.webp", w: 900, h: 600, year: "1950s–60s",
+          caption: "A man touches up the sign of the Government Basic High School while a class sits out on the grass. This is the school now called Government Model School, Sector 16, which opened in 1954 in a building by Pierre Jeanneret's team.",
+          credit: "Photographer unknown, about 1950s–60s", source: "Instagram, chandigarhbackstory", rights: "original owner unknown" }
+      ]
+    },
+    {
+      id: "kiran",
+      name: "Kiran cinema, Sector 22",
+      lat: 30.7342, lng: 76.7757,
+      pin: "photos/kiran-recent-pin.webp",
+      photos: [
+        { src: "photos/kiran-recent.webp", w: 600, h: 400, year: "Recent",
+          caption: "Kiran cinema in the middle of Sector 22, one of the city's oldest cinemas, still standing in its first form. This is a recent photo turned black and white, not an old one.",
+          credit: "Photographer unknown, recent", source: "found online", rights: "owner unknown" }
       ]
     },
     {
@@ -139,6 +167,9 @@
       lat: 30.7619, lng: 76.7714,
       pin: "photos/gandhi-bhawan-1989-pin.webp",
       photos: [
+        { src: "photos/gandhi-bhawan-1960s.webp", w: 900, h: 472, year: "1960s",
+          caption: "Students cross the open ground in front of Gandhi Bhawan, its pointed roofs new against the sky, with the university's other new buildings behind. The words printed on the photo were on it when it was shared.",
+          credit: "Photographer unknown, about 1960s, with a facebook.com/davc10 mark", source: "Instagram, chandigarhbackstory", rights: "original owner unknown" },
         { src: "photos/gandhi-bhawan-1989.webp", w: 900, h: 600, year: "1989",
           caption: "Pierre Jeanneret's Gandhi Bhawan, standing in its pool on the Panjab University campus.",
           credit: "Hartmut Schmidt, 1989, CC BY-SA 4.0, colour faded and grain added", file: "Gandhi_Bhawan_at_Chandigarh,_India,_1989,_currently_digitized.jpg",
