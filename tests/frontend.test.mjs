@@ -242,8 +242,8 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
   { const c = t.d.getElementById("cyCredits").textContent;
     assert.match(c, /Pedja Hadži-Manović/); assert.match(c, /CC BY 4\.0/);
     assert.ok(t.d.getElementById("cyCredits").contains(t.d.getElementById("layerCredits")));
-    assert.ok(t.d.querySelector(".leaflet-control-attribution .cy-credits-link"));
-    ok("credits the chair photo with its licence, on a sheet opened from the map corner"); }
+    assert.ok(t.d.getElementById("cyCredits").contains(t.d.getElementById("links")));
+    ok("credits the chair photo with its licence, in the Sources and credits fold with the Elsewhere links"); }
   t.d.getElementById("panelHeader").click(); assert.equal(t.d.getElementById("panel").classList.contains("collapsed"), false);
   ok("tapping the title still opens the panel on a phone");
   assert.ok(!t.logs.some(([k]) => k === "jsdomError"), JSON.stringify(t.logs)); ok("no script errors with the look");

@@ -5,7 +5,7 @@
      out (village stories), look/chair.png, from Pedja Hadži-Manović,
      P! Galerie, on Wikimedia Commons, CC BY 4.0.
    - A city-plan manhole cover: our own drawing (the swipe handle).
-   The chair photo's licence needs the credit line this file adds to the Credits sheet; keep it.
+   The chair photo's licence needs the credit line this file adds under Sources and credits; keep it.
    Styles are in look/look.css, scoped to html.look.
 
    Preview: only with ?look in the address. index.html decides (LOOK_LIVE in
@@ -59,10 +59,10 @@
       '<span><b>Village stories</b>Tap a dot on the map to read what became of that village.</span>';
   }
 
-  /* Credits. The panel keeps only "Inspired by BLR Yesterday" and a line on
-     what this project is. Every source line and the chair photo credit (its
-     CC BY 4.0 licence needs it; keep it) move to a Credits sheet, opened from
-     a "Credits" link in the map's attribution corner. */
+  /* Credits. The panel ends with "Inspired by BLR Yesterday", a line on what
+     this project is, and one "Sources and credits" line that opens. Inside it:
+     the Elsewhere links, every map source line, and the chair photo credit
+     (its CC BY 4.0 licence needs it; keep it). */
   const credit = document.getElementById("credit");
   if (credit && !document.getElementById("cyCredits")) {
     const layerCredits = document.getElementById("layerCredits");
@@ -73,36 +73,26 @@
     about.textContent = "An independent history project that maps the villages and fields that became Chandigarh, using old survey maps. It is not affiliated with the Chandigarh Administration.";
     credit.appendChild(about);
 
-    const sheet = document.createElement("div");
-    sheet.id = "cyCredits";
-    sheet.className = "cy-credits-sheet";
-    sheet.hidden = true;
-    sheet.setAttribute("role", "dialog");
-    sheet.setAttribute("aria-label", "Credits");
-    sheet.innerHTML = '<div class="cy-credits-head"><h2>Credits</h2>' +
-      '<button type="button" class="cy-credits-close" aria-label="Close credits">\u00d7</button></div>' +
-      '<div class="cy-credits-body"></div>';
-    const body = sheet.querySelector(".cy-credits-body");
+    const details = document.createElement("details");
+    details.id = "cyCredits";
+    details.className = "cy-credits";
+    details.innerHTML = '<summary>Sources and credits</summary><div class="cy-credits-body"></div>';
+    const body = details.querySelector(".cy-credits-body");
+    const links = document.getElementById("links");
+    if (links) {
+      const label = links.previousElementSibling;
+      if (label && label.classList.contains("section-label")) { label.classList.add("cy-credits-label"); body.appendChild(label); }
+      body.appendChild(links);
+    }
     if (layerCredits) body.appendChild(layerCredits);
     const photos = document.createElement("p");
     photos.className = "cy-photo-credits";
     photos.innerHTML =
       'Chair photo: Pedja Hadži-Manović, P! Galerie, <a href="https://commons.wikimedia.org/wiki/File:Office_chair_by_Pierre_Jeanneret_(PJ-SI-28-A),_P!_Galerie.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, ' +
       '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, background removed. ' +
-      'Open Hand and manhole cover drawings: our own. Map built with <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>.';
+      'Open Hand and manhole cover drawings: our own.';
     body.appendChild(photos);
-    document.body.appendChild(sheet);
-
-    const close = () => { sheet.hidden = true; };
-    sheet.querySelector(".cy-credits-close").addEventListener("click", close);
-    document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
-    document.addEventListener("click", e => {
-      const link = e.target.closest && e.target.closest(".cy-credits-link");
-      if (link) { e.preventDefault(); sheet.hidden = false; sheet.querySelector(".cy-credits-close").focus(); }
-    });
-    if (typeof map !== "undefined" && map.attributionControl) {
-      map.attributionControl.setPrefix('<a href="#credits" class="cy-credits-link">Credits</a>');
-    }
+    credit.appendChild(details);
   }
 
   /* Favicon and phone browser colour. */
