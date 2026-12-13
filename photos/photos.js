@@ -85,18 +85,6 @@
       ]
     },
     {
-      id: "sector-22",
-      name: "Sector 22",
-      lat: 30.7334, lng: 76.7713,
-      pin: "photos/sector22-1992-pin.webp",
-      photos: [
-        { src: "photos/sector22-1992.webp", w: 607, h: 900, year: "1992",
-          caption: "Looking down from the Piccadilly Hotel in Sector 22: cycle carts on the lane below and the sector's flats beyond. The pin marks the sector, not the hotel.",
-          credit: "Hans-Peter Bärtschi, Feb 1992, ETH Library Zurich, Image Archive / SIK_03-045455, CC BY-SA 4.0, colour faded and grain added", file: "SIK_03-045455",
-          url: "https://doi.org/10.3932/ethz-a-000795344", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" }
-      ]
-    },
-    {
       id: "istc",
       name: "Indo-Swiss Training Centre, Sector 30",
       lat: 30.7157, lng: 76.7870,

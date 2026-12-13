@@ -32,7 +32,6 @@ The credit lines on the page (added by photos/photos.js, inside
 | rock-garden-1989-chairs.webp | Rock Garden | Feb 1989 | Hans-Peter Bärtschi | CC BY-SA 4.0, notice "ETH Library Zurich, Image Archive / SIK_03-045194" | https://doi.org/10.3932/ethz-a-000786144 |
 | rock-garden-1989-falls.webp, rock-garden-1989-falls-pin.webp | Rock Garden | Feb 1989 | Hans-Peter Bärtschi | CC BY-SA 4.0, notice "ETH Library Zurich, Image Archive / SIK_03-045196" | https://doi.org/10.3932/ethz-a-000786146 |
 | rock-garden-1992.webp | Rock Garden | Feb 1992 | Hans-Peter Bärtschi | CC BY-SA 4.0, notice "ETH Library Zurich, Image Archive / SIK_03-045451" | https://doi.org/10.3932/ethz-a-000795340 |
-| sector22-1992.webp, sector22-1992-pin.webp | Sector 22, seen from the Piccadilly Hotel | Feb 1992 | Hans-Peter Bärtschi | CC BY-SA 4.0, notice "ETH Library Zurich, Image Archive / SIK_03-045455" | https://doi.org/10.3932/ethz-a-000795344 |
 | pu-admin-1989.webp | Panjab University administration block | Feb 1989 | Hans-Peter Bärtschi | CC BY-SA 4.0, notice "ETH Library Zurich, Image Archive / SIK_03-045199" | https://doi.org/10.3932/ethz-a-000786149 |
 | gandhi-bhawan-1992.webp | Gandhi Bhawan, Panjab University | Feb 1992 | Hans-Peter Bärtschi | CC BY-SA 4.0, notice "ETH Library Zurich, Image Archive / SIK_03-045457" | https://doi.org/10.3932/ethz-a-000795346 |
 | high-court-1989.webp | High Court, Capitol Complex | Feb 1989 | Hans-Peter Bärtschi | CC BY-SA 4.0, ETH Library Zurich, Image Archive / SIK_03-045204 | https://doi.org/10.3932/ethz-a-000786154 |
@@ -45,5 +44,4 @@ Pins: the High Court position is from OpenStreetMap; all the 1950s photos share 
 Capitol Complex pin. The Indo-Swiss Training Centre sits at the middle of Sector 30
 (its address is CSIO, Sector 30-C).
 Colour photo pins: Open Hand and Assembly share the Capitol Complex pin; Rock Garden and
-Museum pins from OpenStreetMap; Gandhi Bhawan from its Commons category; the Sector 22 pin sits at
-the middle of the sector (the Piccadilly Hotel is not on OpenStreetMap).
+Museum pins from OpenStreetMap; Gandhi Bhawan from its Commons category.
