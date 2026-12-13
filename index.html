@@ -3,6 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Security. GitHub Pages can't send custom headers, so the rules are set here.
+     The page may only load code, styles, pictures and fonts from the places
+     listed. Adding a new tile server, font or outside picture? Add its
+     address to the matching part (img-src, font-src ...) or the browser blocks it.
+     Inline scripts stay allowed because the app's code lives in this file;
+     nothing a visitor types or puts in the address ever goes into the page as HTML. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com/leaflet@1.9.4/; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://unpkg.com/leaflet@1.9.4/ https://tile.openstreetmap.org https://*.tile.openstreetmap.fr https://*.tile.opentopomap.org https://server.arcgisonline.com https://*.maptiles.arcgis.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<!-- Outside servers see only the site's address, never the full page address.
+     OpenStreetMap needs that address to serve tiles, so don't change this to no-referrer. -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Chandigarh Yesterday — the city before the city</title>
 <meta name="description" content="Explore Chandigarh's history through old maps, photos and the villages that came before the sectors.">
 
@@ -309,7 +319,7 @@
   };
   const pick = new URLSearchParams(location.search).get("font") || "2";   /* 2, the survey map pairing, is the chosen font */
   let fams = "Anek+Latin:wdth,wght@75..125,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400";
-  if (FONTS[pick]) { fams = FONTS[pick]; document.documentElement.classList.add("font-" + pick); }
+  if (Object.prototype.hasOwnProperty.call(FONTS, pick)) { fams = FONTS[pick]; document.documentElement.classList.add("font-" + pick); }
   document.write('<link href="https://fonts.googleapis.com/css2?family=' + fams + '&display=swap" rel="stylesheet">' +
                  '<link rel="stylesheet" href="look/look.css?v=16">');
 })();
@@ -645,7 +655,7 @@ const TODAY_PREVIEWS = {
       attribution: "&copy; OpenStreetMap contributors, SRTM | Style &copy; OpenTopoMap (CC-BY-SA)" }]
 };
 const todayKey = new URLSearchParams(location.search).get("today");
-const baseOSM = TODAY_PREVIEWS[todayKey]
+const baseOSM = Object.prototype.hasOwnProperty.call(TODAY_PREVIEWS, todayKey || "")
   ? L.tileLayer(...TODAY_PREVIEWS[todayKey])
   : L.tileLayer(...TODAY_PREVIEWS.osm);
 const baseSat = L.tileLayer(

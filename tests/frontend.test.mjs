@@ -249,5 +249,50 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
   assert.ok(!t.logs.some(([k]) => k === "jsdomError"), JSON.stringify(t.logs)); ok("no script errors with the look");
   t.close();
 }
+// 9. Security: the Content Security Policy lets in everything the page loads, and odd addresses don't break it
+{
+  const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const csp = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/)?.[1];
+  assert.ok(csp); ok("index.html sets a Content Security Policy");
+  const head = html.slice(0, html.indexOf("</head>"));
+  assert.ok(head.indexOf("Content-Security-Policy") < head.search(/<(link|script)\b/)); ok("the policy comes before anything is loaded");
+  const dir = Object.fromEntries(csp.split(";").map(s => s.trim().split(/\s+/)).filter(a => a[0]).map(([k, ...v]) => [k, v]));
+  assert.deepEqual(dir["object-src"], ["'none'"]); assert.deepEqual(dir["base-uri"], ["'none'"]);
+  const allows = (k, url) => {
+    const u = new URL(url.replace(/\{s\}/g, "a").replace(/\{[a-z]\}/g, "1"));
+    return (dir[k] || dir["default-src"]).some(src => {
+      if (!src.startsWith("https://")) return false;
+      const wild = src.includes("://*.");
+      const s = new URL(src.replace("://*.", "://"));
+      const hostOk = wild ? u.hostname.endsWith("." + s.hostname) : u.hostname === s.hostname;
+      return hostOk && (s.pathname === "/" || u.pathname.startsWith(s.pathname));
+    });
+  };
+  const code = [html, ...["lens.js", "look/look.js", "photos/photos.js"].map(f => fs.readFileSync(path.join(ROOT, f), "utf8"))].join("\n");
+  const scripts = [...code.matchAll(/<script[^>]+src="(https:[^"]+)"/g)].map(m => m[1]);
+  const styles = [...code.matchAll(/<link [^>]*href="?'?\s*(https:[^"' ]+)/g)].map(m => m[1])
+    .filter(u => !/^https:\/\/fonts\.g(oogleapis|static)\.com\/?$/.test(u));   // preconnect hints
+  const tiles = [...code.matchAll(/["'`](https:\/\/[^"'`]+\{z\}[^"'`]*)/g)].map(m => m[1]);
+  assert.ok(scripts.length >= 1 && styles.length >= 3 && tiles.length >= 6, JSON.stringify({ scripts, styles, tiles }));
+  for (const u of scripts) assert.ok(allows("script-src", u), "script blocked: " + u);
+  for (const u of styles) assert.ok(allows("style-src", u), "style blocked: " + u);
+  for (const u of tiles) assert.ok(allows("img-src", u), "tiles blocked: " + u);
+  assert.ok(allows("font-src", "https://fonts.gstatic.com/s/x.woff2"));
+  // Esri sends satellite tiles on from clarity.maptiles to wayback.maptiles; the policy checks that address too
+  assert.ok(allows("img-src", "https://wayback.maptiles.arcgis.com/arcgis/rest/services/world_imagery/mapserver/tile/11351/15/13439/23373"));
+  assert.ok(!allows("script-src", "https://unpkg.com/evil@1.0.0/x.js")); assert.ok(!allows("img-src", "https://example.com/x.png"));
+  ok("the policy lets in every script, stylesheet, font and tile server the page uses, and nothing else");
+  assert.match(html, /<meta name="referrer" content="strict-origin-when-cross-origin">/); ok("referrer policy keeps page addresses private but lets OpenStreetMap see the site");
+}
+{
+  const t = await open({ "soi-1915": SOI }, "?today=constructor&font=__proto__&photos", 390);
+  assert.ok(!t.logs.some(([k]) => k === "jsdomError"), JSON.stringify(t.logs));
+  assert.ok(t.w.eval("baseOSM")._url.includes("tile.openstreetmap.org"));
+  ok("odd values in the address fall back to the normal map and fonts");
+  const links = [...t.d.querySelectorAll('a[target="_blank"]')];
+  assert.ok(links.length > 3);
+  assert.deepEqual(links.filter(a => !/\bnoopener\b/.test(a.rel)).map(a => a.href), []); ok("every link that opens a new tab uses rel=noopener");
+  t.close();
+}
 
 console.log(`\nall ${n} checks passed`);
