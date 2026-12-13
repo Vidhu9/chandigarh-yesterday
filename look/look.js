@@ -89,7 +89,7 @@
     photos.innerHTML =
       'Chair photo: Pedja Hadži-Manović, P! Galerie, <a href="https://commons.wikimedia.org/wiki/File:Office_chair_by_Pierre_Jeanneret_(PJ-SI-28-A),_P!_Galerie.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, ' +
       '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, background removed. ' +
-      'Open Hand and manhole cover drawings: our own.';
+      'Open Hand and manhole cover drawings: our own. Map built with <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>.';
     body.appendChild(photos);
     document.body.appendChild(sheet);
 
@@ -101,7 +101,7 @@
       if (link) { e.preventDefault(); sheet.hidden = false; sheet.querySelector(".cy-credits-close").focus(); }
     });
     if (typeof map !== "undefined" && map.attributionControl) {
-      map.attributionControl.setPrefix('<a href="#credits" class="cy-credits-link">Credits</a> | <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+      map.attributionControl.setPrefix('<a href="#credits" class="cy-credits-link">Credits</a>');
     }
   }
 

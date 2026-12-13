@@ -199,7 +199,7 @@ html.look .leaflet-bar a, html.look .leaflet-bar a:hover {
 }
 html.look .leaflet-bar a:hover { background: var(--raised); }
 html.look .leaflet-bar a.leaflet-disabled { color: #6b7279; background: var(--surface); }
-html.look .leaflet-control-attribution { font-family: var(--font-ui); background: rgba(34,38,42,.85); color: var(--text-muted); border-radius: var(--r-sm) 0 0 0; }
+html.look .leaflet-control-attribution { font-family: var(--font-ui); font-size: 11px; line-height: 1.35; background: rgba(34,38,42,.85); color: var(--text-muted); border-radius: var(--r-sm) 0 0 0; }
 html.look .leaflet-control-attribution a { color: var(--text); }
 
 @media (max-width: 560px) {
