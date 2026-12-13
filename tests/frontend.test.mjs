@@ -222,12 +222,12 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
   assert.ok(!t.logs.some(([k]) => k === "jsdomError"), JSON.stringify(t.logs)); ok("no script errors with the lens");
   t.close();
 }
-// 8. Chandigarh look (preview only, ?look)
+// 8. Chandigarh look (live for everyone)
 {
   const t = await open({ "soi-1915": SOI });
-  assert.equal(t.d.documentElement.classList.contains("look"), false);
-  assert.equal(t.d.querySelector(".cy-brand"), null); assert.equal(t.d.querySelector('link[href^="look/look.css"]'), null);
-  ok("visitors keep the current look without ?look");
+  assert.equal(t.d.documentElement.classList.contains("look"), true);
+  assert.ok(t.d.querySelector('link[href^="look/look.css"]'));
+  ok("visitors get the Chandigarh look without ?look");
   t.close();
 }
 {
