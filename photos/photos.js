@@ -3,8 +3,8 @@
    everyone. Each pin is a place; tap it for a card with that place's photos,
    oldest first. Tap a photo to see it full screen.
 
-   Only real archival photos whose licence allows reuse go here (Wikimedia
-   Commons), and every
+   Real archival photos only, mostly from Wikimedia Commons and ETH Library;
+   a few that Vidhu sent are of unknown owner. Every
    one is credited in the panel's "Sources and credits" fold (built by
    look/look.js) and in photos/CREDITS.md. */
 (function () {
@@ -46,6 +46,9 @@
         { src: "photos/corbu-jeanneret-1950s.webp", w: 900, h: 890, year: "1950s",
           caption: "Le Corbusier, seated, and his cousin Pierre Jeanneret, who stayed on to build much of the city, in a drawing office in Chandigarh with sketches pinned along the wall.",
           credit: "Photographer unknown, about 1950–57", file: "Pierre_Jeanneret_Le_Corbusier.jpg" },
+        { src: "photos/assembly-porch-1950s.webp", w: 680, h: 431, year: "late 1950s",
+          caption: "Workers and scaffolding under the Assembly's great porch while it was still being built, with the finished Secretariat on the left.",
+          credit: "Photographer unknown, late 1950s", source: "found online", rights: "owner unknown" },
         { src: "photos/high-court-1989.webp", w: 900, h: 613, year: "1989",
           caption: "The High Court thirty years on, its three tall pillars now painted green, yellow and pink.",
           credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045204, CC BY-SA 4.0, colour faded and grain added", file: "SIK_03-045204",
@@ -102,6 +105,20 @@
         { src: "photos/istc-1963-exhibit.webp", w: 600, h: 900, year: "1963",
           caption: "Still garlanded, Nehru is shown an exhibit on the same day. The centre was set up with Swiss help to train toolmakers and is now part of CSIR-CSIO.",
           credit: "Photographer unknown, 1963, print kept by the centre's alumni", file: "Jawaharlal_Nehru_shown_an_exhibit_at_the_Indo-Swiss_Training_Centre,_Chandigarh,_1963.jpg" }
+      ]
+    },
+    {
+      id: "sector17",
+      name: "Neelam cinema and Sector 17 market",
+      lat: 30.7397, lng: 76.7808,
+      pin: "photos/neelam-1970s-pin.webp",
+      photos: [
+        { src: "photos/neelam-1970s.webp", w: 900, h: 501, year: "1970s",
+          caption: "Cycle rickshaws wait outside Neelam cinema in Sector 17, with its curved concrete roof and a film poster over the door. Aditya Prakash designed it, and it opened in 1961. The long brick shopping block runs off beside it.",
+          credit: "Photographer unknown, about 1970s", source: "found online", rights: "owner unknown" },
+        { src: "photos/sector17-shops-1970s.webp", w: 900, h: 613, year: "1970s",
+          caption: "Shops under a covered walkway, with brick screen walls on the floors above. Signs read Palace, Britannia Bakers and Bakshi Stores. Most likely Sector 17 market; the exact block is not confirmed.",
+          credit: "Photographer unknown, about 1960s–70s", source: "found online", rights: "owner unknown" }
       ]
     },
     {
@@ -229,8 +246,13 @@
 
   /* Credits, inside "Sources and credits". */
   const lines = PLACES.flatMap(pl => pl.photos.map(p =>
-    `${esc(pl.name)}, ${p.year}: ${esc(p.credit)}, <a href="${p.url || commons(p.file)}" target="_blank" rel="noopener">${esc(p.source || "Wikimedia Commons")}</a>` +
-    (p.licence ? `, <a href="${p.licence}" target="_blank" rel="noopener">licence</a>` : ", public domain in India")));
+    `${esc(pl.name)}, ${p.year}: ${esc(p.credit)}, ` +
+    (p.url || p.file
+      ? `<a href="${p.url || commons(p.file)}" target="_blank" rel="noopener">${esc(p.source || "Wikimedia Commons")}</a>`
+      : esc(p.source || "")) +
+    (p.licence ? `, <a href="${p.licence}" target="_blank" rel="noopener">licence</a>`
+      : p.rights !== undefined ? (p.rights ? ", " + esc(p.rights) : "")
+      : ", public domain in India")));
   const credit = document.createElement("p");
   credit.className = "cy-photo-credits photo-credits";
   credit.id = "photoCredits";

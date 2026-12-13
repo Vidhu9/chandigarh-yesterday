@@ -8,6 +8,9 @@ Hartmut Schmidt (CC BY-SA 4.0). Vidhu asked on Dec 13 for these to look old and 
 colour photo is edited: colour faded and warmed, blacks lifted, a light vignette and film grain added
 (script kept in the task notes). The credit lines say "colour faded and grain added" as CC BY-SA asks.
 These edited versions are shared under the same licence, CC BY-SA 4.0.
+On Dec 13 Vidhu sent three more photos found online whose photographer and owner are unknown
+(Assembly porch, Neelam cinema, Sector 17 shops). They are credited as far as known and should
+come down if an owner asks.
 The credit lines on the page (added by photos/photos.js, inside
 "Sources and credits") must stay while these photos are used.
 
@@ -45,3 +48,6 @@ Capitol Complex pin. The Indo-Swiss Training Centre sits at the middle of Sector
 (its address is CSIO, Sector 30-C).
 Colour photo pins: Open Hand and Assembly share the Capitol Complex pin; Rock Garden and
 Museum pins from OpenStreetMap; Gandhi Bhawan from its Commons category.
+| assembly-porch-1950s.webp | Assembly porch under construction, Capitol Complex | late 1950s | unknown | Owner unknown; sent by Vidhu Dec 13 | none |
+| neelam-1970s.webp, neelam-1970s-pin.webp | Neelam cinema, Sector 17 | about 1970s | unknown | Owner unknown; sent by Vidhu Dec 13 | none |
+| sector17-shops-1970s.webp | Shops, most likely Sector 17 market | about 1960s–70s | unknown | Owner unknown; sent by Vidhu Dec 13 | none |
