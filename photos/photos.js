@@ -40,7 +40,13 @@
       photos: [
         { src: "photos/istc-1963.webp", w: 900, h: 599, year: "1963",
           caption: "Jawaharlal Nehru arrives to open the Indo-Swiss Training Centre on 18 December 1963. The new flats of the city's early sectors stand behind him.",
-          credit: "Photographer unknown, 1963, print kept by the centre's alumni", file: "Jawaharlal_Nehru_arriving_at_the_Indo-Swiss_Training_Centre,_Chandigarh,_1963.jpg" }
+          credit: "Photographer unknown, 1963, print kept by the centre's alumni", file: "Jawaharlal_Nehru_arriving_at_the_Indo-Swiss_Training_Centre,_Chandigarh,_1963.jpg" },
+        { src: "photos/istc-1963-speak.webp", w: 600, h: 900, year: "1963",
+          caption: "Nehru speaks under a patterned shamiana at the opening of the Indo-Swiss Training Centre, 18 December 1963, a few months before his death.",
+          credit: "Photographer unknown, 1963, print kept by the centre's alumni", file: "Jawaharlal_Nehru_speaking_at_the_inauguration_of_the_Indo-Swiss_Training_Centre,_Chandigarh,_1963.jpg" },
+        { src: "photos/istc-1963-exhibit.webp", w: 600, h: 900, year: "1963",
+          caption: "Still garlanded, Nehru is shown an exhibit on the same day. The centre was set up with Swiss help to train toolmakers and is now part of CSIR-CSIO.",
+          credit: "Photographer unknown, 1963, print kept by the centre's alumni", file: "Jawaharlal_Nehru_shown_an_exhibit_at_the_Indo-Swiss_Training_Centre,_Chandigarh,_1963.jpg" }
       ]
     },
     {
