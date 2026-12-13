@@ -252,3 +252,4 @@ html.look.font-4 .panel-header h1, html.look.font-4 .popup-title { font-weight: 
 html.look.font-4 .timeline .year-btn, html.look.font-4 .swipe-tag { font-stretch: normal; font-weight: 700; }
 html.look.font-1 .panel-header h1, html.look.font-3 .panel-header h1 { font-size: 1.4rem; line-height: 1; }
 html.look.font-4 .panel-header h1 { font-size: 1.35rem; line-height: 1; }
+html.look.font-4 .popup-title { font-size: 1.15rem; padding-right: 30px; }
