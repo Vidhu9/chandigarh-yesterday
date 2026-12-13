@@ -71,12 +71,13 @@
         `<p class="photo-title">${esc(place.name)}</p>` +
         `<p class="photo-caption">${esc(p.caption)}</p>` +
         `<p class="photo-credit">${esc(p.credit)}</p>` +
+      `</div>` +
         (n > 1 ? `<div class="photo-nav">` +
           `<button type="button" class="photo-step" data-step="-1" aria-label="Earlier photo"${i === 0 ? " disabled" : ""}>&#8249;</button>` +
           `<span>${i + 1} of ${n}</span>` +
           `<button type="button" class="photo-step" data-step="1" aria-label="Later photo"${i === n - 1 ? " disabled" : ""}>&#8250;</button>` +
         `</div>` : "") +
-      `</div></div>`;
+      `</div>`;
   }
 
   const pinIcon = place => L.divIcon({
@@ -158,6 +159,6 @@
 
   /* Styles */
   const css = document.createElement("link");
-  css.rel = "stylesheet"; css.href = "photos/photos.css?v=1";
+  css.rel = "stylesheet"; css.href = "photos/photos.css?v=2";
   document.head.appendChild(css);
 })();
