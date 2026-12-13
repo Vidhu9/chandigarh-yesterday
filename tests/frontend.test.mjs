@@ -239,9 +239,11 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
   assert.ok(h.querySelector("svg")); assert.equal(h.getAttribute("role"), "slider"); ok("swipe handle is the manhole cover and still a slider");
   assert.ok(t.d.querySelector(".village-legend .cy-chair")); ok("chair sits by the village legend");
   assert.match(t.d.getElementById("credit").textContent, /not affiliated with the Chandigarh Administration/); ok("says it is not an official site");
-  { const c = t.d.getElementById("credit").textContent;
+  { const c = t.d.getElementById("cyCredits").textContent;
     assert.match(c, /Pedja Hadži-Manović/); assert.match(c, /CC BY 4\.0/);
-    ok("credits the chair photo with its licence"); }
+    assert.ok(t.d.getElementById("cyCredits").contains(t.d.getElementById("layerCredits")));
+    assert.ok(t.d.querySelector(".leaflet-control-attribution .cy-credits-link"));
+    ok("credits the chair photo with its licence, on a sheet opened from the map corner"); }
   t.d.getElementById("panelHeader").click(); assert.equal(t.d.getElementById("panel").classList.contains("collapsed"), false);
   ok("tapping the title still opens the panel on a phone");
   assert.ok(!t.logs.some(([k]) => k === "jsdomError"), JSON.stringify(t.logs)); ok("no script errors with the look");
