@@ -60,19 +60,19 @@
           credit: "Photographer unknown, late 1950s", source: "found online", rights: "owner unknown" },
         { src: "photos/high-court-1989.webp", w: 900, h: 613, year: "1989",
           caption: "The High Court thirty years on, its three tall pillars now painted green, yellow and pink.",
-          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045204, CC BY-SA 4.0, colour faded and grain added", file: "SIK_03-045204",
+          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045204, CC BY-SA 4.0", file: "SIK_03-045204",
           url: "https://doi.org/10.3932/ethz-a-000786154", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
         { src: "photos/secretariat-1989.webp", w: 900, h: 613, year: "1989",
           caption: "The Secretariat, the long office block of the Capitol, with scooters and cycles parked under the trees.",
-          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045206, CC BY-SA 4.0, colour faded and grain added", file: "SIK_03-045206",
+          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045206, CC BY-SA 4.0", file: "SIK_03-045206",
           url: "https://doi.org/10.3932/ethz-a-000786156", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
         { src: "photos/open-hand-1992.webp", w: 900, h: 604, year: "1992",
           caption: "Le Corbusier's Open Hand on its pedestal at the Capitol, with the Shivalik hills behind. It was only built in 1985, twenty years after his death.",
-          credit: "Hans-Peter Bärtschi, Feb 1992, ETH Library Zurich, Image Archive / SIK_03-044892, CC BY-SA 4.0, colour faded and grain added", file: "SIK_03-044892",
+          credit: "Hans-Peter Bärtschi, Feb 1992, ETH Library Zurich, Image Archive / SIK_03-044892, CC BY-SA 4.0", file: "SIK_03-044892",
           url: "https://doi.org/10.3932/ethz-a-000785842", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
         { src: "photos/assembly-1992.webp", w: 607, h: 900, year: "1992",
           caption: "The Assembly's curved tower and pyramid roof rising above the building's concrete frame.",
-          credit: "Hans-Peter Bärtschi, Feb 1992, ETH Library Zurich, Image Archive / SIK_03-045456, CC BY-SA 4.0, colour faded and grain added", file: "SIK_03-045456",
+          credit: "Hans-Peter Bärtschi, Feb 1992, ETH Library Zurich, Image Archive / SIK_03-045456, CC BY-SA 4.0", file: "SIK_03-045456",
           url: "https://doi.org/10.3932/ethz-a-000795345", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" }
       ]
     },
@@ -84,15 +84,15 @@
       photos: [
         { src: "photos/rock-garden-1989-chairs.webp", w: 900, h: 613, year: "1989",
           caption: "Rows of figures and concrete chairs in Nek Chand's Rock Garden, made from rubble and waste the growing city threw away.",
-          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045194, CC BY-SA 4.0, colour faded and grain added", file: "SIK_03-045194",
+          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045194, CC BY-SA 4.0", file: "SIK_03-045194",
           url: "https://doi.org/10.3932/ethz-a-000786144", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
         { src: "photos/rock-garden-1989-falls.webp", w: 900, h: 613, year: "1989",
           caption: "Water spills down a stone wall into a pool in the Rock Garden.",
-          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045196, CC BY-SA 4.0, colour faded and grain added", file: "SIK_03-045196",
+          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045196, CC BY-SA 4.0", file: "SIK_03-045196",
           url: "https://doi.org/10.3932/ethz-a-000786146", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
         { src: "photos/rock-garden-1992.webp", w: 900, h: 613, year: "1992",
           caption: "Visitors on one of the Rock Garden's narrow paths, squeezed between high walls of stone.",
-          credit: "Hans-Peter Bärtschi, Feb 1992, ETH Library Zurich, Image Archive / SIK_03-045451, CC BY-SA 4.0, colour faded and grain added", file: "SIK_03-045451",
+          credit: "Hans-Peter Bärtschi, Feb 1992, ETH Library Zurich, Image Archive / SIK_03-045451, CC BY-SA 4.0", file: "SIK_03-045451",
           url: "https://doi.org/10.3932/ethz-a-000795340", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" }
       ]
     },
@@ -133,7 +133,7 @@
           credit: "Photographer unknown, about 1960s–70s", source: "found online", rights: "owner unknown" },
         { src: "photos/kc-cinema-1980s.webp", w: 900, h: 638, year: "1980s",
           caption: "KC cinema in Sector 17, with its tall curved vaulted roof, and a row of Fiats and early Maruti cars parked in front.",
-          credit: "Photographer unknown, 1980s, colour faded and grain added", source: "Instagram, chandigarhbackstory", rights: "original owner unknown" }
+          credit: "Photographer unknown, 1980s", source: "Instagram, chandigarhbackstory", rights: "original owner unknown" }
       ]
     },
     {
@@ -165,8 +165,8 @@
       pin: "photos/sukhna-recent-pin.webp",
       photos: [
         { src: "photos/sukhna-recent.webp", w: 900, h: 902, year: "Recent",
-          caption: "A boat cuts across Sukhna Lake at dusk, past the watch tower, with the Shivalik hills behind. Le Corbusier had the lake made in 1958 by damming the Sukhna Choe. This is a recent photo given an old look, not an old one.",
-          credit: "Photographer unknown, recent, with a lecorbusierchandigarh repost mark, colour faded and grain added", source: "Instagram, chandigarhbackstory", rights: "original owner unknown" }
+          caption: "A boat cuts across Sukhna Lake at dusk, past the watch tower, with the Shivalik hills behind. Le Corbusier had the lake made in 1958 by damming the Sukhna Choe. This is a recent photo, not an old one.",
+          credit: "Photographer unknown, recent, with a lecorbusierchandigarh repost mark", source: "Instagram, chandigarhbackstory", rights: "original owner unknown" }
       ]
     },
     {
@@ -177,7 +177,7 @@
       photos: [
         { src: "photos/museum-1989.webp", w: 900, h: 613, year: "1989",
           caption: "Le Corbusier's museum and art gallery in Sector 10, its brick walls raised on concrete stilts, seen across the paved forecourt.",
-          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045209, CC BY-SA 4.0, colour faded and grain added", file: "SIK_03-045209",
+          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045209, CC BY-SA 4.0", file: "SIK_03-045209",
           url: "https://doi.org/10.3932/ethz-a-000786159", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" }
       ]
     },
@@ -192,15 +192,15 @@
           credit: "Photographer unknown, about 1960s, with a facebook.com/davc10 mark", source: "Instagram, chandigarhbackstory", rights: "original owner unknown" },
         { src: "photos/gandhi-bhawan-1989.webp", w: 900, h: 600, year: "1989",
           caption: "Pierre Jeanneret's Gandhi Bhawan, standing in its pool on the Panjab University campus.",
-          credit: "Hartmut Schmidt, 1989, CC BY-SA 4.0, colour faded and grain added", file: "Gandhi_Bhawan_at_Chandigarh,_India,_1989,_currently_digitized.jpg",
+          credit: "Hartmut Schmidt, 1989, CC BY-SA 4.0", file: "Gandhi_Bhawan_at_Chandigarh,_India,_1989,_currently_digitized.jpg",
           licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
         { src: "photos/pu-admin-1989.webp", w: 900, h: 613, year: "1989",
           caption: "The university's administration block, a few minutes' walk from Gandhi Bhawan.",
-          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045199, CC BY-SA 4.0, colour faded and grain added", file: "SIK_03-045199",
+          credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045199, CC BY-SA 4.0", file: "SIK_03-045199",
           url: "https://doi.org/10.3932/ethz-a-000786149", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" },
         { src: "photos/gandhi-bhawan-1992.webp", w: 900, h: 613, year: "1992",
           caption: "Gandhi Bhawan at dusk, reflected in its pool.",
-          credit: "Hans-Peter Bärtschi, Feb 1992, ETH Library Zurich, Image Archive / SIK_03-045457, CC BY-SA 4.0, colour faded and grain added", file: "SIK_03-045457",
+          credit: "Hans-Peter Bärtschi, Feb 1992, ETH Library Zurich, Image Archive / SIK_03-045457, CC BY-SA 4.0", file: "SIK_03-045457",
           url: "https://doi.org/10.3932/ethz-a-000795346", source: "ETH Library E-Pics", licence: "https://creativecommons.org/licenses/by-sa/4.0/" }
       ]
     }

@@ -4,10 +4,7 @@ Live for everyone (`PHOTOS_LIVE` in photos.js).
 Taken from Wikimedia Commons, cropped and resized to 900 px WebP (portrait ones 900 px tall).
 Also colour photos from 1989-92: ETH Library Zurich's E-Pics image archive
 (Hans-Peter Bärtschi's reportage "India, 1986-1992", CC BY-SA 4.0) and one Commons photo by
-Hartmut Schmidt (CC BY-SA 4.0). Vidhu asked on Dec 13 for these to look old and grainy, so each
-colour photo is edited: colour faded and warmed, blacks lifted, a light vignette and film grain added
-(script kept in the task notes). The credit lines say "colour faded and grain added" as CC BY-SA asks.
-These edited versions are shared under the same licence, CC BY-SA 4.0.
+Hartmut Schmidt (CC BY-SA 4.0). They are shown as published, unedited (Vidhu asked on Dec 14 to drop the grainy, faded look added on Dec 13).
 On Dec 13 Vidhu sent three more photos found online whose photographer and owner are unknown
 (Assembly porch, Neelam cinema, Sector 17 shops). They are credited as far as known and should
 come down if an owner asks.
@@ -52,11 +49,11 @@ Museum pins from OpenStreetMap; Gandhi Bhawan from its Commons category.
 | neelam-1970s.webp, neelam-1970s-pin.webp | Neelam cinema, Sector 17 | about 1970s | unknown | Owner unknown; sent by Vidhu Dec 13 | none |
 | sector17-shops-1970s.webp | Shops, most likely Sector 17 market | about 1960s–70s | unknown | Owner unknown; sent by Vidhu Dec 13 | none |
 | bus-stand-1960s.webp | Bus stand, Sector 17 | about 1960 | unknown | Original owner unknown; from the chandigarhbackstory Instagram account, sent by Vidhu Dec 13 | none |
-| kc-cinema-1980s.webp | KC cinema, Sector 17 | 1980s | unknown | Original owner unknown; chandigarhbackstory Instagram, sent by Vidhu Dec 13; colour faded and grain added | none |
+| kc-cinema-1980s.webp | KC cinema, Sector 17 | 1980s | unknown | Original owner unknown; chandigarhbackstory Instagram, sent by Vidhu Dec 13 | none |
 | gandhi-bhawan-1960s.webp | Gandhi Bhawan, Panjab University | about 1960s | unknown | Original owner unknown; chandigarhbackstory Instagram, sent by Vidhu Dec 13; carries a facebook.com/davc10 mark and an "i was here" caption, left as found | none |
 | model-school-16.webp, model-school-16-pin.webp | Government Model School, Sector 16 | about 1950s–60s | unknown | Original owner unknown; chandigarhbackstory Instagram, sent by Vidhu Dec 13 | none |
 | kiran-recent.webp, kiran-recent-pin.webp | Kiran cinema, Sector 22 | recent | unknown | Owner unknown; a recent photo turned black and white; sent by Vidhu Dec 13 | none |
 | plain-1951.webp | The plain below the Shivalik hills, before the city | 1951 | not stated | Fonds Pierre Jeanneret, Canadian Centre for Architecture, Montréal, ARCH264635; reuse terms not stated by the CCA; added on Vidhu's yes, Dec 14 | https://www.cca.qc.ca/en/articles/issues/5/journeys-and-translation/33363/chandigarh-before-chandigarh |
 | village-1951.webp | A village on the city's land | 1951 | not stated | Fonds Pierre Jeanneret, Canadian Centre for Architecture, Montréal, ARCH264682; reuse terms not stated by the CCA; added on Vidhu's yes, Dec 14 | https://www.cca.qc.ca/en/articles/issues/5/journeys-and-translation/33363/chandigarh-before-chandigarh |
 | assembly-foundations-1955.webp | Assembly foundations, Capitol Complex | 1955 | Jeet Malhotra | Fonds Pierre Jeanneret, Canadian Centre for Architecture, Montréal, ARCH265495; reuse terms not stated by the CCA; added on Vidhu's yes, Dec 14 | https://www.cca.qc.ca/en/search/details/collection/object/437293 |
-| sukhna-recent.webp, sukhna-recent-pin.webp | Sukhna Lake | recent | unknown | Original owner unknown; chandigarhbackstory Instagram (lecorbusierchandigarh repost mark left as found), sent by Vidhu Dec 13, added on their yes Dec 14; colour faded and grain added | none |
+| sukhna-recent.webp, sukhna-recent-pin.webp | Sukhna Lake | recent | unknown | Original owner unknown; chandigarhbackstory Instagram (lecorbusierchandigarh repost mark left as found), sent by Vidhu Dec 13, added on their yes Dec 14 | none |
