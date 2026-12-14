@@ -28,6 +28,12 @@
         { src: "photos/corbu-map-1951.webp", w: 900, h: 851, year: "1951",
           caption: "Le Corbusier studies a map with a pencil in hand, riding in the jeep across the open fields that would become Chandigarh.",
           credit: "Photographer unknown, 1951", file: "Le_Corbusier_Chandigarh_car.jpg" },
+        { src: "photos/plain-1951.webp", w: 900, h: 898, year: "1951",
+          caption: "The open plain at the foot of the Shivalik hills, with terraced fields under a big tree, photographed in 1951 as the site for the new capital was being chosen.",
+          credit: "Pierre Jeanneret fonds, ARCH264635, 1951", url: "https://www.cca.qc.ca/en/articles/issues/5/journeys-and-translation/33363/chandigarh-before-chandigarh", source: "Canadian Centre for Architecture, Montréal", rights: "" },
+        { src: "photos/village-1951.webp", w: 897, h: 900, year: "1951",
+          caption: "Children by a flooded village pond with a bullock cart and thatched huts behind, one of the villages on the land that became Chandigarh.",
+          credit: "Pierre Jeanneret fonds, ARCH264682, 1951", url: "https://www.cca.qc.ca/en/articles/issues/5/journeys-and-translation/33363/chandigarh-before-chandigarh", source: "Canadian Centre for Architecture, Montréal", rights: "" },
         { src: "photos/hc-1952.webp", w: 900, h: 897, year: "1952",
           caption: "Digging the High Court's foundations with donkeys and hand tools. The three shadows in front are Le Corbusier, Jeet Malhotra and Pierre Jeanneret.",
           credit: "Pierre Jeanneret, 1952", file: "Excavation_of_foundation_of_High_Court_Building_Chandigarh.jpg" },
@@ -43,6 +49,9 @@
         { src: "photos/corbu-herve-1955.webp", w: 651, h: 900, year: "1955",
           caption: "Le Corbusier looks up at the High Court's ramp while Lucien Hervé, camera in hand, stands beside him.",
           credit: "Photographer unknown, 1955", file: "Lucien_Hervé_le_Corbusier.jpg" },
+        { src: "photos/assembly-foundations-1955.webp", w: 900, h: 807, year: "1955",
+          caption: "Workers in the deep trench dug for the Assembly's foundations, with the finished High Court across the plain behind.",
+          credit: "Jeet Malhotra, 1955, Pierre Jeanneret fonds, ARCH265495", url: "https://www.cca.qc.ca/en/search/details/collection/object/437293", source: "Canadian Centre for Architecture, Montréal", rights: "" },
         { src: "photos/corbu-jeanneret-1950s.webp", w: 900, h: 890, year: "1950s",
           caption: "Le Corbusier, seated, and his cousin Pierre Jeanneret, who stayed on to build much of the city, in a drawing office in Chandigarh with sketches pinned along the wall.",
           credit: "Photographer unknown, about 1950–57", file: "Pierre_Jeanneret_Le_Corbusier.jpg" },
@@ -147,6 +156,17 @@
         { src: "photos/kiran-recent.webp", w: 600, h: 400, year: "Recent",
           caption: "Kiran cinema in the middle of Sector 22, one of the city's oldest cinemas, still standing in its first form. This is a recent photo turned black and white, not an old one.",
           credit: "Photographer unknown, recent", source: "found online", rights: "owner unknown" }
+      ]
+    },
+    {
+      id: "sukhna",
+      name: "Sukhna Lake",
+      lat: 30.7421, lng: 76.8188,
+      pin: "photos/sukhna-recent-pin.webp",
+      photos: [
+        { src: "photos/sukhna-recent.webp", w: 900, h: 902, year: "Recent",
+          caption: "A boat cuts across Sukhna Lake at dusk, past the watch tower, with the Shivalik hills behind. Le Corbusier had the lake made in 1958 by damming the Sukhna Choe. This is a recent photo given an old look, not an old one.",
+          credit: "Photographer unknown, recent, with a lecorbusierchandigarh repost mark, colour faded and grain added", source: "Instagram, chandigarhbackstory", rights: "original owner unknown" }
       ]
     },
     {
