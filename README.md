@@ -2,7 +2,7 @@
 
 Explore Chandigarh's history through old maps — the villages, streams and roads that existed before Le Corbusier's grid, overlaid on today's city. Inspired by [BLR Yesterday](https://blryesterday.com).
 
-The site is static files: no backend, no build step. Host it anywhere (GitHub Pages here).
+The site is static files: no backend, no build step. Host it anywhere (GitHub Pages here, on the custom domain chandigarhyesterday.com set by the `CNAME` file).
 
 ```
 chandigarh-yesterday/
