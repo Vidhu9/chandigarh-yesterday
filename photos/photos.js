@@ -286,7 +286,7 @@
       pin: "photos/madhya-marg-1960-pin.webp",
       photos: [
         { src: "photos/madhya-marg-1960.webp", w: 663, h: 451, year: "about 1960",
-          caption: "Scooters, cars and a cart on Madhya Marg, the city's main east–west road, with its double row of street lamps down the middle.",
+          caption: "Scooters, cars and a cart on Madhya Marg, one of the city's main avenues, with its double row of street lamps down the middle.",
           credit: "Aditya Prakash, about 1960, © Vikramaditya Prakash, Aditya Prakash fonds, ARCH288847", url: "https://www.cca.qc.ca/en/search/details/collection/object/526352", source: "Canadian Centre for Architecture, Montréal", rights: "" }
       ]
     },
