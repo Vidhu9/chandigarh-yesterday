@@ -293,6 +293,9 @@
   .compare-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: .8rem var(--font-display); }
   .compare-row select { font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--plaster); color: var(--ink); }
 
+   @media (min-width: 561px) and (max-width: 1100px) {
+    .panel { max-height: calc(100vh - 180px); max-height: calc(100dvh - 180px); }
+  }
   @media (max-width: 560px) {
     .panel { top: 12px; left: 12px; width: calc(100vw - 24px); max-height: 50vh; }
     .hint { bottom: auto; top: 84px; }
@@ -979,8 +982,15 @@ function togglePanel() {
 }
 panelToggle.addEventListener("click", e => { e.stopPropagation(); togglePanel(); });
 document.getElementById("panelHeader").addEventListener("click", togglePanel);
-if (window.matchMedia("(max-width: 820px)").matches) togglePanel();  // map first on phones and small windows
-
+if (window.matchMedia("(max-width: 1100px)").matches) togglePanel();  
+     // map first on phones and small windows
+const adjustPan = L.Popup.prototype._adjustPan;
+L.Popup.prototype._adjustPan = function () {
+  const r = panel.getBoundingClientRect(), own = this.options.autoPanPaddingTopLeft;
+  const beside = !panel.classList.contains("collapsed") && r.right > 0 && r.right < window.innerWidth * 0.6;
+  if (beside) this.options.autoPanPaddingTopLeft = [Math.round(r.right) + 16, own ? L.point(own).y : 16];
+  try { return adjustPan.apply(this, arguments); } finally { this.options.autoPanPaddingTopLeft = own; }
+};
 /* Hint dismiss */
 document.getElementById("hintClose").addEventListener("click",
   () => tileHint.classList.remove("visible"));
