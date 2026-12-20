@@ -58,6 +58,15 @@
         { src: "photos/assembly-porch-1950s.webp", w: 680, h: 431, year: "late 1950s",
           caption: "Workers and scaffolding under the Assembly's great porch while it was still being built, with the finished Secretariat on the left.",
           credit: "Photographer unknown, late 1950s", source: "found online", rights: "owner unknown" },
+        { src: "photos/nehru-secretariat-1960s.webp", w: 631, h: 636, year: "1958–64",
+          caption: "Jawaharlal Nehru speaks from a stage in front of the newly built Secretariat, from the papers of the architect Aditya Prakash.",
+          credit: "Photographer not named, 1958–64, Aditya Prakash fonds, ARCH284049", url: "https://www.cca.qc.ca/en/search/details/collection/object/514983", source: "Canadian Centre for Architecture, Montréal", rights: "" },
+        { src: "photos/assembly-building-1960.webp", w: 588, h: 588, year: "about 1960",
+          caption: "The Assembly rising among steel rods and concrete walls, with the frame of its great tower in the middle.",
+          credit: "Pierre Jeanneret, about 1960, Pierre Jeanneret fonds, ARCH268829", url: "https://www.cca.qc.ca/en/search/details/collection/object/444415", source: "Canadian Centre for Architecture, Montréal", rights: "" },
+        { src: "photos/assembly-cyclists-1964.webp", w: 861, h: 646, year: "about 1964",
+          caption: "Men walk their bicycles across the still-bare Capitol plain, with the finished Assembly and the Secretariat behind them.",
+          credit: "Jeet Malhotra, about 1964, Pierre Jeanneret fonds, ARCH402373", url: "https://www.cca.qc.ca/en/search/details/collection/object/509101", source: "Canadian Centre for Architecture, Montréal", rights: "" },
         { src: "photos/high-court-1989.webp", w: 900, h: 613, year: "1989",
           caption: "The High Court thirty years on, its three tall pillars now painted green, yellow and pink.",
           credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045204, CC BY-SA 4.0", file: "SIK_03-045204",
@@ -125,6 +134,15 @@
         { src: "photos/bus-stand-1960s.webp", w: 873, h: 900, year: "1960s",
           caption: "Buses lined up under the long concrete canopy of the city's bus stand in Sector 17, in its first years. The photo was shared with the title Chandigarh Bus Service, 1960.",
           credit: "Photographer unknown, about 1960", source: "Instagram, chandigarhbackstory", rights: "original owner unknown" },
+        { src: "photos/isbt-1960.webp", w: 789, h: 543, year: "about 1960",
+          caption: "Buses at the Inter-State Bus Terminus in Sector 17, designed by Aditya Prakash and A.R. Prabhawalkar. The archive dates it about 1960.",
+          credit: "Aditya Prakash, about 1960, © Vikramaditya Prakash, Aditya Prakash fonds, ARCH288843", url: "https://www.cca.qc.ca/en/search/details/collection/object/526348", source: "Canadian Centre for Architecture, Montréal", rights: "" },
+        { src: "photos/sector17-cyclists-1964.webp", w: 584, h: 579, year: "1964",
+          caption: "Men cycle along an open road past the half-built blocks of the Sector 17 market.",
+          credit: "Jeet Malhotra, 1964, Pierre Jeanneret fonds, ARCH279304", url: "https://www.cca.qc.ca/en/search/details/collection/object/476749", source: "Canadian Centre for Architecture, Montréal", rights: "" },
+        { src: "photos/sector17-plaza-1960s.webp", w: 967, h: 596, year: "1960s",
+          caption: "The Sector 17 plaza busy with cyclists, scooters and parked cars in front of the market blocks.",
+          credit: "Aditya Prakash, 1960s, © Vikramaditya Prakash, Aditya Prakash fonds, ARCH283967", url: "https://www.cca.qc.ca/en/search/details/collection/object/514679", source: "Canadian Centre for Architecture, Montréal", rights: "" },
         { src: "photos/neelam-1970s.webp", w: 900, h: 501, year: "1970s",
           caption: "Cycle rickshaws wait outside Neelam cinema in Sector 17, with its curved concrete roof and a film poster over the door. Aditya Prakash designed it, and it opened in 1961. The long brick shopping block runs off beside it.",
           credit: "Photographer unknown, about 1970s", source: "found online", rights: "owner unknown" },
@@ -164,9 +182,48 @@
       lat: 30.7421, lng: 76.8188,
       pin: "photos/sukhna-recent-pin.webp",
       photos: [
+        { src: "photos/sukhna-boat-1960.webp", w: 803, h: 659, year: "about 1960",
+          caption: "Le Corbusier, in hat and bow tie, and Pierre Jeanneret on a pedal boat beside the lake's brick tower.",
+          credit: "Suresh Kumar, about 1960, © Suresh Kumar, Pierre Jeanneret fonds, ARCH273761", url: "https://www.cca.qc.ca/en/search/details/collection/object/458435", source: "Canadian Centre for Architecture, Montréal", rights: "" },
+        { src: "photos/sukhna-child-1960.webp", w: 603, h: 599, year: "1960",
+          caption: "A child rows a small boat on the young lake, with the Shivalik hills behind.",
+          credit: "Jeet Malhotra, 1960, Pierre Jeanneret fonds, ARCH273764", url: "https://www.cca.qc.ca/en/search/details/collection/object/458438", source: "Canadian Centre for Architecture, Montréal", rights: "" },
         { src: "photos/sukhna-recent.webp", w: 900, h: 902, year: "Recent",
           caption: "A boat cuts across Sukhna Lake at dusk, past the watch tower, with the Shivalik hills behind. Le Corbusier had the lake made in 1958 by damming the Sukhna Choe. This is a recent photo, not an old one.",
           credit: "Photographer unknown, recent, with a lecorbusierchandigarh repost mark", source: "Instagram, chandigarhbackstory", rights: "original owner unknown" }
+      ]
+    },
+    {
+      id: "sector22-school",
+      name: "Junior Secondary School-II, Sector 22",
+      lat: 30.7330, lng: 76.7722,
+      pin: "photos/sector22-school-1960s-pin.webp",
+      photos: [
+        { src: "photos/sector22-school-1960s.webp", w: 678, h: 666, year: "1960s",
+          caption: "A girl climbs a slide in front of the school's brick wall, decorated with a sum in raised letters. The pin sits in Sector 22; the exact building is not confirmed.",
+          credit: "Photographer unknown, 1960s, Pierre Jeanneret fonds, ARCH266145", url: "https://www.cca.qc.ca/en/search/details/collection/object/438028", source: "Canadian Centre for Architecture, Montréal", rights: "" }
+      ]
+    },
+    {
+      id: "architects-office",
+      name: "Architects' Office, Sector 19 (now the Le Corbusier Centre)",
+      lat: 30.7298, lng: 76.7995,
+      pin: "photos/architects-office-1953-pin.webp",
+      photos: [
+        { src: "photos/architects-office-1953.webp", w: 625, h: 634, year: "about 1953",
+          caption: "The Capital Project team outside their office, with Jane Drew (back row, second from left) and Maxwell Fry (back row, second from right) in front of drawings of the city plan.",
+          credit: "Photographer unknown, about 1953, Pierre Jeanneret fonds, ARCH402445", url: "https://www.cca.qc.ca/en/search/details/collection/object/509338", source: "Canadian Centre for Architecture, Montréal", rights: "" }
+      ]
+    },
+    {
+      id: "chandi-temple",
+      name: "Chandi Mandir, near Panchkula",
+      lat: 30.7443, lng: 76.9006,
+      pin: "photos/chandi-temple-1960-pin.webp",
+      photos: [
+        { src: "photos/chandi-temple-1960.webp", w: 608, h: 633, year: "about 1960",
+          caption: "The old temple of the goddess Chandi, after which the city is named.",
+          credit: "Aditya Prakash, about 1960, © Vikramaditya Prakash, Aditya Prakash fonds, ARCH288850", url: "https://www.cca.qc.ca/en/search/details/collection/object/526355", source: "Canadian Centre for Architecture, Montréal", rights: "" }
       ]
     },
     {

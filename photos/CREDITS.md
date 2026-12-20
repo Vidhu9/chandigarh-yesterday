@@ -57,3 +57,19 @@ Museum pins from OpenStreetMap; Gandhi Bhawan from its Commons category.
 | village-1951.webp | A village on the city's land | 1951 | not stated | Fonds Pierre Jeanneret, Canadian Centre for Architecture, Montréal, ARCH264682; reuse terms not stated by the CCA; added on Vidhu's yes, Dec 14 | https://www.cca.qc.ca/en/articles/issues/5/journeys-and-translation/33363/chandigarh-before-chandigarh |
 | assembly-foundations-1955.webp | Assembly foundations, Capitol Complex | 1955 | Jeet Malhotra | Fonds Pierre Jeanneret, Canadian Centre for Architecture, Montréal, ARCH265495; reuse terms not stated by the CCA; added on Vidhu's yes, Dec 14 | https://www.cca.qc.ca/en/search/details/collection/object/437293 |
 | sukhna-recent.webp, sukhna-recent-pin.webp | Sukhna Lake | recent | unknown | Original owner unknown; chandigarhbackstory Instagram (lecorbusierchandigarh repost mark left as found), sent by Vidhu Dec 13, added on their yes Dec 14 | none |
+
+On Dec 20 Vidhu picked 11 more photos from the CCA's online collection and said their attorney is
+handling the permissions. Each image is a crop of the CCA's own web view of the record, credited
+and linked to that record. The CCA's terms ask for prior permission for uses beyond research,
+private study and education (reproductions@cca.qc.ca); some carry a separate copyright holder, named below.
+| nehru-secretariat-1960s.webp | Nehru speaking at the Secretariat, Capitol Complex | 1958–64 | not named | Aditya Prakash fonds, CCA, ARCH284049 | https://www.cca.qc.ca/en/search/details/collection/object/514983 |
+| assembly-building-1960.webp | Assembly under construction, Capitol Complex | about 1960 | Pierre Jeanneret | © CCA; Pierre Jeanneret fonds, ARCH268829 | https://www.cca.qc.ca/en/search/details/collection/object/444415 |
+| assembly-cyclists-1964.webp | Assembly and Secretariat, Capitol Complex | about 1964 | Jeet Malhotra | © CCA; Pierre Jeanneret fonds, ARCH402373 | https://www.cca.qc.ca/en/search/details/collection/object/509101 |
+| isbt-1960.webp | Inter-State Bus Terminus, Sector 17 | about 1960 | Aditya Prakash | © Vikramaditya Prakash; Aditya Prakash fonds, CCA, ARCH288843 | https://www.cca.qc.ca/en/search/details/collection/object/526348 |
+| sector17-cyclists-1964.webp | Main Commercial Centre, Sector 17 | 1964 | Jeet Malhotra | © CCA; Pierre Jeanneret fonds, ARCH279304 | https://www.cca.qc.ca/en/search/details/collection/object/476749 |
+| sector17-plaza-1960s.webp | Sector 17 plaza | 1960s | Aditya Prakash | © Vikramaditya Prakash; Aditya Prakash fonds, CCA, ARCH283967 | https://www.cca.qc.ca/en/search/details/collection/object/514679 |
+| sukhna-boat-1960.webp | Le Corbusier and Pierre Jeanneret, Sukhna Lake | about 1960 | Suresh Kumar | © Suresh Kumar; Pierre Jeanneret fonds, CCA, ARCH273761 | https://www.cca.qc.ca/en/search/details/collection/object/458435 |
+| sukhna-child-1960.webp | Child rowing, Sukhna Lake | 1960 | Jeet Malhotra | © CCA; Pierre Jeanneret fonds, ARCH273764 | https://www.cca.qc.ca/en/search/details/collection/object/458438 |
+| sector22-school-1960s.webp, sector22-school-1960s-pin.webp | Junior Secondary School-II, Sector 22 (pin in the sector; building not confirmed) | 1960s | unknown | © CCA; Pierre Jeanneret fonds, ARCH266145 | https://www.cca.qc.ca/en/search/details/collection/object/438028 |
+| architects-office-1953.webp, architects-office-1953-pin.webp | Architects' Office, Sector 19 (pin from the Le Corbusier Centre) | about 1953 | unknown | © CCA; Pierre Jeanneret fonds, ARCH402445 | https://www.cca.qc.ca/en/search/details/collection/object/509338 |
+| chandi-temple-1960.webp, chandi-temple-1960-pin.webp | Chandi Mandir, near Panchkula (pin from Wikipedia) | about 1960 | Aditya Prakash | © Vikramaditya Prakash; Aditya Prakash fonds, CCA, ARCH288850 | https://www.cca.qc.ca/en/search/details/collection/object/526355 |
