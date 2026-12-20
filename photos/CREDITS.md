@@ -73,3 +73,15 @@ private study and education (reproductions@cca.qc.ca); some carry a separate cop
 | sector22-school-1960s.webp, sector22-school-1960s-pin.webp | Junior Secondary School-II, Sector 22 (pin in the sector; building not confirmed) | 1960s | unknown | © CCA; Pierre Jeanneret fonds, ARCH266145 | https://www.cca.qc.ca/en/search/details/collection/object/438028 |
 | architects-office-1953.webp, architects-office-1953-pin.webp | Architects' Office, Sector 19 (pin from the Le Corbusier Centre) | about 1953 | unknown | © CCA; Pierre Jeanneret fonds, ARCH402445 | https://www.cca.qc.ca/en/search/details/collection/object/509338 |
 | chandi-temple-1960.webp, chandi-temple-1960-pin.webp | Chandi Mandir, near Panchkula (pin from Wikipedia) | about 1960 | Aditya Prakash | © Vikramaditya Prakash; Aditya Prakash fonds, CCA, ARCH288850 | https://www.cca.qc.ca/en/search/details/collection/object/526355 |
+
+Later on Dec 20 Vidhu asked for photos of more places in Chandigarh from the same archives. These nine
+come from the CCA's online collection on the same terms as the eleven above.
+| pgimer-1965.webp, pgimer-1965-pin.webp | PGIMER hospital, Sector 12 | 1965 | Jeet Malhotra | © CCA; Pierre Jeanneret fonds, ARCH279305 | https://www.cca.qc.ca/en/search/details/collection/object/476750 |
+| govt-college-11-1961.webp, govt-college-11-1961-pin.webp | Government College for Women, Sector 11 (architect Maxwell Fry) | about 1961 | unknown | no copyright named; Pierre Jeanneret fonds, ARCH264705 | https://www.cca.qc.ca/en/search/details/collection/object/434470 |
+| sector26-school-1953.webp, sector26-school-1953-pin.webp | Higher Secondary School, Sector 26 (pin in the sector; building not confirmed) | 1953 | Pierre Jeanneret | © CCA; Pierre Jeanneret fonds, ARCH279320 | https://www.cca.qc.ca/en/search/details/collection/object/476765 |
+| nursery-16-1956.webp | Nursery school, Sector 16 | about 1956 | unknown | no copyright named; Pierre Jeanneret fonds, ARCH264701 | https://www.cca.qc.ca/en/search/details/collection/object/434466 |
+| capitol-road-1952.webp | First road towards the Capitol, now Jan Marg | 1952–53 | Jeet Malhotra | no copyright named; Pierre Jeanneret fonds, ARCH264697 | https://www.cca.qc.ca/en/search/details/collection/object/434462 |
+| jan-marg-1960.webp, jan-marg-1960-pin.webp | Jan Marg | about 1960 | Aditya Prakash | © Vikramaditya Prakash; Aditya Prakash fonds, CCA, ARCH288848 | https://www.cca.qc.ca/en/search/details/collection/object/526353 |
+| madhya-marg-1960.webp, madhya-marg-1960-pin.webp | Madhya Marg | about 1960 | Aditya Prakash | © Vikramaditya Prakash; Aditya Prakash fonds, CCA, ARCH288847 | https://www.cca.qc.ca/en/search/details/collection/object/526352 |
+| health-centre-22-1956.webp | Health Centre, Sector 22 (architect Jane Drew) | about 1956 | Jeet Malhotra | no copyright named; Pierre Jeanneret fonds, ARCH264693 | https://www.cca.qc.ca/en/search/details/collection/object/434458 |
+| museum-1967.webp | Museum and Art Gallery, Sector 10 | 1967 | Jeet Malhotra | © CCA; Pierre Jeanneret fonds, ARCH402390 | https://www.cca.qc.ca/en/search/details/collection/object/509283 |

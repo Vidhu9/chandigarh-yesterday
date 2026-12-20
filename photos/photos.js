@@ -156,13 +156,16 @@
     },
     {
       id: "model-school-16",
-      name: "Government Model School, Sector 16",
+      name: "Government Model School and a nursery school, Sector 16",
       lat: 30.7471, lng: 76.7740,
       pin: "photos/model-school-16-pin.webp",
       photos: [
         { src: "photos/model-school-16.webp", w: 900, h: 600, year: "1950s–60s",
           caption: "A man touches up the sign of the Government Basic High School while a class sits out on the grass. This is the school now called Government Model School, Sector 16, which opened in 1954 in a building by Pierre Jeanneret's team.",
-          credit: "Photographer unknown, about 1950s–60s", source: "Instagram, chandigarhbackstory", rights: "original owner unknown" }
+          credit: "Photographer unknown, about 1950s–60s", source: "Instagram, chandigarhbackstory", rights: "original owner unknown" },
+        { src: "photos/nursery-16-1956.webp", w: 667, h: 663, year: "about 1956",
+          caption: "A nursery school in Sector 16 by Pierre Jeanneret's team, with its round play wall in front, soon after it was built.",
+          credit: "Photographer unknown, about 1956, Pierre Jeanneret fonds, ARCH264701", url: "https://www.cca.qc.ca/en/search/details/collection/object/434466", source: "Canadian Centre for Architecture, Montréal", rights: "" }
       ]
     },
     {
@@ -195,13 +198,16 @@
     },
     {
       id: "sector22-school",
-      name: "Junior Secondary School-II, Sector 22",
+      name: "A school and the Health Centre, Sector 22",
       lat: 30.7330, lng: 76.7722,
       pin: "photos/sector22-school-1960s-pin.webp",
       photos: [
         { src: "photos/sector22-school-1960s.webp", w: 678, h: 666, year: "1960s",
           caption: "A girl climbs a slide in front of the school's brick wall, decorated with a sum in raised letters. The pin sits in Sector 22; the exact building is not confirmed.",
-          credit: "Photographer unknown, 1960s, Pierre Jeanneret fonds, ARCH266145", url: "https://www.cca.qc.ca/en/search/details/collection/object/438028", source: "Canadian Centre for Architecture, Montréal", rights: "" }
+          credit: "Photographer unknown, 1960s, Pierre Jeanneret fonds, ARCH266145", url: "https://www.cca.qc.ca/en/search/details/collection/object/438028", source: "Canadian Centre for Architecture, Montréal", rights: "" },
+        { src: "photos/health-centre-22-1956.webp", w: 577, h: 508, year: "about 1956",
+          caption: "Part of the Sector 22 Health Centre, designed by Jane Drew, with its curved concrete canopy and a new flower bed in front.",
+          credit: "Jeet Malhotra, about 1956, Pierre Jeanneret fonds, ARCH264693", url: "https://www.cca.qc.ca/en/search/details/collection/object/434458", source: "Canadian Centre for Architecture, Montréal", rights: "" }
       ]
     },
     {
@@ -227,11 +233,72 @@
       ]
     },
     {
+      id: "pgimer",
+      name: "PGI hospital (PGIMER), Sector 12",
+      lat: 30.7611, lng: 76.7749,
+      pin: "photos/pgimer-1965-pin.webp",
+      photos: [
+        { src: "photos/pgimer-1965.webp", w: 582, h: 510, year: "1965",
+          caption: "The new blocks of the Postgraduate Institute hospital across an open lawn, one of them still in scaffolding.",
+          credit: "Jeet Malhotra, 1965, Pierre Jeanneret fonds, ARCH279305", url: "https://www.cca.qc.ca/en/search/details/collection/object/476750", source: "Canadian Centre for Architecture, Montréal", rights: "" }
+      ]
+    },
+    {
+      id: "govt-college-11",
+      name: "Government College for Girls, Sector 11",
+      lat: 30.7561, lng: 76.7811,
+      pin: "photos/govt-college-11-1961-pin.webp",
+      photos: [
+        { src: "photos/govt-college-11-1961.webp", w: 666, h: 663, year: "about 1961",
+          caption: "The women's college in Sector 11, designed by Maxwell Fry, standing alone on bare ground under a big sky.",
+          credit: "Photographer unknown, about 1961, Pierre Jeanneret fonds, ARCH264705", url: "https://www.cca.qc.ca/en/search/details/collection/object/434470", source: "Canadian Centre for Architecture, Montréal", rights: "" }
+      ]
+    },
+    {
+      id: "sector26-school",
+      name: "Higher Secondary School, Sector 26",
+      lat: 30.7222, lng: 76.8142,
+      pin: "photos/sector26-school-1953-pin.webp",
+      photos: [
+        { src: "photos/sector26-school-1953.webp", w: 579, h: 584, year: "1953",
+          caption: "The stone-walled porch of the new higher secondary school in Sector 26, with a pointed opening at the back. The pin sits in Sector 26; the exact building is not confirmed.",
+          credit: "Pierre Jeanneret, 1953, Pierre Jeanneret fonds, ARCH279320", url: "https://www.cca.qc.ca/en/search/details/collection/object/476765", source: "Canadian Centre for Architecture, Montréal", rights: "" }
+      ]
+    },
+    {
+      id: "jan-marg",
+      name: "Jan Marg, the road to the Capitol",
+      lat: 30.7514, lng: 76.7923,
+      pin: "photos/jan-marg-1960-pin.webp",
+      photos: [
+        { src: "photos/capitol-road-1952.webp", w: 623, h: 653, year: "1952–53",
+          caption: "The first road towards the Capitol, still only tyre tracks in the dust, with the Shivalik hills ahead. This road became Jan Marg. The pin marks Jan Marg; the exact spot of the photo is not known.",
+          credit: "Jeet Malhotra, 1952–53, Pierre Jeanneret fonds, ARCH264697", url: "https://www.cca.qc.ca/en/search/details/collection/object/434462", source: "Canadian Centre for Architecture, Montréal", rights: "" },
+        { src: "photos/jan-marg-1960.webp", w: 657, h: 445, year: "about 1960",
+          caption: "Cyclists and a cycle rickshaw on the finished Jan Marg, lined with tall street lamps.",
+          credit: "Aditya Prakash, about 1960, © Vikramaditya Prakash, Aditya Prakash fonds, ARCH288848", url: "https://www.cca.qc.ca/en/search/details/collection/object/526353", source: "Canadian Centre for Architecture, Montréal", rights: "" }
+      ]
+    },
+    {
+      id: "madhya-marg",
+      name: "Madhya Marg",
+      lat: 30.7397, lng: 76.7917,
+      pin: "photos/madhya-marg-1960-pin.webp",
+      photos: [
+        { src: "photos/madhya-marg-1960.webp", w: 663, h: 451, year: "about 1960",
+          caption: "Scooters, cars and a cart on Madhya Marg, the city's main east–west road, with its double row of street lamps down the middle.",
+          credit: "Aditya Prakash, about 1960, © Vikramaditya Prakash, Aditya Prakash fonds, ARCH288847", url: "https://www.cca.qc.ca/en/search/details/collection/object/526352", source: "Canadian Centre for Architecture, Montréal", rights: "" }
+      ]
+    },
+    {
       id: "museum",
       name: "Government Museum and Art Gallery, Sector 10",
       lat: 30.7489, lng: 76.7874,
       pin: "photos/museum-1989-pin.webp",
       photos: [
+        { src: "photos/museum-1967.webp", w: 584, h: 576, year: "1967",
+          caption: "The newly finished museum and art gallery seen across open, unpaved ground, with a tall sculptural structure standing beside it.",
+          credit: "Jeet Malhotra, 1967, Pierre Jeanneret fonds, ARCH402390", url: "https://www.cca.qc.ca/en/search/details/collection/object/509283", source: "Canadian Centre for Architecture, Montréal", rights: "" },
         { src: "photos/museum-1989.webp", w: 900, h: 613, year: "1989",
           caption: "Le Corbusier's museum and art gallery in Sector 10, its brick walls raised on concrete stilts, seen across the paved forecourt.",
           credit: "Hans-Peter Bärtschi, Feb 1989, ETH Library Zurich, Image Archive / SIK_03-045209, CC BY-SA 4.0", file: "SIK_03-045209",
