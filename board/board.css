@@ -58,7 +58,7 @@ html.board .panel-toggle {
   position: absolute; left: calc(100% + 8px); top: 0; height: 44px; pointer-events: auto; cursor: pointer; margin: 0; padding: 0 15px; border: 0; border-radius: var(--r); background: var(--tar); color: var(--white);
   font: 400 1.05rem/44px var(--font-ui); letter-spacing: 0; text-decoration: none;
 }
-html.board .panel-body { background: var(--white); border-radius: var(--r); margin-top: var(--gap); pointer-events: auto; padding: 18px 14px 28px 14px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+html.board .panel-body { background: var(--white); border-radius: 13px; margin-top: var(--gap); pointer-events: auto; padding: 18px 14px 28px 14px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
 
 html.board .cy-hand { float: right; width: 52px; height: 52px; margin: 0 -4px 0 8px; }
 html.board .cy-year { font: 400 3.3rem/1 var(--font-display); margin: 0 0 6px; }
