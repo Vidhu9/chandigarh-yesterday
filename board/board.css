@@ -10,8 +10,9 @@
    - Cards are kilometre stones too: the yellow head names it, white tells it.
    Flat paint only: no shadows, no outlines, no tints. Yellow, white, road
    black, and the red of the lost villages. Nothing else.
-   Type: Yatra One (drawn from the hand-painted signs of the Indian railways)
-   for names and years; Mukta and Mukta Mahee (Ek Type, Mumbai) to read. */
+   Type: Khand (Indian Type Foundry, Ahmedabad), the compact bold of Indian
+   boards and headlines, for names and years; Mukta and Mukta Mahee (Ek Type,
+   Mumbai) to read. */
 html.board {
   --yellow: #f7c41a;
   --tar:    #1b1b19;
@@ -28,7 +29,7 @@ html.board {
   --line: #d9d9d4; --panel-bg: var(--white); --shadow: none; --radius: 0;
   --dot-paper: #fff; --dot-ink: var(--tar); --accent: var(--yellow); --on-accent: var(--tar);
   --text: var(--tar); --text-muted: var(--grey);
-  --font-display: "Yatra One", "Mukta", Georgia, serif;
+  --font-display: "Khand", "Mukta", system-ui, sans-serif;
   --font-ui:      "Mukta", "Mukta Mahee", system-ui, sans-serif;
   --font-body:    "Mukta", "Mukta Mahee", system-ui, sans-serif;
 }
@@ -49,10 +50,10 @@ html.board .panel-header {
 }
 html.board .panel-header img { flex: none; width: 66px; height: 66px; margin: 0 0 -12px; display: block; }  /* the hand's post runs off the board */
 html.board .cy-names { flex: 1; min-width: 0; }
-html.board .cy-scripts { display: flex; gap: 14px; margin: 0; font: 700 1.02rem/1.2 var(--font-ui); }
-html.board .cy-scripts [lang="hi"] { font: 400 1.02rem/1.2 var(--font-display); }
+html.board .cy-scripts { display: flex; gap: 14px; margin: 0; font: 800 1.02rem/1.2 "Mukta Mahee", var(--font-ui); }
+html.board .cy-scripts [lang="hi"] { font: 700 1.16rem/1.2 var(--font-display); }
 html.board .panel-header h1 {
-  font: 400 1.72rem/.98 var(--font-display); letter-spacing: -.005em; text-transform: none; color: var(--tar); margin: 0;
+  font: 700 2.42rem/.84 var(--font-display); letter-spacing: 0; text-transform: uppercase; color: var(--tar); margin: 5px 0 -3px;
 }
 html.board .panel-header h1 .yesterday { color: inherit; }
 html.board .panel-toggle {
@@ -62,11 +63,11 @@ html.board .panel-toggle {
 }
 html.board .panel-body { padding: 18px 20px 28px 18px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
 
-html.board .cy-year { font: 400 3.1rem/.9 var(--font-display); margin: 0 0 6px; }
+html.board .cy-year { font: 700 3.53rem/.9 var(--font-display); margin: 0 0 6px; }
 html.board .layer-dates { font: 700 1rem/1.35 var(--font-ui); margin: 0; }
 html.board .layer-note { font: 400 1.04rem/1.5 var(--font-body); margin: 6px 0 0; }
 html.board .section-label {
-  font: 400 1.24rem/1.1 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--tar); margin: 28px 0 6px;
+  font: 700 1.41rem/1.1 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--tar); margin: 28px 0 6px;
 }
 
 /* swipe or fade: two words, the chosen one painted yellow */
@@ -81,14 +82,14 @@ html.board #compareSection .chip[aria-pressed="true"] { border-bottom-color: var
 html.board .compare-row { font: 400 1.04rem/1.3 var(--font-ui); margin-top: 12px; gap: 10px; }
 html.board .compare-row select {
   appearance: none; -webkit-appearance: none; min-height: 44px; border: 0; border-bottom: 2px solid var(--tar); border-radius: 0;
-  font: 400 1.16rem/1 var(--font-display); color: var(--tar); padding: 0 24px 0 2px;
+  font: 700 1.32rem/1 var(--font-display); color: var(--tar); padding: 0 24px 0 2px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%231b1b19'/%3E%3C/svg%3E") no-repeat right 4px center;
 }
 html.board #opacitySection .section-label { font: 500 1.04rem/1.2 var(--font-ui); margin: 16px 0 0; }
 html.board .slider { height: 44px; background: linear-gradient(var(--tar), var(--tar)) center / 100% 4px no-repeat; }
 html.board .slider::-webkit-slider-thumb { width: 24px; height: 30px; border: 0; border-radius: 9px 9px 0 0; background: var(--yellow); box-shadow: 0 0 0 3px var(--tar); }
 html.board .slider::-moz-range-thumb { width: 24px; height: 30px; border: 0; border-radius: 9px 9px 0 0; background: var(--yellow); box-shadow: 0 0 0 3px var(--tar); }
-html.board .opacity-val { font: 400 1.04rem/1 var(--font-display); width: 4ch; }
+html.board .opacity-val { font: 700 1.19rem/1 var(--font-display); width: 4ch; }
 
 /* what's on the map: ticked like a form */
 html.board .cy-show { flex-direction: column; }
@@ -131,7 +132,7 @@ html.board .cy-kerb i { position: absolute; top: 0; bottom: 2px; background: var
 html.board .timeline .year-btn {
   position: absolute; bottom: 0; transform: translateX(-50%); height: 52px; min-width: 50px; padding: 5px 9px 0; margin: 0;
   border: 0; border-radius: var(--stone); background: none; color: var(--white); white-space: nowrap;
-  font: 400 1.24rem/1 var(--font-display); letter-spacing: 0; transition: none;
+  font: 700 1.41rem/1 var(--font-display); letter-spacing: 0; transition: none;
 }
 html.board .timeline .year-btn + .year-btn { margin: 0; position: absolute; }
 html.board .timeline .year-btn + .year-btn::before { content: none; }
@@ -154,7 +155,7 @@ html.board .track-btn[aria-pressed="true"] { background: var(--tar); color: var(
 /* ---------- the signpost ---------- */
 html.board .swipe-line { left: -2px; width: 4px; bottom: calc(var(--dock)); background: var(--tar); box-shadow: 0 0 0 1.5px var(--white); }
 html.board .swipe-tag, html.board select.swipe-tag {
-  bottom: auto; height: 38px; font: 400 1.16rem/38px var(--font-display); letter-spacing: 0; text-transform: none; border: 0; border-radius: 0; box-shadow: none; color: var(--tar);
+  bottom: auto; height: 38px; font: 700 1.32rem/38px var(--font-display); letter-spacing: 0; text-transform: none; border: 0; border-radius: 0; box-shadow: none; color: var(--tar);
 }
 html.board .swipe-tag.then { top: 26px; right: 2px; padding: 0 14px 0 26px; background: var(--yellow); clip-path: polygon(15px 0, 100% 0, 100% 100%, 15px 100%, 0 50%); }
 html.board select.swipe-tag.now {
@@ -178,7 +179,7 @@ html.board .leaflet-popup-content-wrapper { background: var(--white); color: var
 html.board .leaflet-popup-tip { background: var(--white); border: 0; box-shadow: none; }
 html.board .leaflet-popup-content { margin: 0; font-family: var(--font-body); }
 html.board .leaflet-popup-content p { margin: 0; }
-html.board .popup-title { background: var(--yellow); padding: 17px 44px 0 18px; font: 400 1.62rem/1.02 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--tar); }
+html.board .popup-title { background: var(--yellow); padding: 17px 44px 0 18px; font: 700 1.85rem/1.02 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--tar); }
 html.board .popup-fate {   /* the chair stands on the line under the name */
   position: relative; background: var(--yellow); color: var(--tar) !important; padding: 5px 70px 13px 18px;
   font: 500 1rem/1.25 var(--font-ui); letter-spacing: 0; text-transform: none; display: flex; align-items: center; gap: 8px;
@@ -196,7 +197,7 @@ html.board .leaflet-container a.leaflet-popup-close-button {
 
 /* ---------- old photos ---------- */
 html.board .photo-pin-img {
-  width: 40px; height: 44px; margin: 0 4px; border: 3px solid var(--white); border-radius: 13px 13px 0 0; box-shadow: 0 0 0 1px var(--tar); filter: none;
+  width: 40px; height: 44px; margin: 0 4px; border: 3px solid var(--white); border-radius: 13px 13px 0 0; box-shadow: none; filter: none;
 }
 html.board .photo-pin-count { left: 4px; right: 4px; top: auto; bottom: 0; min-width: 0; height: 17px; border-radius: 0; box-shadow: none; padding: 0; background: var(--yellow); color: var(--tar); font: 700 13px/18px var(--font-ui); }
 html.board.cy-far .photo-pin-img { width: 28px; height: 32px; margin: 8px 10px; border-width: 2px; border-radius: 9px 9px 0 0; }
@@ -206,7 +207,7 @@ html.board .photo-popup .leaflet-popup-content { margin: 0; }
 html.board .leaflet-container .photo-popup a.leaflet-popup-close-button { top: 0 !important; right: 0 !important; width: 44px; height: 44px; line-height: 44px; background: var(--tar) !important; color: var(--white) !important; }
 html.board .photo-frame { background: var(--tar); }
 html.board .photo-text { padding: 0 0 14px; }
-html.board .photo-year { background: var(--yellow); padding: 11px 16px 0; font: 400 1.7rem/1 var(--font-display); color: var(--tar); }
+html.board .photo-year { background: var(--yellow); padding: 11px 16px 0; font: 700 1.94rem/1 var(--font-display); color: var(--tar); }
 html.board .photo-title { background: var(--yellow); padding: 3px 16px 11px; margin: 0 !important; font: 700 1rem/1.25 var(--font-ui); color: var(--tar); }
 html.board .photo-caption { padding: 12px 16px 0; font: 400 1.02rem/1.48 var(--font-body); }
 html.board .photo-credit { padding: 0 16px; font: 400 .86rem/1.4 var(--font-ui); color: var(--grey); }
@@ -234,7 +235,7 @@ html.board .hint { bottom: calc(var(--dock) + 60px); }
 /* ---------- laptops ---------- */
 @media (min-width: 1101px) {
   html.board .panel-header { padding-top: 22px; }
-  html.board .timeline .year-btn { font-size: 1.4rem; min-width: 74px; }
+  html.board .timeline .year-btn { font-size: 1.66rem; min-width: 74px; }
 }
 /* ---------- phones ---------- */
 @media (max-width: 560px) {
@@ -242,10 +243,10 @@ html.board .hint { bottom: calc(var(--dock) + 60px); }
   html.board .panel:not(.collapsed) ~ .tracks { left: 0; }
   html.board .panel-header { padding: 9px 12px 8px 10px; gap: 9px; }
   html.board .panel-header img { width: 56px; height: 56px; margin-bottom: -8px; }
-  html.board .panel-header h1 { font-size: 1.42rem; line-height: 1; }
+  html.board .panel-header h1 { font-size: min(1.9rem, 6.3vw); line-height: .9; white-space: nowrap; margin: 2px 0 -1px; }
   html.board .cy-scripts, html.board .cy-scripts [lang="hi"] { font-size: .94rem; }
   html.board .swipe-tag.then { top: 88px; }
   html.board select.swipe-tag.now { top: 104px; }
-  html.board .timeline .year-btn { font-size: 1.18rem; min-width: 46px; padding: 5px 7px 0; }
+  html.board .timeline .year-btn { font-size: 1.36rem; min-width: 46px; padding: 7px 7px 0; }
   html.board .panel:not(.collapsed) ~ .swipe .swipe-tag { visibility: hidden; }
 }
