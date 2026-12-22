@@ -69,6 +69,14 @@
   const far = () => document.documentElement.classList.toggle("cy-far", map.getZoom() < 13);
   map.on("zoomend", far); far();
 
+  /* The title board is taller than the old header beside a map: cards stop below it. */
+  const pan = L.Popup.prototype._adjustPan;
+  L.Popup.prototype._adjustPan = function () {
+    const own = this.options.autoPanPaddingTopLeft, p = own && L.point(own);
+    if (p && window.innerWidth > 560) this.options.autoPanPaddingTopLeft = [p.x, Math.max(p.y, 136)];
+    try { return pan.apply(this, arguments); } finally { this.options.autoPanPaddingTopLeft = own; }
+  };
+
   /* Credits: who inspired it, what it is, then the sources fold. The chair
      photo's CC BY 4.0 licence needs its line here; keep it. */
   const credit = $("credit"), layerCredits = $("layerCredits"), links = $("links");
