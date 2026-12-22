@@ -249,6 +249,7 @@ html.board .hint { bottom: calc(var(--dock) + 60px); }
   html.board select.swipe-tag.now { top: 104px; }
   html.board .timeline .year-btn { font-size: 1.36rem; min-width: 46px; padding: 7px 7px 0; }
   html.board .panel:not(.collapsed) ~ .swipe .swipe-tag { visibility: hidden; }
+  html.board body.popup-open .leaflet-control-zoom { visibility: hidden; }   /* a card needs the whole width */
 }
 /* thin black scrollbars where a mouse shows them */
 @media (hover: hover) {
