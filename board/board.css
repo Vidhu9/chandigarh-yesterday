@@ -255,3 +255,9 @@ html.board .hint { bottom: calc(var(--dock) + 60px); }
 @media (hover: hover) {
   html.board .panel-body, html.board .photo-text { scrollbar-width: thin; scrollbar-color: var(--tar) var(--white); }
 }
+/* small tablets: the title board reaches the signpost, so its arms hang lower */
+@media (min-width: 561px) and (max-width: 900px) {
+  html.board .swipe-tag.then { top: 136px; }
+  html.board select.swipe-tag.now { top: 154px; }
+  html.board .panel:not(.collapsed) ~ .swipe .swipe-tag.then { visibility: hidden; }
+}
