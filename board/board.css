@@ -79,7 +79,7 @@ html.board .chip {
 html.board .chip[aria-pressed="true"] { background: none; color: var(--tar); }
 html.board #compareSection .chip { padding: 0 2px; border-bottom: 5px solid transparent; }
 html.board #compareSection .chip[aria-pressed="true"] { border-bottom-color: var(--yellow); font-weight: 700; }
-html.board .compare-row { font: 400 1.04rem/1.3 var(--font-ui); margin-top: 12px; gap: 10px; }
+html.board .compare-row { font: 400 1.04rem/1.3 var(--font-ui); margin-top: 12px; gap: 10px; align-items: baseline; }
 html.board .compare-row select {
   appearance: none; -webkit-appearance: none; min-height: 44px; border: 0; border-bottom: 2px solid var(--tar); border-radius: 0;
   font: 700 1.32rem/1 var(--font-display); color: var(--tar); padding: 0 24px 0 2px;
@@ -249,4 +249,8 @@ html.board .hint { bottom: calc(var(--dock) + 60px); }
   html.board select.swipe-tag.now { top: 104px; }
   html.board .timeline .year-btn { font-size: 1.36rem; min-width: 46px; padding: 7px 7px 0; }
   html.board .panel:not(.collapsed) ~ .swipe .swipe-tag { visibility: hidden; }
+}
+/* thin black scrollbars where a mouse shows them */
+@media (hover: hover) {
+  html.board .panel-body, html.board .photo-text { scrollbar-width: thin; scrollbar-color: var(--tar) var(--white); }
 }
