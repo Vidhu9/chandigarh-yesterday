@@ -249,6 +249,31 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
   assert.ok(!t.logs.some(([k]) => k === "jsdomError"), JSON.stringify(t.logs)); ok("no script errors with the look");
   t.close();
 }
+// 8b. Signboard look (preview only, ?board)
+{
+  const t = await open({ "soi-1915": SOI });
+  assert.equal(t.d.documentElement.classList.contains("board"), false); assert.equal(t.d.querySelector(".cy-kerb"), null); ok("signboard look hidden from visitors without ?board");
+  t.close();
+}
+{
+  const t = await open({ "soi-1915": SOI }, "?board", 390);
+  const root = t.d.documentElement.classList;
+  assert.ok(root.contains("board") && !root.contains("look")); assert.ok(t.d.querySelector('link[href^="board/board.css"]')); ok("?board loads the signboard look alone");
+  assert.equal(t.d.querySelector(".cy-year").textContent, "1914");
+  const at = [...t.d.querySelectorAll("#yearButtons .year-btn")].map(b => parseFloat(b.style.left));
+  assert.ok(at[0] < at[1] && at[1] <= 390); ok("eras stand in order on the road");
+  t.d.querySelector('[data-id="none"]').click(); await new Promise(r => setTimeout(r, 20));
+  assert.equal(t.d.querySelector(".cy-year").textContent, "Today"); ok("the guide names the year you are on");
+  assert.equal(t.d.getElementById("panelToggle").textContent, "Guide");
+  t.d.getElementById("panelToggle").click(); await new Promise(r => setTimeout(r, 20));
+  assert.equal(t.d.getElementById("panelToggle").textContent, "Close"); assert.ok(!t.d.getElementById("panel").classList.contains("collapsed")); ok("Guide opens the panel and Close shuts it");
+  const c = t.d.getElementById("cyCredits");
+  assert.match(c.textContent, /Pedja Hadži-Manović/); assert.ok(c.contains(t.d.getElementById("layerCredits")) && c.contains(t.d.getElementById("links")) && c.contains(t.d.getElementById("photoCredits")));
+  assert.match(t.d.getElementById("credit").textContent, /not affiliated with the Chandigarh Administration/); ok("signboard look keeps every credit");
+  assert.equal(t.d.getElementById("swipeHandle").getAttribute("role"), "slider");
+  assert.ok(!t.logs.some(([k]) => k === "jsdomError"), JSON.stringify(t.logs)); ok("no script errors with the signboard look");
+  t.close();
+}
 // 9. Security: the Content Security Policy lets in everything the page loads, and odd addresses don't break it
 {
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
@@ -268,7 +293,7 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
       return hostOk && (s.pathname === "/" || u.pathname.startsWith(s.pathname));
     });
   };
-  const code = [html, ...["lens.js", "look/look.js", "photos/photos.js"].map(f => fs.readFileSync(path.join(ROOT, f), "utf8"))].join("\n");
+  const code = [html, ...["lens.js", "look/look.js", "board/board.js", "photos/photos.js"].map(f => fs.readFileSync(path.join(ROOT, f), "utf8"))].join("\n");
   const scripts = [...code.matchAll(/<script[^>]+src="(https:[^"]+)"/g)].map(m => m[1]);
   const styles = [...code.matchAll(/<link [^>]*href="?'?\s*(https:[^"' ]+)/g)].map(m => m[1])
     .filter(u => !/^https:\/\/fonts\.g(oogleapis|static)\.com\/?$/.test(u));   // preconnect hints

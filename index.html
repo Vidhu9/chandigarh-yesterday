@@ -310,6 +310,15 @@
    Live for everyone since Dec 13, 2026 (Vidhu's yes).
    Set LOOK_LIVE to false to go back to the old look; ?look then still shows it. */
 (function () {
+  /* Signboard look (files in board/): preview only, with ?board in the address.
+     Set BOARD_LIVE to true to show it to everyone in place of the look above. */
+  const BOARD_LIVE = false;
+  if (BOARD_LIVE || new URLSearchParams(location.search).has("board")) {
+    document.documentElement.classList.add("board");
+    document.write('<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;500;700&family=Mukta+Mahee:wght@700&display=swap" rel="stylesheet">' +
+                   '<link rel="stylesheet" href="board/board.css?v=1">');
+    return;
+  }
   const LOOK_LIVE = true;
   if (!LOOK_LIVE && !new URLSearchParams(location.search).has("look")) return;
   document.documentElement.classList.add("look");
@@ -997,6 +1006,7 @@ document.getElementById("hintClose").addEventListener("click",
 </script>
 <script src="lens.js"></script>
 <script src="look/look.js?v=12"></script>
+<script src="board/board.js?v=1"></script>
 <script src="photos/photos.js?v=20"></script>   <!-- old photos -->
 </body>
 </html>

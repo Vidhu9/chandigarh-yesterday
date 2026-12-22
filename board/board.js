@@ -1,0 +1,89 @@
+/* Signboard look (see board.css). Preview only with ?board: index.html decides
+   (BOARD_LIVE in its <head>) and adds the html.board class and stylesheet.
+   This file only dresses the page; the map, eras, slider, villages and photos
+   are all run by index.html and photos/photos.js. */
+(function () {
+  if (!document.documentElement.classList.contains("board")) return;
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html) n.innerHTML = html; return n; };
+
+  /* Station board: the hand, then the name in three scripts as at the railway station. */
+  const h1 = document.querySelector(".panel-header h1");
+  const names = el("div", "cy-names", '<p class="cy-scripts" aria-hidden="true"><span lang="pa">ਚੰਡੀਗੜ੍ਹ</span><span lang="hi">चंडीगढ़</span></p>');
+  const hand = el("img"); hand.src = "board/open-hand.svg"; hand.alt = "";
+  h1.before(hand, names); names.append(h1);
+
+  /* The panel button says what it opens. */
+  const toggle = $("panelToggle");
+  const relabel = () => {
+    const want = $("panel").classList.contains("collapsed") ? "Guide" : "Close";
+    if (toggle.textContent !== want) toggle.textContent = want;
+  };
+  relabel();
+  new MutationObserver(relabel).observe(toggle, { childList: true });
+
+  /* The guide opens with the year you are looking at. */
+  const label = document.querySelector("#panelBody > .section-label");
+  const year = el("h2", "cy-year"); label.replaceWith(year);
+
+  /* The road: each era at its true distance in years, kerb painted by decade.
+     The year is when the map was surveyed or the photo taken. */
+  const START = 1914, END = new Date().getFullYear();
+  const SURVEYED = { "soi-1915": 1914, "soi-1960": 1951, "ams-1955": 1955, "soi-1975": 1968, "hexagon-1975": 1975, "soi-2005": 2006, none: END };
+  const road = $("yearButtons");
+  const kerb = el("div", "cy-kerb"); kerb.setAttribute("aria-hidden", "true"); road.after(kerb);
+  function layRoad() {
+    const btns = [...road.children], w = window.innerWidth;
+    kerb.hidden = !btns.length;
+    if (!btns.length) return;
+    const side = w > 560 ? Math.max(48, w * .05) : 34;
+    const x = y => side + (w - 2 * side) * (y - START) / (END - START);
+    const gap = w > 560 ? 80 : 54;              // labels never touch, even two eras close in time
+    let last = -Infinity;
+    btns.forEach(b => { last = Math.max(x(SURVEYED[b.dataset.id] ?? END), last + gap); b.style.left = last + "px"; });
+    kerb.innerHTML = "";
+    for (let d = 1900; d < END + 20; d += 20) {
+      const i = el("i"); i.style.left = x(d) + "px"; i.style.width = x(d + 10) - x(d) + "px"; kerb.append(i);
+    }
+  }
+  function nameYear() { const on = road.querySelector('[aria-pressed="true"]'); year.textContent = on ? on.textContent : "Today"; }
+  new MutationObserver(() => { layRoad(); nameYear(); }).observe(road, { childList: true });
+  new MutationObserver(nameYear).observe(road, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
+  window.addEventListener("resize", layRoad);
+  layRoad(); nameYear();
+
+  /* The handle on the signpost: Chandigarh's city-plan manhole cover. */
+  const cover = el("img"); cover.src = "board/manhole.svg"; cover.alt = ""; cover.draggable = false;
+  $("swipeHandle").replaceChildren(cover);
+
+  /* What's on the map, and the key to the village dots with the chair beside it. */
+  $("toggleVillages").parentElement.classList.add("cy-show");
+  $("toggleVillages").parentElement.previousElementSibling.textContent = "On the map";
+  $("villageLegend").innerHTML =
+    '<span class="cy-key"><span class="village-dot is-standing" aria-hidden="true"></span>Still standing</span>' +
+    '<span class="cy-key"><span class="village-dot is-lost" aria-hidden="true"></span>Lost to the city</span>' +
+    '<span class="legend-hint">Tap a dot for its story.</span>' +
+    '<img class="cy-chair" src="look/chair.png" alt="">';
+
+  /* Far out, the photo pins shrink so they don't bury the map. */
+  const far = () => document.documentElement.classList.toggle("cy-far", map.getZoom() < 13);
+  map.on("zoomend", far); far();
+
+  /* Credits: who inspired it, what it is, then the sources fold. The chair
+     photo's CC BY 4.0 licence needs its line here; keep it. */
+  const credit = $("credit"), layerCredits = $("layerCredits"), links = $("links");
+  credit.querySelector("p:not([id])").className = "cy-inspired";
+  credit.append(el("p", "cy-about", "An independent history project that maps the villages and fields that became Chandigarh, using old survey maps. It is not affiliated with the Chandigarh Administration."));
+  const fold = el("details", "cy-credits", '<summary>Sources and credits</summary><div class="cy-credits-body"></div>');
+  fold.id = "cyCredits";
+  const body = fold.lastElementChild;
+  body.append(links.previousElementSibling, links, layerCredits, el("p", "cy-photo-credits",
+    'Chair photo: Pedja Hadži-Manović, P! Galerie, <a href="https://commons.wikimedia.org/wiki/File:Office_chair_by_Pierre_Jeanneret_(PJ-SI-28-A),_P!_Galerie.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, ' +
+    '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, background removed. Open Hand and manhole cover drawings: our own.'));
+  credit.append(fold);
+
+  const head = (tag, props) => document.head.append(Object.assign(document.createElement(tag), props));
+  head("link", { rel: "icon", type: "image/svg+xml", href: "look/favicon.svg" });
+  head("link", { rel: "apple-touch-icon", href: "look/apple-touch-icon.png" });
+  head("meta", { name: "theme-color", content: "#f7c41a" });
+})();
