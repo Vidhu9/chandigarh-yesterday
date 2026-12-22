@@ -7,37 +7,28 @@
   const $ = id => document.getElementById(id);
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html) n.innerHTML = html; return n; };
 
-  /* Station board, set out like the one on Chandigarh Junction's platform:
-     Hindi, then Punjabi and English, then the height above sea level. The figure
-     is the one painted on that board (photo on Wikimedia Commons, 2019:
-     File:Chandigarh junction.jpg) and given on the station's Wikipedia page. */
+  /* The station sign (board/name-board.svg) is modelled on Amritsar's and
+     Ludhiana's: Hindi, Punjabi and English stacked, height above sea level in red.
+     330.77 m is the figure on Chandigarh Junction's own board (Wikimedia Commons,
+     File:Chandigarh junction.jpg) and its Wikipedia page. It is only a sign: the
+     button sits beside it, and the Open Hand is in the panel. */
   const h1 = document.querySelector(".panel-header h1"), header = $("panelHeader");
-  const hand = el("img"); hand.src = "board/open-hand.svg"; hand.alt = "";
-  const hindi = el("p", "cy-hindi", "चण्डीगढ़"); hindi.lang = "hi";
-  const punjabi = el("p", "cy-punjabi", "ਚੰਡੀਗੜ੍ਹ"); punjabi.lang = "pa";
-  const line = el("div", "cy-line"), msl = el("p", "cy-msl", '<span lang="hi">समुद्र तल से ऊँचाई</span> 330.77 <span lang="hi">मी.</span> above MSL');
-  [hindi, punjabi, msl].forEach(n => n.setAttribute("aria-hidden", "true"));
-  line.append(punjabi, h1);
-  header.prepend(hand, hindi);
-  header.append(line, msl);
-  const posts = el("div", "cy-posts"); posts.setAttribute("aria-hidden", "true"); map.getPane("mapPane").append(posts);
-  /* The posts stand under the pins and cards, so they live in the moving map
-     pane and are put back in place as it moves. */
-  const stand = () => L.DomUtil.setPosition(posts, map.containerPointToLayerPoint([0, 0]));
-  map.on("move zoom viewreset resize", stand); stand();
+  const sign = el("img", "cy-sign"); sign.src = "board/name-board.svg?v=1"; sign.alt = ""; sign.width = 500; sign.height = 238;
+  header.prepend(sign);
 
   /* The panel button says what it opens. */
   const toggle = $("panelToggle");
   const relabel = () => {
-    const want = $("panel").classList.contains("collapsed") ? "Guide" : "Close";
+    const want = $("panel").classList.contains("collapsed") ? "About" : "Close";
     if (toggle.textContent !== want) toggle.textContent = want;
   };
   relabel();
   new MutationObserver(relabel).observe(toggle, { childList: true });
 
-  /* The guide opens with the year you are looking at. */
+  /* The panel opens with the year you are looking at. */
   const label = document.querySelector("#panelBody > .section-label");
   const year = el("h2", "cy-year"); label.replaceWith(year);
+  const hand = el("img", "cy-hand"); hand.src = "board/open-hand.svg"; hand.alt = ""; year.before(hand);
 
   /* The road: each era at its true distance in years, kerb painted by decade.
      The year is when the map was surveyed or the photo taken. */
@@ -85,8 +76,9 @@
     const own = this.options.autoPanPaddingTopLeft, p = own && L.point(own);
     const edge = header.getBoundingClientRect().right + 16, w = this._container.offsetWidth;
     const under = this._map.latLngToContainerPoint(this._latlng).x - w / 2 < edge;
-    if (p && under && window.innerWidth > 560)
-      this.options.autoPanPaddingTopLeft = edge + w + 16 < window.innerWidth ? [edge, p.y] : [p.x, Math.max(p.y, 168)];
+    if (p && window.innerWidth <= 560) this.options.autoPanPaddingTopLeft = [p.x, 130];
+    else if (p && under)
+      this.options.autoPanPaddingTopLeft = edge + w + 16 < window.innerWidth ? [edge, p.y] : [p.x, Math.max(p.y, 178)];
     try { return pan.apply(this, arguments); } finally { this.options.autoPanPaddingTopLeft = own; }
   };
 
@@ -106,5 +98,5 @@
   const head = (tag, props) => document.head.append(Object.assign(document.createElement(tag), props));
   head("link", { rel: "icon", type: "image/svg+xml", href: "look/favicon.svg" });
   head("link", { rel: "apple-touch-icon", href: "look/apple-touch-icon.png" });
-  head("meta", { name: "theme-color", content: "#efae1f" });
+  head("meta", { name: "theme-color", content: "#fbb80f" });
 })();
