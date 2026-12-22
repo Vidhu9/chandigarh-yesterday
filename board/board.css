@@ -69,7 +69,7 @@ html.board .panel-toggle {
   text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
 }
 html.board .cy-posts {
-  position: fixed; z-index: 640; pointer-events: none; box-sizing: border-box; top: 60px; left: var(--in); width: var(--bw); bottom: var(--dock);
+  position: fixed; z-index: 590; pointer-events: none; box-sizing: border-box; top: 60px; left: var(--in); width: var(--bw); bottom: var(--dock);
   border: solid var(--post); border-width: 0 6px;
 }
 html.board .panel-body { border: solid var(--post); border-width: 0 6px; padding: 18px 14px 28px 14px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
@@ -249,16 +249,16 @@ html.board .hint { bottom: calc(var(--dock) + 60px); }
   html.board .panel-body { border-width: 0 5px; }
   html.board .panel:not(.collapsed) ~ .tracks, html.board .tracks { left: 12px; }
   html.board .leaflet-control-zoom { margin-right: 20px; }
-  html.board .panel-header { padding: 5px 9px 3px; }
-  html.board .panel-header > img { width: 40px; height: 40px; margin: 0 0 -4px -2px; }
+  html.board .panel-header { padding: 5px 9px 3px; grid-template-rows: 32px; }
+  html.board .panel-header > img { width: 40px; height: 40px; margin: -2px 0 -6px -2px; }
   html.board .cy-hindi { font-size: 2.15rem; line-height: 1; }
   html.board .cy-line { gap: .5rem; margin-top: -1px; }
   html.board .cy-punjabi { font-size: min(1.8rem, 7.2vw); line-height: .96; }
   html.board .panel-header h1 { font-size: min(2.05rem, 8.2vw); line-height: .92; }
   html.board .cy-msl { font-size: .68rem; margin-top: 1px; }
-  html.board .panel-toggle { margin: -3px -6px -4px 0; }
-  html.board .swipe-tag.then { top: 112px; }
-  html.board select.swipe-tag.now { top: 128px; }
+  html.board .panel-toggle { margin: -5px -6px -7px 0; }
+  html.board .swipe-tag.then { top: 106px; }
+  html.board select.swipe-tag.now { top: 122px; }
   html.board .timeline .year-btn { font-size: 1.36rem; min-width: 46px; padding: 7px 7px 0; }
   html.board .panel:not(.collapsed) ~ .swipe .swipe-tag { visibility: hidden; }
   html.board body.popup-open .leaflet-control-zoom { visibility: hidden; }   /* a card needs the whole width */

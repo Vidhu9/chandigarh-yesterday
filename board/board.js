@@ -20,7 +20,7 @@
   line.append(punjabi, h1);
   header.prepend(hand, hindi);
   header.append(line, msl);
-  const posts = el("div", "cy-posts"); posts.setAttribute("aria-hidden", "true"); $("panel").after(posts);
+  const posts = el("div", "cy-posts"); posts.setAttribute("aria-hidden", "true"); map.getContainer().append(posts);   /* on the map, under its pins */
 
   /* The panel button says what it opens. */
   const toggle = $("panelToggle");
