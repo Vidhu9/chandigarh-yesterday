@@ -7,11 +7,20 @@
   const $ = id => document.getElementById(id);
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html) n.innerHTML = html; return n; };
 
-  /* Station board: the hand, then the name in three scripts as at the railway station. */
-  const h1 = document.querySelector(".panel-header h1");
-  const names = el("div", "cy-names", '<p class="cy-scripts" aria-hidden="true"><span lang="pa">ਚੰਡੀਗੜ੍ਹ</span><span lang="hi">चंडीगढ़</span></p>');
+  /* Station board, set out like the one on Chandigarh Junction's platform:
+     Hindi, then Punjabi and English, then the height above sea level. The figure
+     is the one painted on that board (photo on Wikimedia Commons, 2019:
+     File:Chandigarh junction.jpg) and given on the station's Wikipedia page. */
+  const h1 = document.querySelector(".panel-header h1"), header = $("panelHeader");
   const hand = el("img"); hand.src = "board/open-hand.svg"; hand.alt = "";
-  h1.before(hand, names); names.append(h1);
+  const hindi = el("p", "cy-hindi", "चण्डीगढ़"); hindi.lang = "hi";
+  const punjabi = el("p", "cy-punjabi", "ਚੰਡੀਗੜ੍ਹ"); punjabi.lang = "pa";
+  const line = el("div", "cy-line"), msl = el("p", "cy-msl", '<span lang="hi">समुद्र तल से ऊँचाई</span> 330.77 <span lang="hi">मी.</span> above MSL');
+  [hindi, punjabi, msl].forEach(n => n.setAttribute("aria-hidden", "true"));
+  line.append(punjabi, h1);
+  header.prepend(hand, hindi);
+  header.append(line, msl);
+  const posts = el("div", "cy-posts"); posts.setAttribute("aria-hidden", "true"); $("panel").after(posts);
 
   /* The panel button says what it opens. */
   const toggle = $("panelToggle");
@@ -65,15 +74,11 @@
     '<span class="legend-hint">Tap a dot for its story.</span>' +
     '<img class="cy-chair" src="look/chair.png" alt="">';
 
-  /* Far out, the photo pins shrink so they don't bury the map. */
-  const far = () => document.documentElement.classList.toggle("cy-far", map.getZoom() < 13);
-  map.on("zoomend", far); far();
-
   /* The title board is taller than the old header beside a map: cards stop below it. */
   const pan = L.Popup.prototype._adjustPan;
   L.Popup.prototype._adjustPan = function () {
     const own = this.options.autoPanPaddingTopLeft, p = own && L.point(own);
-    if (p && window.innerWidth > 560) this.options.autoPanPaddingTopLeft = [p.x, Math.max(p.y, 136)];
+    if (p && window.innerWidth > 560) this.options.autoPanPaddingTopLeft = [p.x, Math.max(p.y, 168)];
     try { return pan.apply(this, arguments); } finally { this.options.autoPanPaddingTopLeft = own; }
   };
 
@@ -93,5 +98,5 @@
   const head = (tag, props) => document.head.append(Object.assign(document.createElement(tag), props));
   head("link", { rel: "icon", type: "image/svg+xml", href: "look/favicon.svg" });
   head("link", { rel: "apple-touch-icon", href: "look/apple-touch-icon.png" });
-  head("meta", { name: "theme-color", content: "#f7c41a" });
+  head("meta", { name: "theme-color", content: "#efae1f" });
 })();
