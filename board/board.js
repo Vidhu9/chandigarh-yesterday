@@ -1,4 +1,4 @@
-/* Signboard look (see board.css). Preview only with ?board: index.html decides
+/* Signboard look (see board.css). Live for everyone: index.html decides
    (BOARD_LIVE in its <head>) and adds the html.board class and stylesheet.
    This file only dresses the page; the map, eras, slider, villages and photos
    are all run by index.html and photos/photos.js. */

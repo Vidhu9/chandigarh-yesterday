@@ -306,19 +306,20 @@
   }
 </style>
 <script>
-/* Chandigarh look (files in look/): our own drawings, colours and type.
-   Live for everyone since Dec 13, 2026 (Vidhu's yes).
-   Set LOOK_LIVE to false to go back to the old look; ?look then still shows it. */
 (function () {
-  /* Signboard look (files in board/): preview only, with ?board in the address.
-     Set BOARD_LIVE to true to show it to everyone in place of the look above. */
-  const BOARD_LIVE = false;
-  if (BOARD_LIVE || new URLSearchParams(location.search).has("board")) {
+  /* Signboard look (files in board/): live for everyone since Dec 22, 2026
+     (Vidhu's yes). To go back to the look before it, set BOARD_LIVE to false;
+     ?look in the address shows that one any time. */
+  const BOARD_LIVE = true;
+  const ask = new URLSearchParams(location.search);
+  if (ask.has("board") || (BOARD_LIVE && !ask.has("look"))) {
     document.documentElement.classList.add("board");
     document.write('<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Hind:wght@400&family=Old+Standard+TT:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Spectral:wght@400&display=swap" rel="stylesheet">' +
                    '<link rel="stylesheet" href="board/board.css?v=17">');
     return;
   }
+  /* Chandigarh look (files in look/): live Dec 13 to 22, 2026, now at ?look.
+     Set LOOK_LIVE to false as well to go back to the look before that. */
   const LOOK_LIVE = true;
   if (!LOOK_LIVE && !new URLSearchParams(location.search).has("look")) return;
   document.documentElement.classList.add("look");

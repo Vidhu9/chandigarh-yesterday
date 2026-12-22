@@ -222,12 +222,12 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
   assert.ok(!t.logs.some(([k]) => k === "jsdomError"), JSON.stringify(t.logs)); ok("no script errors with the lens");
   t.close();
 }
-// 8. Chandigarh look (live for everyone)
+// 8. Chandigarh look (the one before the signboard, kept at ?look)
 {
-  const t = await open({ "soi-1915": SOI });
+  const t = await open({ "soi-1915": SOI }, "?look");
   assert.equal(t.d.documentElement.classList.contains("look"), true);
-  assert.ok(t.d.querySelector('link[href^="look/look.css"]'));
-  ok("visitors get the Chandigarh look without ?look");
+  assert.equal(t.d.documentElement.classList.contains("board"), false); assert.equal(t.d.querySelector(".cy-kerb"), null);
+  ok("?look still shows the look before the signboard, alone");
   t.close();
 }
 {
@@ -249,10 +249,11 @@ let n = 0; const ok = msg => console.log(`ok ${++n} - ${msg}`);
   assert.ok(!t.logs.some(([k]) => k === "jsdomError"), JSON.stringify(t.logs)); ok("no script errors with the look");
   t.close();
 }
-// 8b. Signboard look (preview only, ?board)
+// 8b. Signboard look (live for everyone)
 {
   const t = await open({ "soi-1915": SOI });
-  assert.equal(t.d.documentElement.classList.contains("board"), false); assert.equal(t.d.querySelector(".cy-kerb"), null); ok("signboard look hidden from visitors without ?board");
+  const root = t.d.documentElement.classList;
+  assert.ok(root.contains("board") && !root.contains("look")); assert.ok(t.d.querySelector('link[href^="board/board.css"]')); assert.ok(t.d.querySelector(".cy-kerb")); ok("visitors get the signboard look without ?board");
   t.close();
 }
 {
