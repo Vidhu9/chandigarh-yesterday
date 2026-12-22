@@ -20,7 +20,11 @@
   line.append(punjabi, h1);
   header.prepend(hand, hindi);
   header.append(line, msl);
-  const posts = el("div", "cy-posts"); posts.setAttribute("aria-hidden", "true"); map.getContainer().append(posts);   /* on the map, under its pins */
+  const posts = el("div", "cy-posts"); posts.setAttribute("aria-hidden", "true"); map.getPane("mapPane").append(posts);
+  /* The posts stand under the pins and cards, so they live in the moving map
+     pane and are put back in place as it moves. */
+  const stand = () => L.DomUtil.setPosition(posts, map.containerPointToLayerPoint([0, 0]));
+  map.on("move zoom viewreset resize", stand); stand();
 
   /* The panel button says what it opens. */
   const toggle = $("panelToggle");

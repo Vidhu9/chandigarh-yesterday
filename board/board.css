@@ -69,7 +69,8 @@ html.board .panel-toggle {
   text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
 }
 html.board .cy-posts {
-  position: fixed; z-index: 590; pointer-events: none; box-sizing: border-box; top: 60px; left: var(--in); width: var(--bw); bottom: var(--dock);
+  position: absolute; z-index: 590; pointer-events: none; box-sizing: border-box; top: 60px; left: var(--in); width: var(--bw);
+  height: calc(100vh - 60px - var(--dock)); height: calc(100dvh - 60px - var(--dock));
   border: solid var(--post); border-width: 0 6px;
 }
 html.board .panel-body { border: solid var(--post); border-width: 0 6px; padding: 18px 14px 28px 14px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
@@ -245,7 +246,7 @@ html.board .hint { bottom: calc(var(--dock) + 60px); }
 @media (max-width: 560px) {
   html.board { --in: 7px; }
   html.board .panel, html.board .panel.collapsed { width: calc(100% - 14px); bottom: auto; max-height: 68vh; max-height: 68dvh; }
-  html.board .cy-posts { width: calc(100% - 14px); border-width: 0 5px; }
+  html.board .cy-posts { width: calc(100vw - 14px); border-width: 0 5px; }
   html.board .panel-body { border-width: 0 5px; }
   html.board .panel:not(.collapsed) ~ .tracks, html.board .tracks { left: 12px; }
   html.board .leaflet-control-zoom { margin-right: 20px; }
