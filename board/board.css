@@ -7,12 +7,14 @@
      one block per decade, and every map stands at its true distance in years.
      The map you are on is a kilometre stone standing on that road.
    - The divider is a signpost with an arm pointing each way.
-   - Cards are kilometre stones too: the yellow head names it, white tells it.
-   Flat paint only: no shadows, no outlines, no tints. Yellow, white, road
-   black, and the red of the lost villages. Nothing else.
-   Type: Khand (Indian Type Foundry, Ahmedabad), the compact bold of Indian
-   boards and headlines, for names and years; Mukta and Mukta Mahee (Ek Type,
-   Mumbai) to read. */
+   - Cards follow the kilometre stones: the yellow head names it, white tells it.
+   Flat paint only: no shadows, no tints. Yellow, white, road black, and the
+   red of the lost villages. Nothing else. The sign keeps its square corners;
+   everything else is slightly rounded (--r).
+   Type: only the sign is bold. Names and years are in Tiro Devanagari Hindi,
+   the Latin of an Indian book face that comes in one regular weight; the rest
+   is Hind (Indian Type Foundry), also regular. What is chosen is shown by
+   colour, never by weight. */
 html.board {
   --yellow: #f7c41a;
   --tar:    #1b1b19;
@@ -32,9 +34,9 @@ html.board {
   --line: #d9d9d4; --panel-bg: var(--white); --shadow: none; --radius: 0;
   --dot-paper: #fff; --dot-ink: var(--tar); --accent: var(--yellow); --on-accent: var(--tar);
   --text: var(--tar); --text-muted: var(--grey);
-  --font-display: "Khand", "Mukta", system-ui, sans-serif;
-  --font-ui:      "Mukta", "Mukta Mahee", system-ui, sans-serif;
-  --font-body:    "Mukta", "Mukta Mahee", system-ui, sans-serif;
+  --font-display: "Tiro Devanagari Hindi", Georgia, serif;
+  --font-ui:      "Hind", system-ui, sans-serif;
+  --font-body:    "Hind", system-ui, sans-serif;
 }
 html.board body { background: var(--white); color: var(--tar); }
 html.board ::selection { background: var(--yellow); color: var(--tar); }
