@@ -74,11 +74,12 @@
     '<span class="legend-hint">Tap a dot for its story.</span>' +
     '<img class="cy-chair" src="look/chair.png" alt="">';
 
-  /* The title board is taller than the old header beside a map: cards stop below it. */
+  /* The title board is taller than the old header: a card that would open under it stops below it. */
   const pan = L.Popup.prototype._adjustPan;
   L.Popup.prototype._adjustPan = function () {
     const own = this.options.autoPanPaddingTopLeft, p = own && L.point(own);
-    if (p && window.innerWidth > 560) this.options.autoPanPaddingTopLeft = [p.x, Math.max(p.y, 168)];
+    const under = this._map.latLngToContainerPoint(this._latlng).x - this._container.offsetWidth / 2 < header.getBoundingClientRect().right + 8;
+    if (p && under && window.innerWidth > 560) this.options.autoPanPaddingTopLeft = [p.x, Math.max(p.y, 168)];
     try { return pan.apply(this, arguments); } finally { this.options.autoPanPaddingTopLeft = own; }
   };
 

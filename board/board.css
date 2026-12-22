@@ -201,7 +201,7 @@ html.board .popup-fate::after { content: ""; position: absolute; right: 20px; bo
 html.board .popup-body { padding: 14px 18px 0; font: 400 1.04rem/1.5 var(--font-body); }
 html.board .popup-source { padding: 8px 18px 16px; font: 400 .88rem/1.4 var(--font-ui); color: var(--grey); }
 html.board .popup-unverified { color: var(--lost); padding-bottom: 14px; }
-html.board .leaflet-container a.leaflet-popup-close-button {
+html.board .leaflet-container .leaflet-popup:not(.photo-popup) a.leaflet-popup-close-button {
   top: 6px !important; right: 8px !important; width: 40px; height: 40px; border-radius: 0; background: none !important;
   font: 400 28px/40px var(--font-ui); color: var(--tar) !important;
 }
@@ -221,7 +221,7 @@ html.board .photo-popup .leaflet-popup-content-wrapper {
   box-shadow: 0 2px 4px rgba(0,0,0,.22), 0 10px 26px rgba(0,0,0,.28);
 }
 html.board .photo-popup .leaflet-popup-tip { background: var(--surface); }
-html.board .leaflet-container .photo-popup a.leaflet-popup-close-button { width: 32px; height: 32px; border-radius: 50%; font: 400 22px/32px var(--font-ui); }
+html.board .leaflet-container .photo-popup a.leaflet-popup-close-button { width: 32px; height: 32px; text-align: center; border-radius: 50%; font: 400 22px/32px var(--font-ui); }
 
 /* ---------- map controls ---------- */
 html.board .leaflet-bottom.leaflet-right { left: 0; }
